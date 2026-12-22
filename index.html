@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="사람과 조직을 살리는 것이 목적이고, 교육은 수단이다. 신촌세브란스·차움 간호사, BOSCH·Abbott 보건관리자 출신 손예주 대표의 90% 참여형 경험 디자인 교육, 금채에듀(Keumchae Edu).">
+<meta name="keywords" content="금채에듀, 손예주, 손예주 강사, 병원 CS, 환자경험, PX, 조직활성화, 산업안전보건교육, 관리감독자 교육, 리더십, 기업교육">
+<meta property="og:title" content="금채에듀 · Keumchae Edu | 손예주 대표">
+<meta property="og:description" content="병원에서 사람을 살리던 손이, 이제 조직의 공기를 살립니다. 90% 참여형 경험 디자인 교육·컨설팅.">
+<meta property="og:type" content="website">
+<title>금채에듀 · Keumchae Edu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Hahmlet:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/*
+  Design Exploration (own-look):
+  1. A sunlit brass-bound editorial monograph on a warm ivory desk (deep charcoal ink + warm alabaster ivory + brushed champagne gold) — authoritative, refined, warm, and effortless to read.
+  2. A vivid forest-green workshop board covered in sticky notes & Lego bricks.
+  3. A crisp hospital glass chart board in cool slate blue.
+
+  Chosen: #1 — The sunlit editorial monograph & salon house.
+  "금채(金彩)" literally means filling lives and organizations with warm golden light.
+  Pairing a magnetic deep-charcoal hero (#14181C) with a luminous warm-ivory reading canvas (#FAF8F3)
+  and restrained brushed champagne gold (#B88D38 / #DFB962) separates Keumchae Edu from generic
+  blue corporate-training sites while keeping readability effortless and human warmth unmistakable.
+*/
+
+:root {
+  --ink: #14181C;
+  --ink-soft: #2B3137;
+  --ink-muted: #5A626A;
+  --ivory: #FAF8F3;
+  --ivory-deep: #F1ECE1;
+  --white: #FFFFFF;
+  --line: #E6DFD2;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --gold: #9E7424;
+  --gold-bright: #DFB962;
+  --gold-tint: rgba(184, 141, 56, 0.11);
+  --teal: #1E4D47;
+  --teal-tint: rgba(30, 77, 71, 0.08);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --max-w: 1080px;
+  --shadow: 0 12px 34px rgba(20, 24, 28, 0.06);
+  --shadow-lg: 0 22px 54px rgba(20, 24, 28, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.serif {
+  font-family: "Hahmlet", Georgia, serif;
+}
+
+.latin-display {
+  font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 36px;
+  }
+}
+
+/* Sticky Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(20, 24, 28, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-dark);
+  color: #FAF8F3;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-ko {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.brand-en {
+  font-size: 10.5px;
+  color: rgba(250, 248, 243, 0.68);
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: rgba(250, 248, 243, 0.84);
+}
+
+.nav-links a:hover {
+  color: var(--gold-bright);
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: #14181C;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+  flex-shrink: 0;
+}
+
+.nav-cta:active {
+  transform: scale(0.96);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background: radial-gradient(120% 85% at 85% 10%, #242C30 0%, #14181C 58%, #101317 100%);
+  color: #FAF8F3;
+  padding: 56px 0 48px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(223, 185, 98, 0.55) 50%, transparent 100%);
+}
+
+.hero-orb {
+  position: absolute;
+  top: -80px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 185, 98, 0.16) 0%, rgba(223, 185, 98, 0) 68%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 36px;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    padding: 88px 0 72px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 56px;
+  }
+}
+
+.hero-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 185, 98, 0.45);
+  background: rgba(223, 185, 98, 0.08);
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(30px, 6.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+  word-break: keep-all;
+}
+
+.hero-title .gold {
+  color: var(--gold-bright);
+}
+
+.hero-sub {
+  font-size: clamp(15.5px, 2.2vw, 17.5px);
+  line-height: 1.72;
+  color: rgba(250, 248, 243, 0.86);
+  max-width: 560px;
+  margin-bottom: 28px;
+  word-break: keep-all;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: #14181C;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: #FAF8F3;
+  border: 1px solid rgba(250, 248, 243, 0.34);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-quote-card {
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(223, 185, 98, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.quote-mark {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 46px;
+  line-height: 0.7;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+}
+
+.hero-quote-text {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-bottom: 14px;
+  word-break: keep-all;
+}
+
+.hero-quote-by {
+  font-size: 13.5px;
+  color: rgba(250, 248, 243, 0.76);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-quote-by strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Metric Strip */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (min-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+.metric-val {
+  font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+
+.metric-lbl {
+  font-size: 13px;
+  color: rgba(250, 248, 243, 0.78);
+  margin-top: 3px;
+}
+
+/* Sections */
+.section {
+  padding: 58px 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+.section-alt {
+  background: var(--ivory-deep);
+}
+
+.section-head {
+  margin-bottom: 32px;
+  max-width: 660px;
+}
+
+.section-title {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(24px, 4.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.section-desc {
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+/* Story Timeline */
+.story-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .story-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.story-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.story-step {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.story-period {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.story-card h3 {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.story-card p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* Tabs (Solutions) */
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 24px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.tab-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold-bright);
+  box-shadow: 0 8px 20px rgba(20, 24, 28, 0.14);
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+.sol-panel {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .sol-panel {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.sol-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sol-badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.sol-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.sol-card p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.sol-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Methodology */
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .method-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 960px) {
+  .method-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.method-card {
+  background: var(--ink);
+  color: #FAF8F3;
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 170px;
+}
+
+.method-num {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 20px;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.method-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.method-card p {
+  font-size: 14px;
+  color: rgba(250, 248, 243, 0.8);
+  word-break: keep-all;
+}
+
+/* Proof / Clients / Books */
+.proof-layout {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 820px) {
+  .proof-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 32px;
+  }
+}
+
+.client-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+}
+
+.client-group {
+  margin-bottom: 18px;
+}
+
+.client-group:last-child {
+  margin-bottom: 0;
+}
+
+.client-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.pill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.client-pill {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.books-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-row {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.book-row h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.book-row p {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.book-yr {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Blog / Insights */
+.blog-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.blog-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  width: 100%;
+}
+
+.blog-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.blog-card:active {
+  transform: scale(0.985);
+}
+
+.blog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.blog-cat {
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.blog-date {
+  color: var(--ink-muted);
+}
+
+.blog-card h3 {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.blog-card p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.blog-read {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(20, 24, 28, 0.62);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+@media (min-width: 720px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--ivory);
+  border-radius: 22px;
+  padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-title {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.38;
+  margin: 12px 0 14px;
+  padding-right: 48px;
+  word-break: keep-all;
+}
+
+.modal-body p {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  word-break: keep-all;
+}
+
+.modal-callout {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 16px;
+}
+
+/* Inquiry / CTA Section */
+.cta-section {
+  background: var(--ink);
+  color: #FAF8F3;
+  padding: 60px 0 calc(56px + env(safe-area-inset-bottom));
+}
+
+.cta-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 820px) {
+  .cta-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+    gap: 48px;
+  }
+}
+
+.cta-title {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(26px, 4.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  word-break: keep-all;
+}
+
+.cta-desc {
+  font-size: 15px;
+  color: rgba(250, 248, 243, 0.8);
+  margin-bottom: 22px;
+  word-break: keep-all;
+}
+
+.cta-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(250, 248, 243, 0.86);
+}
+
+.form-card {
+  background: #1D2227;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(250, 248, 243, 0.86);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 15px;
+  outline: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(250, 248, 243, 0.45);
+}
+
+.field select option {
+  color: #14181C;
+  background: #FFFFFF;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold-bright);
+}
+
+.form-row {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-success {
+  display: none;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(223, 185, 98, 0.14);
+  border: 1px solid rgba(223, 185, 98, 0.45);
+  color: var(--gold-bright);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-success.show {
+  display: block;
+}
+
+/* Feedback bar */
+.feedback-bar {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: rgba(250, 248, 243, 0.72);
+}
+
+.prompt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 185, 98, 0.55);
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* Public-web enhancements: email links & copy buttons */
+.email-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(223, 185, 98, 0.55);
+  text-underline-offset: 3px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.email-link:hover {
+  text-decoration-color: var(--gold-bright);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 14px;
+  margin-left: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 185, 98, 0.55);
+  background: transparent;
+  color: var(--gold-bright);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+  vertical-align: middle;
+}
+
+.copy-btn:hover {
+  background: rgba(223, 185, 98, 0.12);
+}
+
+.copy-btn:active {
+  transform: scale(0.96);
+}
+
+.copy-status {
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: rgba(250, 248, 243, 0.8);
+  min-height: 1.4em;
+}
+
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.inquiry-actions .btn-primary {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.inquiry-actions .copy-status {
+  flex-basis: 100%;
+  margin-top: 0;
+  color: var(--gold-bright);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">K</span>
+      <span class="brand-text">
+        <span class="brand-ko">금채에듀</span>
+        <span class="brand-en">Keumchae Edu</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#story">브랜드 스토리</a>
+      <a href="#solutions">맞춤 교육</a>
+      <a href="#method">참여형 설계</a>
+      <a href="#insights">인사이트</a>
+    </nav>
+    <a href="#inquiry" class="nav-cta">출강 문의</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-orb" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-award">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>2027 명강사 · 2026 교육혁신대상 수상</span>
+          </div>
+          <h1 class="hero-title">병원에서 사람을 살리던 손이,<br>이제 <span class="gold">조직의 공기</span>를 살립니다.</h1>
+          <p class="hero-sub">신촌세브란스·차움 간호사, BOSCH·Abbott 보건관리자를 거친 손예주 대표가 직접 설계하는 90% 참여형 경험 디자인 교육. 졸리지 않고 현장에서 바로 작동하는 강의를 만듭니다.</p>
+          <div class="hero-actions">
+            <a href="#solutions" class="btn-primary">맞춤 프로그램 보기</a>
+            <a href="#insights" class="btn-ghost">인사이트 블로그 보기</a>
+          </div>
+        </div>
+
+        <aside class="hero-quote-card" aria-label="교육 철학">
+          <div class="quote-mark">“</div>
+          <p class="hero-quote-text">사람과 조직을 살리는 것이 목적이고, 교육은 수단입니다.</p>
+          <div class="hero-quote-by">
+            <strong>손예주 대표 · 금채에듀</strong>
+            <span>개인의 삶과 조직의 미래를 금빛으로 채우는 교육 &amp; 컨설팅</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metrics" aria-label="주요 지표">
+        <div>
+          <div class="metric-val">2001~</div>
+          <div class="metric-lbl">의료·안전보건·교육 현장 경력</div>
+        </div>
+        <div>
+          <div class="metric-val">90%+</div>
+          <div class="metric-lbl">상호작용·참여형 콘텐츠 비중</div>
+        </div>
+        <div>
+          <div class="metric-val">4권</div>
+          <div class="metric-lbl">전문 저서 출간 (공저)</div>
+        </div>
+        <div>
+          <div class="metric-val">3.92</div>
+          <div class="metric-lbl">4.0 만점 기준 현장 만족도 사례</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section id="story" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">왜 금채에듀의 강의는 다를까요?</h2>
+        <p class="section-desc">책상 위 이론이 아니라, 사람을 살리고 지키는 현장에서 몸으로 체득한 경험이 그대로 커리큘럼이 됩니다.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-step">01</div>
+          <div class="story-period">직접 사람을 살리던 시간</div>
+          <h3>임상 간호 · 프리미엄 의료 현장</h3>
+          <p>가장 긴박하고 감정 소모가 큰 현장에서 환자와 보호자, 의료진 사이의 진짜 마음을 읽었습니다.</p>
+          <div class="story-tags">
+            <span class="tag">신촌세브란스병원</span>
+            <span class="tag">차움 파트장</span>
+            <span class="tag">미국 뉴욕주 RN</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="story-step">02</div>
+          <div class="story-period">직원의 안전을 지키던 시간</div>
+          <h3>글로벌 기업 EHS · 보건관리</h3>
+          <p>예방 교육과 안전보건 시스템을 현장에 정착시키며 수백·수천 명을 지키는 조직 문화의 힘을 확인했습니다.</p>
+          <div class="story-tags">
+            <span class="tag">BOSCH 보건관리자</span>
+            <span class="tag">Abbott EHS</span>
+            <span class="tag">한화그룹 간호사</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="story-step">03</div>
+          <div class="story-period">더 많은 조직을 살리는 지금</div>
+          <h3>금채에듀 대표 · 경험 설계자</h3>
+          <p>억지 미소를 강요하는 스킬 대신, 직원이 먼저 숨 쉬고 현장이 스스로 바뀌는 참여형 교육을 설계합니다.</p>
+          <div class="story-tags">
+            <span class="tag">삼성멀티캠퍼스 파트너</span>
+            <span class="tag">행안부 안전교육 전문인력</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions (Interactive Tabs) -->
+  <section id="solutions" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">대상별 맞춤 직강 · 컨설팅</h2>
+        <p class="section-desc">기관의 성격과 구성원 세대, 당면 과제에 맞춰 손예주 대표가 직접 설계하고 직강합니다.</p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="교육 대상 선택">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="hospital">병원 · 의료기관</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="corporate">기업 · 공공기관</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="safety">산업안전보건 · 예방</button>
+      </div>
+
+      <div id="solutions-panel" class="sol-panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- Live Methodology -->
+  <section id="method" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">“졸리지 않은 교육은 처음이에요”</h2>
+        <p class="section-desc">전 직원이 스마트폰을 들고, 손을 움직이고, 스스로 답을 찾는 4가지 참여형 장치로 몰입도를 끌어올립니다.</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <div class="method-num">01</div>
+          <h3>실시간 QR · 웹화이트보드</h3>
+          <p>익명으로 실제 민원·현장 고민을 띄우고, 실시간으로 집단지성 해결책을 완성합니다.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-num">02</div>
+          <h3>환자여정지도(PJM) 워크숍</h3>
+          <p>방문부터 퇴원까지 접점별 감정 곡선을 직접 그리며 불편을 와우포인트로 전환합니다.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-num">03</div>
+          <h3>LSP 레고 · 보드게임 실습</h3>
+          <p>머리로만 듣는 이론 대신 손으로 만들고 역할극으로 체화해 행동 변화를 이끕니다.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-num">04</div>
+          <h3>감정 리셋 · 지문트리 다짐</h3>
+          <p>아로마 호흡법으로 지친 마음을 돌보고, 교육 이후에도 이어지는 실천 다짐을 남깁니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof & Books -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">검증된 출강 레퍼런스와 저서</h2>
+        <p class="section-desc">전국 상급종합병원, 대기업, 공공기관 담당자들이 다시 찾는 이유를 숫자와 기록으로 확인하세요.</p>
+      </div>
+
+      <div class="proof-layout">
+        <div class="client-box">
+          <div class="client-group">
+            <div class="client-label">병원 · 의료기관</div>
+            <div class="pill-cloud">
+              <span class="client-pill">한양대학교병원</span>
+              <span class="client-pill">세종충남대학교병원</span>
+              <span class="client-pill">칠곡경북대학교병원</span>
+              <span class="client-pill">한국원자력의학원</span>
+              <span class="client-pill">나누리병원 전 지점</span>
+              <span class="client-pill">서귀포의료원</span>
+              <span class="client-pill">강원특별자치도재활병원</span>
+              <span class="client-pill">인천시 병원간호사회</span>
+            </div>
+          </div>
+          <div class="client-group">
+            <div class="client-label">기업 · 공공기관</div>
+            <div class="pill-cloud">
+              <span class="client-pill">삼성전기</span>
+              <span class="client-pill">삼성E&amp;A</span>
+              <span class="client-pill">HD현대인프라코어</span>
+              <span class="client-pill">대상그룹</span>
+              <span class="client-pill">한화토탈솔루션</span>
+              <span class="client-pill">한국GM</span>
+              <span class="client-pill">예금보험공사</span>
+              <span class="client-pill">한국산업인력공단</span>
+              <span class="client-pill">병무청</span>
+              <span class="client-pill">한국폴리텍대 인재원</span>
+              <span class="client-pill">경기북부경찰청</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="books-box">
+          <div class="book-row">
+            <div>
+              <h4>강사 섭외 1순위: 그들은 무엇이 다른가</h4>
+              <p>공저 · ‘경험 중심 CS’ 파트 집필</p>
+            </div>
+            <span class="book-yr">2026</span>
+          </div>
+          <div class="book-row">
+            <div>
+              <h4>강사 DNA</h4>
+              <p>공저 · 마음의 온도를 1도 올리는 병원 CS</p>
+            </div>
+            <span class="book-yr">2025</span>
+          </div>
+          <div class="book-row">
+            <div>
+              <h4>집중력 혁명</h4>
+              <p>공저 · 골든타임을 장악하는 몰입소생술</p>
+            </div>
+            <span class="book-yr">2025</span>
+          </div>
+          <div class="book-row">
+            <div>
+              <h4>강사 바이블: 성공의 핵심 Key</h4>
+              <p>공저 · 간호사에서 교육 설계자로</p>
+            </div>
+            <span class="book-yr">2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog / Insights -->
+  <section id="insights" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">금채에듀 인사이트 블로그</h2>
+        <p class="section-desc">단순한 강의 후기 대신, HR·교육 담당자가 바로 저장하고 참고하는 현장 해부 매거진 형태로 운영합니다.</p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="블로그 카테고리">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-blog="all">전체</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-blog="field">현장 해부</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-blog="column">EX→PX 칼럼</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-blog="safety">안전 · 마음</button>
+      </div>
+
+      <div id="blog-grid" class="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Inquiry CTA -->
+  <section id="inquiry" class="cta-section">
+    <div class="wrap">
+      <div class="cta-grid">
+        <div>
+          <h2 class="cta-title">우리 조직의 공기를 바꾸는<br>맞춤 교육, 함께 설계해 볼까요?</h2>
+          <p class="cta-desc">기관·대상·희망 시기만 간단히 남겨주시면, 현장에 꼭 맞는 커리큘럼과 진행 방식을 빠르게 제안드립니다.</p>
+          <div class="cta-info-list">
+            <span>· 대표 직강: 기업 / 공공기관 / 병원 / 지자체</span>
+            <span>· 맞춤 설계: 사전 질의 반영 · 참여형 워크숍 구성</span>
+            <span>· 연재 칼럼: 한국강사신문 『환자경험중심 병원 CS』</span>
+            <span>· 문의 이메일: <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a> <button type="button" id="copy-email" class="copy-btn">이메일 주소 복사</button></span>
+          </div>
+          <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          <p style="margin-top: 12px; font-size: 13px; color: rgba(250, 248, 243, 0.65);">이메일 주소를 누르면 메일 앱이 열리고, ‘이메일 주소 복사’ 버튼으로 주소를 복사하실 수 있어요. 양식을 작성하면 문의 메일을 바로 보낼 수 있습니다.</p>
+        </div>
+
+        <form id="inquiry-form" class="form-card" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="org">기관 / 기업명</label>
+              <input id="org" type="text" placeholder="예: ○○대학교병원 / ○○공사">
+            </div>
+            <div class="field">
+              <label for="name">담당자 성함 · 연락처</label>
+              <input id="name" type="text" placeholder="예: 홍길동 / 010-0000-0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="topic">관심 교육 분야</label>
+            <select id="topic">
+              <option value="병원 CS · 환자경험(PX)">병원 CS · 환자경험(PX)</option>
+              <option value="조직 활성화 · 소통 · 리더십">조직 활성화 · 소통 · 리더십</option>
+              <option value="산업안전보건 · 관리감독자 교육">산업안전보건 · 관리감독자 교육</option>
+              <option value="스트레스 관리 · 웰니스 · 민원 응대">스트레스 관리 · 웰니스 · 민원 응대</option>
+              <option value="AI 활용 직무 교육 · 맞춤 워크숍">AI 활용 직무 교육 · 맞춤 워크숍</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="memo">희망 일정 · 인원 · 요청 사항</label>
+            <textarea id="memo" rows="3" placeholder="예: 상반기 보직자 40명, 3시간 참여형 워크숍 희망"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">문의 메일 문구 만들기</button>
+          <div id="form-success" class="form-success" role="status">
+            <div style="margin-bottom: 8px;">아래 문구를 확인한 뒤 <a class="email-link" href="mailto:kacy.son@gmail.com"><strong>kacy.son@gmail.com</strong></a>으로 보내 주세요.</div>
+            <textarea id="inquiry-preview" readonly rows="7" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(223,185,98,0.4); background:rgba(0,0,0,0.28); color:#FAF8F3; font-size:13.5px; line-height:1.55; user-select:text; -webkit-user-select:text;"></textarea>
+            <div id="inquiry-actions" class="inquiry-actions"></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="feedback-bar">
+        <span>© 2026 금채에듀(Keumchae Edu) · 손예주 대표. All rights reserved.</span>
+        <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Article Reader Modal -->
+<div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-sheet">
+    <button type="button" id="modal-close" class="modal-close" aria-label="닫기">×</button>
+    <div id="modal-meta" class="blog-meta"></div>
+    <h3 id="modal-title" class="modal-title"></h3>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const SOLUTIONS = {
+  hospital: [
+    {
+      badge: "PX · 전략적 CS",
+      title: "환자경험을 디자인하는 전략적 CS",
+      desc: "단순 친절·미소 교육을 넘어 방문부터 퇴원까지 전 접점을 환자 시선으로 재설계하는 참여형 워크숍입니다.",
+      foot: "추천: 전 직원 / 사내 CS 강사 양성과정"
+    },
+    {
+      badge: "소통 · 리더십",
+      title: "함께 일하고 싶은 병원 커뮤니케이션",
+      desc: "세대 간 오해와 직장 내 괴롭힘을 예방하고 심리적으로 안전한 병원 문화를 만드는 보직자 리더십 과정입니다.",
+      foot: "추천: 보직자 · 수간호사 · 부서장"
+    },
+    {
+      badge: "신규 · 감정회복",
+      title: "전문직 성장 프로젝트 & 직무 스트레스",
+      desc: "Z세대 신규 간호사를 위한 게임 기반 몰입 교육으로 자신감과 임상 적응력, 장기근속 동기를 채웁니다.",
+      foot: "추천: 신규 간호사 · 감정노동 부서"
+    }
+  ],
+  corporate: [
+    {
+      badge: "조직 활성화",
+      title: "통(通)하는 팀 커뮤니케이션 & 갈등관리",
+      desc: "갈등의 원인을 구조적으로 이해하고 관계와 성과를 동시에 회복시키는 실전 소통·협업 프로그램입니다.",
+      foot: "추천: 기업 · 공공기관 전 계층"
+    },
+    {
+      badge: "민원 · CS",
+      title: "나를 지키는 지속 가능한 민원 응대력",
+      desc: "공감 미러링과 비폭력 대화, 감정 리셋 실습으로 악성 민원으로부터 구성원의 마음을 지킵니다.",
+      foot: "추천: 공공기관 · 대민 부서 · 지자체"
+    },
+    {
+      badge: "LSP · 리더십",
+      title: "치유와 성장의 LSP 리더십 워크숍",
+      desc: "레고 브릭을 매개로 구성원의 속마음과 팀 핵심 가치를 시각화하고 민주적 합의와 실천 다짐을 도출합니다.",
+      foot: "추천: 중간관리자 · 팀빌딩 · 복지시설"
+    }
+  ],
+  safety: [
+    {
+      badge: "관리감독자",
+      title: "현장 맞춤형 관리감독자 안전 리더십",
+      desc: "익숙해서 보이지 않던 위험요인을 직접 찾고 위험예지훈련·위험성평가·TBM까지 몸으로 익힙니다.",
+      foot: "추천: 병원 · 대학 · 공공기관 관리감독자"
+    },
+    {
+      badge: "법정 · 예방",
+      title: "건강한 일터를 만드는 산업안전보건교육",
+      desc: "OX 퀴즈와 보드게임으로 딱딱한 법적 내용을 쉽게 풀고, 근골격계·심뇌혈관질환 예방 실천법을 다룹니다.",
+      foot: "추천: 현장 운영직 · 제조 · 시설팀"
+    },
+    {
+      badge: "생명 · 안전",
+      title: "응급처치 · 심폐소생술 & 자살예방",
+      desc: "간호사·행정안전부 안전교육 전문인력의 현장 사례로 위기 대응력과 생명존중 감수성을 함께 높입니다.",
+      foot: "추천: 전 직원 · 지도관 · 민방위 교육"
+    }
+  ]
+};
+
+const ARTICLES = [
+  {
+    id: "pjm",
+    cat: "field",
+    catLabel: "현장 해부",
+    date: "2026.09",
+    title: "점심 직후 식곤증을 이긴 나누리병원 워크숍 3단계 설계법",
+    excerpt: "강남·인천·주안 나누리병원 전 직원이 QR과 웹화이트보드로 직접 ‘환자여정지도’를 완성한 비결을 공개합니다.",
+    body: [
+      "점심 식사 직후 진행되는 병원 CS 교육은 강사에게 가장 어려운 시간대입니다. 일방적으로 ‘친절하게 응대하세요’라고 말하는 순간, 교육장은 조용히 가라앉기 쉽습니다.",
+      "나누리병원 전 직원 특강에서는 강의 시간을 과감히 줄이고, QR코드와 실시간 웹화이트보드로 방문–접수–진료–검사–치료–입원–퇴원 전 여정을 직접 시각화했습니다.",
+      "직원들이 타 부서와의 접점까지 함께 들여다보며 불안이 생기는 페인포인트(Pain Point)를 찾고, 직접 와우포인트(Wow Point) 아이디어를 내놓자 현장 반응이 완전히 달라졌습니다."
+    ],
+    takeaway: "핵심 포인트: ‘응대 스킬 전달’이 아니라 ‘환자의 시선으로 문제를 발견하고 집단지성으로 해법을 만드는 과정’이 교육의 몰입과 실행력을 바꿉니다."
+  },
+  {
+    id: "mindset",
+    cat: "column",
+    catLabel: "EX→PX 칼럼",
+    date: "2025.12",
+    title: "병원 CS의 핵심은 직원의 ‘마인드셋’과 ‘감정관리’다",
+    excerpt: "억지 미소는 환자가 먼저 알아봅니다. 직원이 먼저 숨을 쉴 수 있어야 병원 전체의 공기와 환자경험이 달라집니다.",
+    body: [
+      "밤새 중환자를 지킨 간호사와 민원 응대로 지친 원무팀 직원에게 ‘더 친절하게’만 요구하는 것은 CS가 아니라 감정의 소모입니다.",
+      "지난 현장에서 수많은 의료진이 공통으로 꺼낸 문장은 “처음 이 일을 시작했을 때의 마음을 잃어버렸어요”였습니다. 직원의 감정이 소진된 상태에서 진심 어린 케어를 기대하기는 어렵습니다.",
+      "병원 CS의 본질은 스킬 교육이 아니라 ‘사람을 다시 사람답게 만드는 과정’입니다. 직원들 마음의 온도를 1도 올리는 회복의 경험이 결국 가장 지속 가능한 CS 전략입니다."
+    ],
+    takeaway: "연재 출처: 한국강사신문 『손예주의 환자경험중심 병원 CS』"
+  },
+  {
+    id: "polytech",
+    cat: "safety",
+    catLabel: "안전 · 마음",
+    date: "2026.09",
+    title: "법조문보다 현장의 눈을 깨우는 관리감독자 안전교육",
+    excerpt: "한국폴리텍대 전국 캠퍼스 시설팀장 35명과 함께한 100% 참여형 산업안전보건 & 근골격계 예방 교육 기록.",
+    body: [
+      "안전교육이 지루하게 느껴지는 이유는 법 조문과 이론이 실제 내 업무와 연결되지 않기 때문입니다. 현장에서는 위험요인을 못 보는 것이 아니라, 익숙해져 보이지 않는 경우가 많습니다.",
+      "시설팀장 교육에서는 미니 토크쇼와 OX 퀴즈로 법적 핵심을 빠르게 정리한 뒤, 실제 캠퍼스 직무별 위험요인을 찾아 개선안까지 설계하는 실습으로 전환했습니다.",
+      "3시간 내내 스스로 생각하고 말하며 업무에 연결한 덕분에 “산업안전보건교육이 이렇게 재미있을 줄 몰랐다”는 반응이 이어졌습니다."
+    ],
+    takeaway: "핵심 포인트: 안전관리자는 규정을 외우는 사람이 아니라 구성원의 행동과 안전문화를 바꾸는 안전 리더입니다."
+  },
+  {
+    id: "seogwipo",
+    cat: "field",
+    catLabel: "현장 해부",
+    date: "2026.10",
+    title: "직원의 안전이 곧 환자의 안전이다: 서귀포의료원 관리감독자 특강",
+    excerpt: "퀴즈·보드게임부터 위험예지훈련, 위험성평가, TBM까지 의료현장에 딱 맞춘 8시간 실천형 교육.",
+    body: [
+      "병원은 일반 사업장과 다른 복합적 위험요인을 가진 공간입니다. 그래서 제조업 사례를 그대로 가져온 안전교육은 현장 공감을 얻기 어렵습니다.",
+      "서귀포의료원 특강에서는 실제 병원에서 일어날 수 있는 산업재해 사례를 중심으로 ‘어디가 위험한가? 왜 위험한가? 어떻게 바꿀 것인가?’를 직접 분석했습니다.",
+      "교육 직후 부서에서 바로 활용할 수 있는 TBM과 위험성평가 팁을 제공해 현장 이질감을 없애고 실질적인 안전 역량을 높였습니다."
+    ],
+    takeaway: "핵심 포인트: 안전한 병원 조직이 결국 더 나은 환자경험(PX)을 만듭니다."
+  }
+];
+
+function renderSolutions(key) {
+  const panel = document.getElementById("solutions-panel");
+  const list = SOLUTIONS[key] || SOLUTIONS.hospital;
+  panel.innerHTML = list.map(item => `
+    <article class="sol-card">
+      <span class="sol-badge">${item.badge}</span>
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <div class="sol-foot">${item.foot}</div>
+    </article>
+  `).join("");
+}
+
+function renderBlog(filter) {
+  const grid = document.getElementById("blog-grid");
+  const list = filter === "all" ? ARTICLES : ARTICLES.filter(a => a.cat === filter);
+  grid.innerHTML = list.map(a => `
+    <button type="button" class="blog-card" data-article="${a.id}">
+      <div class="blog-meta">
+        <span class="blog-cat">${a.catLabel}</span>
+        <span class="blog-date">${a.date}</span>
+      </div>
+      <h3>${a.title}</h3>
+      <p>${a.excerpt}</p>
+      <span class="blog-read">미리보기 읽기 →</span>
+    </button>
+  `).join("");
+
+  grid.querySelectorAll(".blog-card").forEach(btn => {
+    btn.addEventListener("click", () => openArticle(btn.dataset.article));
+  });
+}
+
+function openArticle(id) {
+  const article = ARTICLES.find(a => a.id === id);
+  if (!article) return;
+  document.getElementById("modal-meta").innerHTML =
+    `<span class="blog-cat">${article.catLabel}</span><span class="blog-date">${article.date}</span>`;
+  document.getElementById("modal-title").textContent = article.title;
+  document.getElementById("modal-body").innerHTML =
+    article.body.map(p => `<p>${p}</p>`).join("") +
+    `<div class="modal-callout"><strong>인사이트 메모</strong><br>${article.takeaway}</div>`;
+  document.getElementById("article-modal").classList.add("open");
+}
+
+function closeArticle() {
+  document.getElementById("article-modal").classList.remove("open");
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    sessionStorage.setItem("keumchae_sol_tab", btn.dataset.tab);
+    renderSolutions(btn.dataset.tab);
+  });
+});
+
+document.querySelectorAll("[data-blog]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-blog]").forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    sessionStorage.setItem("keumchae_blog_tab", btn.dataset.blog);
+    renderBlog(btn.dataset.blog);
+  });
+});
+
+document.getElementById("modal-close").addEventListener("click", closeArticle);
+document.getElementById("article-modal").addEventListener("click", (e) => {
+  if (e.target.id === "article-modal") closeArticle();
+});
+
+const inquiryForm = document.getElementById("inquiry-form");
+const formSuccess = document.getElementById("form-success");
+const inquiryPreview = document.getElementById("inquiry-preview");
+
+const EMAIL = "kacy.son@gmail.com";
+
+function copyToClipboard(value) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(value);
+  }
+  return new Promise((resolve, reject) => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy command failed"));
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+const copyEmailBtn = document.getElementById("copy-email");
+const copyStatus = document.getElementById("copy-status");
+copyEmailBtn.addEventListener("click", () => {
+  copyToClipboard(EMAIL).then(() => {
+    copyStatus.textContent = "이메일 주소가 복사되었습니다: " + EMAIL;
+  }).catch(() => {
+    copyStatus.textContent = "자동 복사가 어려워요. 주소를 길게 눌러 직접 복사해 주세요: " + EMAIL;
+  });
+});
+
+function buildInquiry(org, name, topic, memo) {
+  const subject = `[금채에듀 출강·컨설팅 문의] ${org} - ${topic}`;
+  const body = `안녕하세요, 손예주 대표님.\n\n- 기관/기업명: ${org}\n- 담당자/연락처: ${name}\n- 관심 분야: ${topic}\n- 희망 일정/인원/요청사항:\n${memo}\n\n검토 부탁드립니다. 감사합니다.`;
+  const preview = `받는 사람: ${EMAIL}\n제목: ${subject}\n\n${body}`;
+  return { subject, body, preview };
+}
+
+inquiryForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const org = document.getElementById("org").value.trim() || "(미입력)";
+  const name = document.getElementById("name").value.trim() || "(미입력)";
+  const topic = document.getElementById("topic").value;
+  const memo = document.getElementById("memo").value.trim() || "(미입력)";
+
+  const inquiry = buildInquiry(org, name, topic, memo);
+  inquiryPreview.value = inquiry.preview;
+
+  const inquiryActions = document.getElementById("inquiry-actions");
+  const mailLink = document.createElement("a");
+  mailLink.className = "btn-primary";
+  mailLink.href = "mailto:" + EMAIL +
+    "?subject=" + encodeURIComponent(inquiry.subject) +
+    "&body=" + encodeURIComponent(inquiry.body);
+  mailLink.textContent = "메일 앱에서 바로 보내기";
+
+  const copyPreviewBtn = document.createElement("button");
+  copyPreviewBtn.type = "button";
+  copyPreviewBtn.className = "copy-btn";
+  copyPreviewBtn.textContent = "문의 문구 복사";
+  const inquiryStatus = document.createElement("span");
+  inquiryStatus.className = "copy-status";
+  inquiryStatus.setAttribute("role", "status");
+  inquiryStatus.setAttribute("aria-live", "polite");
+  copyPreviewBtn.addEventListener("click", () => {
+    copyToClipboard(inquiry.preview).then(() => {
+      inquiryStatus.textContent = "문의 문구가 복사되었습니다. 메일 앱에 붙여넣어 보내 주세요.";
+    }).catch(() => {
+      inquiryStatus.textContent = "자동 복사가 어려워요. 위 문구를 길게 눌러 직접 복사해 주세요.";
+    });
+  });
+
+  inquiryActions.replaceChildren(mailLink, copyPreviewBtn, inquiryStatus);
+
+  formSuccess.classList.add("show");
+  inquiryPreview.focus();
+  inquiryPreview.select();
+});
+
+// Initialize
+let savedSol = "hospital";
+let savedBlog = "all";
+try {
+  savedSol = sessionStorage.getItem("keumchae_sol_tab") || "hospital";
+  savedBlog = sessionStorage.getItem("keumchae_blog_tab") || "all";
+} catch (err) { /* storage unavailable: keep defaults */ }
+document.querySelectorAll("[data-tab]").forEach(b => {
+  const active = b.dataset.tab === savedSol;
+  b.classList.toggle("active", active);
+  b.setAttribute("aria-selected", active ? "true" : "false");
+});
+document.querySelectorAll("[data-blog]").forEach(b => {
+  const active = b.dataset.blog === savedBlog;
+  b.classList.toggle("active", active);
+  b.setAttribute("aria-selected", active ? "true" : "false");
+});
+renderSolutions(savedSol);
+renderBlog(savedBlog);
+</script>
+</body>
+</html>
