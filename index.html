@@ -79,31 +79,31 @@
 
 <style>
 /* ============================================================
-   금채에듀 v2 — Warm, bright editorial
-   가벼운 웜 아이보리 바탕 · 흰 카드 · 잉크(#26231E) · 로고 골드(#D8B03C) · 딥틸(#2E6B62)
+   금채에듀 v3 — Quiet editorial minimal
+   웜 아이보리 바탕 · 잉크(#24211C) · 로고 골드(#D8B03C) · 딥틸(#2E6B62)
+   "더 넣기"가 아니라 "덜어내고 힘 있게" — 여백 · 활자 위계 · 얇은 선
    ============================================================ */
 :root {
   --bg: #FCFAF4;
-  --bg-warm: #F7F2E5;
+  --bg-warm: #F6F1E3;
   --card: #FFFFFF;
-  --line: #EBE3D2;
-  --line-strong: #DDD1B7;
-  --ink: #26231E;
-  --ink-2: #3B362E;
-  --muted: #5F5A50;
+  --line: #E9E1D0;
+  --line-strong: #D7C9AA;
+  --line-warm: #E1D5BA;
+  --ink: #24211C;
+  --ink-2: #3E3930;
+  --muted: #6C6659;
   --gold: #D8B03C;
   --gold-deep: #8A6416;
   --gold-tint: #FBF3DD;
-  --gold-soft: #F0E2BC;
+  --gold-soft: #EFE1BA;
   --teal: #2E6B62;
   --teal-soft: #E7F0EE;
-  --radius: 22px;
-  --radius-sm: 14px;
-  --max-w: 1080px;
-  --shadow: 0 10px 30px rgba(84, 66, 24, 0.07);
-  --shadow-lg: 0 26px 64px rgba(74, 58, 22, 0.18);
+  --max-w: 1120px;
+  --pad-y: clamp(72px, 10vw, 128px);
   --serif: "Hahmlet", "AppleMyungjo", "Noto Serif CJK KR", Georgia, serif;
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --num: "Bodoni Moda", "Hahmlet", Georgia, serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -128,24 +128,27 @@ body {
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; display: block; }
 button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
 ul, ol { list-style: none; }
-:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; border-radius: 4px; }
 
 .serif { font-family: var(--serif); }
+.nowrap { white-space: nowrap; }
 
 .wrap {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 22px;
 }
 @media (min-width: 768px) {
-  .wrap { padding: 0 36px; }
+  .wrap { padding: 0 40px; }
 }
 
-section[id], footer[id] { scroll-margin-top: 76px; }
+section[id], footer[id] { scroll-margin-top: 64px; }
+@media (min-width: 768px) { section[id] { scroll-margin-top: 72px; } }
 
-/* ---------- Sticky Top Header ---------- */
+/* ---------- Sticky Topbar ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -154,34 +157,36 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
-.topbar.scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: 0 8px 26px rgba(84, 66, 24, 0.08);
-}
+.topbar.scrolled { border-bottom-color: var(--line); background: rgba(252, 250, 244, 0.96); }
 .topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 60px;
+  height: 58px;
 }
-@media (min-width: 768px) {
-  .topbar-inner { height: 68px; }
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
+@media (min-width: 768px) { .topbar-inner { height: 68px; } }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .brand-logo { width: 92px; height: auto; }
-@media (min-width: 768px) { .brand-logo { width: 106px; } }
+@media (min-width: 768px) { .brand-logo { width: 108px; } }
 
-.nav-links { display: none; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
-.nav-links a { padding: 6px 2px; transition: color 0.15s ease; position: relative; }
-.nav-links a:hover { color: var(--gold-deep); }
-@media (min-width: 940px) { .nav-links { display: flex; } }
+.nav-links { display: none; align-items: center; gap: clamp(22px, 2.4vw, 34px); font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.nav-links a { position: relative; padding: 6px 0; transition: color 0.15s ease; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: var(--gold-deep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); }
+@media (min-width: 900px) { .nav-links { display: flex; } }
 
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .nav-cta {
@@ -189,7 +194,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   align-items: center;
   justify-content: center;
   min-height: 38px;
-  padding: 0 14px;
+  padding: 0 15px;
   border-radius: 999px;
   background: var(--gold);
   border: 1px solid #C9A132;
@@ -197,12 +202,10 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: transform 0.16s ease, background 0.16s ease;
+  transition: background 0.16s ease, transform 0.16s ease;
   flex-shrink: 0;
 }
-@media (min-width: 768px) {
-  .nav-cta { padding: 0 18px; font-size: 13.5px; }
-}
+@media (min-width: 768px) { .nav-cta { padding: 0 19px; font-size: 13.5px; } }
 .nav-cta:hover { background: #E0BB4F; }
 .nav-cta:active { transform: scale(0.96); }
 
@@ -214,29 +217,27 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   width: 42px;
   height: 42px;
   padding: 0 10px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--line-strong);
   background: var(--card);
-  cursor: pointer;
 }
-.menu-btn span { display: block; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.2s ease, opacity 0.2s ease; }
-.menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn span { display: block; height: 1.5px; border-radius: 2px; background: var(--ink); transition: transform 0.2s ease, opacity 0.2s ease; }
+.menu-btn.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .menu-btn.active span:nth-child(2) { opacity: 0; }
-.menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-@media (min-width: 940px) { .menu-btn { display: none; } }
+.menu-btn.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+@media (min-width: 900px) { .menu-btn { display: none; } }
 
 .mobile-menu {
   background: #FFFDF8;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 18px 40px rgba(84, 66, 24, 0.12);
 }
 .mobile-menu[hidden] { display: none; }
 .mobile-menu nav {
   display: flex;
   flex-direction: column;
-  padding: 4px 20px 12px;
-  max-height: calc(100vh - 62px);
+  padding: 6px 22px 14px;
+  max-height: calc(100vh - 64px);
   overflow-y: auto;
 }
 .mobile-menu a {
@@ -244,214 +245,151 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding: 12px 2px;
-  border-bottom: 1px dashed var(--line);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
 }
 .mobile-menu a:last-child { border-bottom: 0; color: var(--gold-deep); }
-.mobile-menu small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
+.mobile-menu small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; }
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 40px 0 34px;
-  background: linear-gradient(180deg, #FFFDF7 0%, #FDF9EE 58%, var(--bg) 100%);
-}
-@media (min-width: 960px) { .hero { padding: 84px 0 64px; } }
-
-.hero-sun {
-  position: absolute;
-  top: -210px;
-  right: -190px;
-  width: 560px;
-  height: 560px;
-  pointer-events: none;
-}
-@media (max-width: 767px) {
-  .hero-sun { width: 380px; height: 380px; top: -150px; right: -160px; }
-}
-
-.hero-grid { position: relative; z-index: 1; display: grid; gap: 28px; }
-@media (min-width: 960px) {
-  .hero-grid { grid-template-columns: 1.12fr 0.88fr; align-items: center; gap: 52px; }
-}
-
-.hero-award {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 18px;
-  background: var(--gold-tint);
-  border: 1px solid #E6D3A0;
-  color: var(--gold-deep);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-  margin-bottom: 20px;
-  word-break: keep-all;
-}
-@media (min-width: 768px) { .hero-award { font-size: 12.5px; } }
-.hero-award svg { flex-shrink: 0; }
-.nowrap { white-space: nowrap; }
-
-.hero-title {
-  font-family: var(--serif);
-  font-size: clamp(26px, 7.2vw, 40px);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  margin-bottom: 18px;
-  word-break: keep-all;
-}
-@media (min-width: 960px) {
-  /* two intentional lines fit the ~535px hero copy column at 44px and down to ~39px at 960px */
-  .hero-title { font-size: clamp(36px, 4.05vw, 44px); }
-}
-.hero-title .mark {
-  color: var(--gold-deep);
-  background: linear-gradient(transparent 70%, rgba(216, 176, 60, 0.34) 70%);
-  padding: 0 2px;
-}
-.hero-sub {
-  font-size: 16px;
-  line-height: 1.78;
-  color: var(--ink-2);
-  max-width: 545px;
-  margin-bottom: 26px;
-  word-break: keep-all;
-}
-@media (min-width: 768px) { .hero-sub { font-size: 17px; } }
-.hero-sub strong { font-weight: 700; color: var(--ink); }
-
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
+/* ---------- Buttons & links ---------- */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
-  padding: 0 24px;
+  min-height: 52px;
+  padding: 0 26px;
   border-radius: 999px;
   background: var(--gold);
   border: 1px solid #C9A132;
   color: var(--ink);
   font-size: 15px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(180, 140, 42, 0.18);
+  box-shadow: 0 10px 22px rgba(180, 140, 42, 0.16);
   transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
-.btn-primary:hover { background: #E0BB4F; }
+.btn-primary:hover { background: #E0BB4F; box-shadow: 0 12px 26px rgba(180, 140, 42, 0.22); }
 .btn-primary:active { transform: scale(0.97); }
 
-.btn-ghost {
+.text-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
+  gap: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
   font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-}
-.btn-ghost:hover { border-color: var(--gold); background: #FFFDF6; }
-.btn-ghost:active { transform: scale(0.97); }
-
-.hero-card {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid #EAD9AB;
-  border-radius: 24px;
-  padding: 24px 22px 22px;
-  box-shadow: 0 20px 46px rgba(98, 76, 24, 0.10);
-}
-.hero-card::before {
-  content: "";
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  top: 0;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, var(--gold), #F0D98C, var(--gold));
-}
-.hero-card-logo { width: 84px; height: auto; margin-bottom: 12px; }
-.quote-mark { font-family: var(--serif); font-size: 44px; line-height: 0.7; color: var(--gold); margin-bottom: 4px; }
-.hero-quote {
-  font-family: var(--serif);
-  font-size: clamp(19px, 2.3vw, 23px);
-  font-weight: 700;
-  line-height: 1.5;
   color: var(--ink);
-  margin-bottom: 14px;
-  word-break: keep-all;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
-.hero-by { font-size: 13.5px; color: var(--muted); }
-.hero-by strong { color: var(--ink); font-weight: 700; }
-.hero-name {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--line);
-  font-size: 13px;
-  line-height: 1.68;
-  color: var(--muted);
-  word-break: keep-all;
-}
-.hero-name span {
-  display: inline-block;
-  margin-right: 6px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--gold-tint);
-  color: var(--gold-deep);
-  font-weight: 700;
-}
+.text-link svg { transition: transform 0.16s ease; }
+.text-link:hover { color: var(--gold-deep); border-color: var(--gold-deep); }
+.text-link:hover svg { transform: translateX(4px); }
 
-.metrics {
+/* ---------- Hero ---------- */
+.hero {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 14px;
-  margin-top: 32px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
+  overflow: hidden;
+  padding: clamp(52px, 8vw, 112px) 0 clamp(44px, 6vw, 76px);
+  background: linear-gradient(180deg, #FFFEFA 0%, var(--bg) 72%);
 }
-@media (min-width: 768px) {
-  .metrics { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-}
-.metric { padding-left: 16px; border-left: 2px solid var(--gold-soft); }
-@media (max-width: 767px) {
-  .metric:nth-child(odd) { padding-left: 0; border-left: 0; }
-}
-.metric-val {
-  font-family: var(--serif);
-  font-size: clamp(26px, 3.6vw, 34px);
-  font-weight: 700;
-  color: var(--gold-deep);
-  line-height: 1.15;
-}
-.metric-lbl { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 4px; word-break: keep-all; }
+.hero-grid { display: grid; gap: clamp(32px, 4vw, 56px); }
+/* [사진 슬롯 1 · Hero 인물 사진] 사진이 오면 .hero-grid에 .has-photo를 붙이고 아래 figure를 추가:
+   <figure class="photo-frame portrait hero-photo"><img src="assets/portrait.jpg" alt="금채에듀 대표 손예주" width="800" height="1000"></figure> */
+.hero-grid.has-photo { grid-template-columns: 1.12fr 0.88fr; align-items: center; }
+@media (max-width: 959px) { .hero-grid.has-photo { grid-template-columns: 1fr; } }
+.hero-copy { min-width: 0; }
 
-/* ---------- Sections ---------- */
-.section { padding: 58px 0; position: relative; }
-@media (min-width: 768px) { .section { padding: 92px 0; } }
+.hero-award {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+  color: var(--gold-deep);
+  word-break: keep-all;
+}
+.hero-award::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.hero-award-sep { color: var(--gold); }
+@media (max-width: 520px) { .hero-award-sep { display: none; } }
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(20.5px, 6.35vw, 40px);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: clamp(18px, 2.4vw, 26px);
+  word-break: keep-all;
+}
+@media (min-width: 960px) {
+  .hero-title { font-size: clamp(40px, 4.15vw, 58px); line-height: 1.28; }
+}
+.hero-title .mark { color: var(--gold-deep); }
+
+.hero-sub {
+  max-width: 680px;
+  font-size: clamp(15.5px, 1.8vw, 18px);
+  line-height: 1.82;
+  color: var(--ink-2);
+  margin-bottom: clamp(26px, 3.4vw, 38px);
+  word-break: keep-all;
+}
+.hero-sub strong { font-weight: 700; color: var(--ink); }
+.hero-sub .hero-philosophy { color: var(--ink); font-weight: 600; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-bottom: clamp(48px, 7vw, 92px);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 20px;
+  padding-top: clamp(22px, 3vw, 30px);
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 860px) {
+  .hero-metrics { grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .hm:not(:first-child) { padding-left: 28px; border-left: 1px solid var(--line); }
+  .hm:not(:last-child) { padding-right: 24px; }
+}
+.hm-val {
+  font-family: var(--num);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 600;
+  color: var(--gold-deep);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.hm-val .sym { font-family: var(--serif); font-size: 0.62em; font-weight: 600; letter-spacing: 0; margin-left: 2px; }
+.hm-lbl { margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+
+/* ---------- Section basics ---------- */
+.section { padding: var(--pad-y) 0; position: relative; }
 .section-warm { background: var(--bg-warm); }
 
-.section-head { margin-bottom: 32px; max-width: 760px; }
+.section-head { max-width: 800px; margin-bottom: clamp(40px, 5.5vw, 68px); }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head.center .eyebrow { justify-content: center; }
 .section-head.center .section-desc { margin-left: auto; margin-right: auto; }
@@ -459,424 +397,311 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   color: var(--gold-deep);
-  margin-bottom: 12px;
 }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--gold); border-radius: 2px; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
 
 .section-title {
   font-family: var(--serif);
-  font-size: clamp(25px, 3.8vw, 36px);
+  font-size: clamp(27px, 4vw, 44px);
   font-weight: 700;
-  line-height: 1.34;
-  letter-spacing: -0.02em;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
   color: var(--ink);
   word-break: keep-all;
 }
 .section-desc {
-  margin-top: 14px;
-  font-size: 16px;
-  line-height: 1.78;
-  color: var(--muted);
+  margin-top: 18px;
   max-width: 660px;
+  font-size: clamp(15.5px, 1.6vw, 17px);
+  line-height: 1.82;
+  color: var(--muted);
   word-break: keep-all;
 }
 .sub-title {
   font-family: var(--serif);
-  font-size: clamp(20px, 2.4vw, 25px);
+  font-size: clamp(21px, 2.5vw, 29px);
   font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   word-break: keep-all;
 }
-.source-note { margin-top: 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.source-note { margin-top: clamp(28px, 4vw, 44px); font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
 .source-note::before { content: "※ "; }
 
-/* ---------- Story ---------- */
-.name-block {
+/* [사진 슬롯 공통 프레임] 사진이 오면 .photo-frame + 비율 클래스(portrait 4:5 / landscape 3:2 / wide 16:9)로 감싸 쓰세요. */
+.photo-frame { margin: 0; overflow: hidden; border-radius: 18px; background: var(--bg-warm); border: 1px solid var(--line); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.photo-frame.portrait { aspect-ratio: 4 / 5; }
+.photo-frame.landscape { aspect-ratio: 3 / 2; }
+.photo-frame.wide { aspect-ratio: 16 / 9; }
+.photo-frame figcaption { padding: 10px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+/* ---------- Pain points (이런 고민으로 찾으십니다) ---------- */
+.pain-section { padding-top: clamp(56px, 8vw, 104px); }
+.pain-list { border-top: 1px solid var(--ink); }
+.pain-item {
+  width: 100%;
   display: grid;
-  gap: 18px;
-  background: var(--gold-tint);
-  border: 1px solid #EAD8A6;
-  border-radius: 24px;
-  padding: 24px 22px;
-  margin-bottom: 44px;
+  grid-template-columns: 34px 1fr;
+  row-gap: 8px;
+  column-gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  padding: clamp(22px, 3vw, 34px) 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.2s ease;
+}
+@media (min-width: 900px) {
+  .pain-item {
+    grid-template-columns: 56px 1fr minmax(200px, 300px);
+    column-gap: 24px;
+    padding: clamp(26px, 3vw, 38px) 0;
+  }
+}
+.pain-num {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-deep);
+}
+.pain-quote {
+  grid-column: 2;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.55vw, 29px);
+  font-weight: 600;
+  line-height: 1.46;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+  transition: color 0.18s ease;
+}
+.pain-target {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+  transition: color 0.18s ease;
+}
+.pain-target svg { flex-shrink: 0; transition: transform 0.18s ease; }
+@media (min-width: 900px) {
+  .pain-target { grid-column: 3; justify-self: end; text-align: right; }
+}
+.pain-item:hover .pain-quote,
+.pain-item:hover .pain-target { color: var(--gold-deep); }
+.pain-item:hover .pain-target svg { transform: translateX(4px); }
+
+/* ---------- 01 Story ---------- */
+.name-grid {
+  display: grid;
+  gap: 18px 48px;
+  padding: clamp(24px, 3.4vw, 40px) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(48px, 6vw, 80px);
 }
 @media (min-width: 820px) {
-  .name-block { grid-template-columns: auto 1fr; align-items: center; gap: 40px; padding: 34px 38px; }
+  .name-grid { grid-template-columns: auto 1fr; align-items: center; }
 }
-.name-hanja {
-  display: block;
+.name-glyph {
   font-family: var(--serif);
-  font-size: 58px;
+  font-size: clamp(58px, 8.5vw, 100px);
   font-weight: 700;
   color: var(--gold-deep);
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: 0.04em;
 }
-@media (min-width: 820px) { .name-hanja { font-size: 72px; } }
-.name-ko { display: inline-block; margin-top: 4px; font-size: 12.5px; color: var(--muted); letter-spacing: 0.22em; }
+.name-ko { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
 .name-quote {
   font-family: var(--serif);
-  font-size: clamp(18.5px, 2.3vw, 24px);
+  font-size: clamp(20px, 2.5vw, 28px);
   font-weight: 700;
   line-height: 1.5;
+  letter-spacing: -0.015em;
   color: var(--ink);
   word-break: keep-all;
 }
-.name-quote strong { color: var(--gold-deep); }
-.name-note { margin-top: 10px; font-size: 14px; line-height: 1.72; color: var(--muted); word-break: keep-all; }
-@media (min-width: 768px) { .name-note { font-size: 14.5px; } }
+.name-quote strong { color: var(--gold-deep); font-weight: inherit; }
+.name-note { margin-top: 14px; max-width: 580px; font-size: 14.5px; line-height: 1.82; color: var(--muted); word-break: keep-all; }
 
-.story-sub { margin-bottom: 22px; }
+/* [사진 슬롯 2 · Story 강의 현장/프로필] name-grid 아래·story-sub 위에 <figure class="photo-frame landscape story-photo">를 넣으면 됩니다. */
+.story-photo { margin: 0 0 clamp(40px, 5vw, 64px); max-width: 880px; }
 
-.journey { display: grid; gap: 30px; position: relative; }
+.story-sub { margin-bottom: clamp(28px, 3.6vw, 44px); }
+.journey { display: grid; grid-template-columns: 1fr; }
 @media (min-width: 900px) {
-  .journey { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .journey::before {
-    content: "";
-    position: absolute;
-    top: 23px;
-    left: 16.66%;
-    right: 16.66%;
-    height: 2px;
-    background: linear-gradient(90deg, #EAD9A6, var(--gold), #EAD9A6);
-    z-index: 0;
-  }
+  .journey { grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3vw, 44px); }
 }
-.journey-item { position: relative; display: flex; gap: 14px; align-items: flex-start; }
-.journey-item:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 22px;
-  top: 48px;
-  bottom: -30px;
-  width: 2px;
-  background: #E7D49A;
-}
-@media (min-width: 900px) {
-  .journey-item { flex-direction: column; align-items: center; gap: 0; }
-  .journey-item:not(:last-child)::after { display: none; }
-}
-.journey-dot {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #FFFDF7;
-  border: 2px solid var(--gold);
-  color: var(--gold-deep);
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 6px var(--bg);
-}
-@media (min-width: 900px) { .journey-dot { margin-bottom: 14px; } }
-
-.journey-card {
-  flex: 1;
-  min-width: 0;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px 20px 20px;
-  box-shadow: var(--shadow);
+.journey-item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 100%;
+  padding: clamp(20px, 2.6vw, 28px) 0 clamp(22px, 2.8vw, 30px);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
 }
-.journey-period { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--teal); word-break: keep-all; }
-.journey-card h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; }
-.journey-desc { font-size: 14.5px; line-height: 1.72; color: var(--ink-2); word-break: keep-all; }
+@media (min-width: 900px) {
+  .journey-item { border-bottom: 0; padding-bottom: 0; }
+}
+.journey-meta { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.journey-num { font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold-deep); }
+.journey-period { font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--teal); word-break: keep-all; }
+.journey-item h3 {
+  margin: 10px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.journey-desc { font-size: 15px; line-height: 1.82; color: var(--ink-2); word-break: keep-all; }
+.journey-places { margin-top: 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
 .journey-reach {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  background: var(--gold-tint);
-  border: 1px solid #EEDFB6;
-  border-radius: 12px;
-  padding: 10px 13px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: keep-all;
 }
-.journey-reach span { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.journey-reach strong { font-family: var(--serif); font-size: 15.5px; color: var(--gold-deep); line-height: 1.4; text-align: right; word-break: keep-all; }
-@media (max-width: 899px) {
-  .journey-reach { flex-direction: column; align-items: flex-start; gap: 1px; }
-  .journey-reach strong { font-size: 16px; text-align: left; }
-}
-
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-.tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); line-height: 1.5; }
+.journey-reach span { white-space: nowrap; }
+.journey-reach strong { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--gold-deep); text-align: right; line-height: 1.45; }
 
 .pullquote {
-  margin-top: 30px;
-  padding: 22px 22px 20px;
-  border-left: 3px solid var(--gold);
-  background: #FFFDF8;
-  border-radius: 0 18px 18px 0;
+  margin-top: clamp(40px, 5vw, 66px);
+  padding-left: clamp(18px, 2.4vw, 28px);
+  border-left: 2px solid var(--gold);
 }
 .pullquote p {
   font-family: var(--serif);
-  font-size: clamp(18px, 2.2vw, 22px);
+  font-size: clamp(19px, 2.4vw, 27px);
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.52;
+  letter-spacing: -0.015em;
   color: var(--ink);
   word-break: keep-all;
 }
-.pullquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; color: var(--muted); word-break: keep-all; }
+.pullquote cite { display: block; margin-top: 12px; font-style: normal; font-size: 13px; color: var(--muted); word-break: keep-all; }
 
-/* ---------- Philosophy ---------- */
-.philo { --philo-gap: 30px; display: grid; gap: 16px; grid-template-areas: "core" "p1" "p2" "p3" "p4"; }
-@media (min-width: 980px) {
-  .philo {
-    grid-template-columns: 1fr 268px 1fr;
-    grid-template-areas: "p1 core p2" "p3 core p4";
-    gap: 24px var(--philo-gap);
-    align-items: center;
-  }
-}
-.philo-core {
-  grid-area: core;
-  position: relative;
-  z-index: 2;
-  width: min(252px, 74vw);
-  aspect-ratio: 1;
-  margin: 10px auto 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-@media (min-width: 980px) { .philo-core { width: 252px; margin: 0 auto; } }
-.philo-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-.philo-core-text { position: relative; z-index: 1; text-align: center; padding: 0 34px; }
-.core-kicker { display: block; font-size: 10px; letter-spacing: 0.16em; font-weight: 700; color: var(--gold-deep); margin-bottom: 5px; }
-.core-main { font-family: var(--serif); font-size: clamp(19px, 2vw, 21px); font-weight: 700; line-height: 1.38; color: var(--ink); word-break: keep-all; }
-.core-divider { width: 26px; height: 1px; background: var(--gold); margin: 9px auto; }
-.core-means { font-size: 13px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
-.core-means strong { color: var(--gold-deep); font-weight: 700; }
-
-.philo-card {
-  position: relative;
-  z-index: 1;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px 22px 20px;
-  box-shadow: var(--shadow);
-}
-.p1 { grid-area: p1; }
-.p2 { grid-area: p2; }
-.p3 { grid-area: p3; }
-.p4 { grid-area: p4; }
-@media (min-width: 980px) {
-  .p1::after, .p3::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: calc(-1 * (var(--philo-gap) + 14px));
-    width: calc(var(--philo-gap) + 14px);
-    height: 2px;
-    background: linear-gradient(90deg, #E6D29A, var(--gold));
-  }
-  .p2::after, .p4::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: calc(-1 * (var(--philo-gap) + 14px));
-    width: calc(var(--philo-gap) + 14px);
-    height: 2px;
-    background: linear-gradient(270deg, #E6D29A, var(--gold));
-  }
-}
-.philo-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.philo-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--gold-tint);
-  border: 1px solid #E8D6A4;
+/* ---------- 02 Philosophy (2x2 editorial grid) ---------- */
+.philo-statement { max-width: 840px; margin: 0 auto clamp(44px, 5.5vw, 72px); text-align: center; }
+.philo-statement .kicker { margin-bottom: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold-deep); }
+.philo-statement .big {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: clamp(23px, 3.2vw, 36px);
   font-weight: 700;
-  color: var(--gold-deep);
-  flex-shrink: 0;
+  line-height: 1.46;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  word-break: keep-all;
 }
-.philo-card h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.35; letter-spacing: -0.01em; }
-.philo-quote { font-family: var(--serif); font-size: 15.5px; font-weight: 600; line-height: 1.62; color: var(--gold-deep); margin-bottom: 8px; word-break: keep-all; }
-.philo-body { font-size: 14.5px; line-height: 1.72; color: var(--ink-2); word-break: keep-all; }
+.philo-statement .big strong { color: var(--gold-deep); font-weight: inherit; }
+.philo-statement .sub { margin-top: 18px; font-size: 15.5px; line-height: 1.8; color: var(--muted); word-break: keep-all; }
 
-/* ---------- Moments ---------- */
-.moments-grid { display: grid; gap: 16px; }
-@media (min-width: 760px) { .moments-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-.moment-card {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 24px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow);
+.principles { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 760px) {
+  .principles { grid-template-columns: 1fr 1fr; }
+  .principle:nth-child(odd) { padding-right: clamp(24px, 3.6vw, 56px); }
+  .principle:nth-child(even) { padding-left: clamp(24px, 3.6vw, 56px); border-left: 1px solid var(--line-warm); }
 }
-.moment-mark { font-family: var(--serif); font-size: 52px; line-height: 0.62; color: var(--gold); height: 28px; }
-.moment-quote {
+.principle { padding: clamp(24px, 3vw, 36px) 0; border-top: 1px solid var(--line-strong); }
+.principle-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+.principle-num { font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold-deep); }
+.principle h3 {
   font-family: var(--serif);
-  font-size: clamp(17.5px, 2vw, 19.5px);
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.principle-quote {
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-size: 16.5px;
   font-weight: 600;
-  line-height: 1.62;
-  color: var(--ink);
+  line-height: 1.66;
+  color: var(--gold-deep);
   word-break: keep-all;
-  letter-spacing: -0.01em;
 }
-.moment-card figcaption {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  align-items: flex-start;
-}
-.moment-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--teal); background: var(--teal-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-.moment-who { font-size: 13.5px; line-height: 1.62; color: var(--muted); word-break: keep-all; }
-.moment-closing { margin-top: 26px; text-align: center; padding: 24px 20px; background: var(--gold-tint); border: 1px solid #EAD8A6; border-radius: 20px; }
-.moment-closing p { font-family: var(--serif); font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; line-height: 1.55; color: var(--ink); word-break: keep-all; }
-.moment-closing cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; color: var(--muted); }
+.principle-body { font-size: 15px; line-height: 1.84; color: var(--ink-2); word-break: keep-all; }
+.section-warm .source-note { color: var(--muted); }
 
-/* ---------- Tabs (Solutions / Blog) ---------- */
-.tab-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 8px;
-  margin-bottom: 22px;
-  min-width: 0;
-  scrollbar-width: none;
+/* ---------- 03 Method (single ring diagram) ---------- */
+.cycle-wrap { display: grid; gap: clamp(32px, 4vw, 52px); margin-bottom: clamp(52px, 7vw, 88px); }
+.cycle-copy { display: grid; gap: 16px 48px; }
+@media (min-width: 900px) {
+  .cycle-copy { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
 }
-.tab-bar::-webkit-scrollbar { display: none; }
-.tab-btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: #FFFFFF;
-  color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.tab-btn:hover { border-color: var(--gold); }
-.tab-btn.active { background: var(--gold); border-color: #C9A132; color: var(--ink); box-shadow: 0 8px 18px rgba(180, 140, 42, 0.22); }
-.tab-btn:active { transform: scale(0.97); }
-
-.sol-panel { display: grid; gap: 16px; }
-@media (min-width: 768px) { .sol-panel { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-.sol-card {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px 22px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.18s ease, transform 0.18s ease;
-}
-.sol-card:hover { border-color: #E2CD95; transform: translateY(-2px); }
-.sol-badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 4px 10px; border-radius: 999px; }
-.sol-card h3 { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; }
-.sol-card p { font-size: 14.5px; line-height: 1.72; color: var(--ink-2); word-break: keep-all; }
-.sol-foot { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--gold-deep); font-weight: 700; line-height: 1.55; word-break: keep-all; }
-
-/* ---------- Methodology / Cycle ---------- */
-.cycle-box {
-  display: grid;
-  gap: 22px;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 26px 20px;
-  box-shadow: var(--shadow);
-  margin-bottom: 42px;
-}
-@media (min-width: 980px) {
-  .cycle-box { gap: 26px; padding: 36px 34px 34px; }
-}
-.cycle-copy { display: grid; gap: 14px; }
-@media (min-width: 980px) {
-  .cycle-copy { grid-template-columns: 0.72fr 1.28fr; gap: 36px; align-items: start; }
-}
-.cycle-text p { font-size: 15px; line-height: 1.78; color: var(--ink-2); word-break: keep-all; }
-.cycle-text p + p { margin-top: 10px; }
+.cycle-text p { font-size: 15.5px; line-height: 1.85; color: var(--ink-2); word-break: keep-all; }
+.cycle-text p + p { margin-top: 12px; }
 .cycle-lead {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--gold-tint);
-  border: 1px solid #EEDFB6;
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold);
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.65;
   color: var(--gold-deep);
-  font-weight: 600;
   word-break: keep-all;
 }
-.cycle-diagram { min-width: 0; width: 100%; max-width: 860px; margin: 0 auto; }
+.cycle-diagram { min-width: 0; width: 100%; max-width: 960px; margin: 0 auto; }
 .cycle-svg { display: block; width: 100%; height: auto; }
 .cycle-svg text { font-family: var(--sans); }
 .cycle-svg .cn-num { font-family: var(--serif); font-size: 13px; font-weight: 700; fill: var(--gold-deep); letter-spacing: 0.1em; }
-.cycle-svg .cn-title { font-family: var(--serif); font-size: 21px; font-weight: 700; fill: var(--ink); }
-.cycle-svg .cn-sub { font-size: 15px; fill: var(--muted); }
+.cycle-svg .cn-title { font-family: var(--serif); font-size: 22px; font-weight: 700; fill: var(--ink); }
+.cycle-svg .cn-sub { font-size: 14.5px; fill: var(--muted); }
 .cycle-svg .cn-center-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; fill: var(--gold-deep); }
-.cycle-svg .cn-center-title { font-family: var(--serif); font-size: 24px; font-weight: 700; fill: var(--ink); }
-.cycle-svg .cn-center-sub { font-size: 14.5px; fill: var(--muted); }
+.cycle-svg .cn-center-title { font-family: var(--serif); font-size: 26px; font-weight: 700; fill: var(--ink); }
+.cycle-svg .cn-center-sub { font-size: 14px; fill: var(--muted); }
 
 .cycle-mobile { display: flex; flex-direction: column; }
 .cycle-mobile li { position: relative; display: flex; gap: 14px; padding-bottom: 20px; }
-.cycle-mobile li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 40px; bottom: 2px; width: 2px; background: #E7D49A; }
+.cycle-mobile li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 1px; background: var(--line-strong); }
 .cycle-mobile .cm-num {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: #FFFDF7;
-  border: 2px solid var(--gold);
+  background: var(--bg);
+  border: 1.5px solid var(--gold);
   color: var(--gold-deep);
   font-family: var(--serif);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.cycle-mobile h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 2px; }
+.cycle-mobile h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 2px; }
 .cycle-mobile p { font-size: 13.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 .cycle-loop {
   margin-top: 4px;
   padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--gold-tint);
-  border: 1px solid #EEDFB6;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   color: var(--gold-deep);
   font-size: 13px;
   font-weight: 700;
@@ -889,96 +714,165 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   .cycle-svg { display: none; }
 }
 
-.sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.sub-head p { font-size: 13.5px; color: var(--muted); }
+.craft-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin-bottom: clamp(20px, 2.6vw, 28px); }
+.craft-head p { font-size: 13.5px; color: var(--muted); }
+.craft-grid { display: grid; grid-template-columns: 1fr; column-gap: clamp(20px, 2.6vw, 36px); row-gap: 30px; }
+@media (min-width: 640px) { .craft-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .craft-grid { grid-template-columns: repeat(4, 1fr); } }
+.craft { padding-top: 18px; border-top: 1px solid var(--ink); min-width: 0; }
+.craft-num { font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold-deep); }
+.craft h3 { margin: 8px 0; font-family: var(--serif); font-size: 18.5px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.craft p { font-size: 14.5px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; }
+/* [사진 슬롯 3 · 참여형 워크숍 현장] craft-grid 뒤에 <figure class="photo-frame wide method-photo">를 넣으면 됩니다. */
+.method-photo { margin: clamp(36px, 5vw, 56px) 0 0; }
 
-.method-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 640px) { .method-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
-@media (min-width: 980px) { .method-grid { grid-template-columns: repeat(4, 1fr); } }
-.method-card {
-  position: relative;
-  background: #FFFFFF;
+/* ---------- 04 Moments ---------- */
+.moments-grid { display: grid; grid-template-columns: 1fr; gap: clamp(34px, 4.4vw, 56px) clamp(28px, 4vw, 56px); }
+@media (min-width: 760px) { .moments-grid { grid-template-columns: repeat(2, 1fr); } }
+.moment { display: flex; flex-direction: column; padding-top: 6px; min-width: 0; }
+.moment-mark { height: 26px; font-family: var(--serif); font-size: 54px; line-height: 0.6; color: var(--gold); }
+.moment-quote {
+  font-family: var(--serif);
+  font-size: clamp(18.5px, 2.1vw, 22px);
+  font-weight: 600;
+  line-height: 1.66;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.moment figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.moment-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--teal); }
+.moment-who { font-size: 13.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+
+.moment-closing {
+  margin-top: clamp(44px, 5.5vw, 72px);
+  padding: clamp(28px, 4vw, 46px) 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  text-align: center;
+}
+.moment-closing p {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.52;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.moment-closing cite { display: block; margin-top: 12px; font-style: normal; font-size: 13px; color: var(--muted); }
+
+/* ---------- Tabs (Programs / Insights) ---------- */
+.tab-bar {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 34px);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: clamp(26px, 3.4vw, 40px);
+  min-width: 0;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 0 2px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--ink); border-bottom-color: var(--gold-deep); }
+
+/* ---------- 05 Programs ---------- */
+.sol-panel { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .sol-panel { grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); } }
+.sol-card {
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px 20px 20px;
+  border-radius: 16px;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.2vw, 28px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: var(--shadow);
-  min-height: 172px;
-  overflow: hidden;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.method-card::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), #F0D98C); }
-.method-num { font-family: var(--serif); font-size: 15px; color: var(--gold-deep); font-weight: 700; letter-spacing: 0.04em; }
-.method-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; }
-.method-card p { font-size: 14px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.sol-card:hover { border-color: #D9BF77; }
+.sol-card.is-focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216, 176, 60, 0.24); }
+.sol-badge { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--teal); }
+.sol-card h3 { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 22px); font-weight: 700; line-height: 1.44; letter-spacing: -0.01em; color: var(--ink); word-break: keep-all; }
+.sol-card p { font-size: 15px; line-height: 1.8; color: var(--ink-2); word-break: keep-all; }
+.sol-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; line-height: 1.55; color: var(--gold-deep); word-break: keep-all; }
 
-/* ---------- Proof ---------- */
-.proof-top { display: grid; gap: 18px; margin-bottom: 18px; }
-@media (min-width: 900px) { .proof-top { grid-template-columns: 1.05fr 0.95fr; gap: 20px; } }
-.award-box, .cred-box, .client-box, .books-box {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 24px 22px;
-  box-shadow: var(--shadow);
+/* ---------- 06 Proof ---------- */
+.proof-row { display: grid; gap: clamp(32px, 4.4vw, 56px); }
+@media (min-width: 900px) { .proof-row { grid-template-columns: 1.1fr 0.9fr; } }
+.block-title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
-.box-title { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
-.box-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
-.award-list { display: flex; flex-direction: column; gap: 12px; }
-.award-list li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
-.award-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.award-date { flex-shrink: 0; font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--gold-deep); background: var(--gold-tint); border: 1px solid #EEDFB6; border-radius: 8px; padding: 3px 8px; margin-top: 2px; white-space: nowrap; }
-.award-list h4 { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; }
-.award-list p { font-size: 13px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+.award-list li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line-warm); }
+.award-date { padding-top: 2px; font-family: var(--num); font-size: 13px; font-weight: 600; letter-spacing: 0.03em; color: var(--gold-deep); white-space: nowrap; }
+.award-list h4 { font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.award-list p { margin-top: 2px; font-size: 13.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 
-.cred-list { display: flex; flex-direction: column; gap: 11px; }
-.cred-row { display: grid; grid-template-columns: 58px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.65; }
-.cred-row dt { font-weight: 700; color: var(--gold-deep); font-size: 12.5px; padding-top: 1px; }
+.cred-list { margin-top: 2px; }
+.cred-row { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-warm); font-size: 14.5px; line-height: 1.72; }
+.cred-row dt { padding-top: 2px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--gold-deep); }
 .cred-row dd { color: var(--ink-2); word-break: keep-all; }
 
-.proof-layout { display: grid; gap: 18px; }
-@media (min-width: 900px) { .proof-layout { grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; } }
-.client-group { margin-bottom: 16px; }
-.client-group:last-child { margin-bottom: 0; }
-.client-label { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 9px; }
-.client-label span { font-family: var(--serif); font-size: 12px; color: var(--gold-deep); }
-.pill-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
-.client-pill { font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; line-height: 1.5; }
-.client-more { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.client-block { margin-top: clamp(40px, 5vw, 68px); }
+.client-group { display: grid; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line-warm); }
+.client-group:last-of-type { border-bottom: 0; }
+@media (min-width: 760px) { .client-group { grid-template-columns: 190px 1fr; align-items: baseline; } }
+.client-label { display: flex; align-items: baseline; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.client-label span { font-family: var(--serif); font-size: 11.5px; color: var(--gold-deep); letter-spacing: 0.05em; }
+.client-line { font-size: 14.5px; line-height: 1.9; color: var(--ink-2); word-break: keep-all; }
+.client-line span + span::before { content: " · "; color: #AA9F88; }
+.client-more { margin-top: 14px; font-size: 13px; color: var(--muted); }
 
-.books-box { display: flex; flex-direction: column; gap: 10px; }
-.books-box .box-title { margin-bottom: 4px; }
-.book-row { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.book-row h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.45; margin-bottom: 2px; word-break: keep-all; }
-.book-row p { font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
-.book-yr { font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--gold-deep); white-space: nowrap; margin-top: 1px; }
+.books-block { margin-top: clamp(40px, 5vw, 68px); }
+.book-grid { display: grid; grid-template-columns: 1fr; column-gap: clamp(24px, 3.6vw, 56px); }
+@media (min-width: 760px) { .book-grid { grid-template-columns: 1fr 1fr; } }
+.book { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line-warm); }
+.book h4 { font-size: 15.5px; font-weight: 700; line-height: 1.48; color: var(--ink); margin-bottom: 2px; word-break: keep-all; }
+.book p { font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.book-yr { flex-shrink: 0; padding-top: 2px; font-family: var(--num); font-size: 13px; font-weight: 600; color: var(--gold-deep); white-space: nowrap; }
 
-/* ---------- Blog / Insights ---------- */
-.blog-grid { display: grid; gap: 16px; }
-@media (min-width: 720px) { .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+/* ---------- 07 Insights ---------- */
+.blog-grid { display: grid; grid-template-columns: 1fr; gap: clamp(16px, 2vw, 24px); }
+@media (min-width: 720px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
 .blog-card {
-  background: #FFFFFF;
+  width: 100%;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px 20px;
-  box-shadow: var(--shadow);
+  border-radius: 16px;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.2vw, 28px);
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 0.18s ease, border-color 0.18s ease;
-  width: 100%;
+  gap: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 .blog-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-.blog-card:active { transform: scale(0.985); }
+.blog-card:active { transform: scale(0.99); }
 .blog-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
-.blog-cat { font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 4px 10px; border-radius: 999px; }
+.blog-cat { font-weight: 700; letter-spacing: 0.05em; color: var(--teal); }
 .blog-date { color: var(--muted); }
-.blog-card h3 { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; }
-.blog-card p { font-size: 14.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.blog-card h3 { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 22px); font-weight: 700; line-height: 1.44; letter-spacing: -0.01em; color: var(--ink); word-break: keep-all; }
+.blog-card p { font-size: 14.5px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
 .blog-read { margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--gold-deep); display: inline-flex; align-items: center; gap: 6px; }
 
 /* ---------- Article Modal ---------- */
@@ -986,7 +880,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(38, 31, 18, 0.48);
+  background: rgba(36, 30, 18, 0.48);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: none;
@@ -1003,9 +897,9 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   overflow-y: auto;
   background: #FFFDF8;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
-  box-shadow: var(--shadow-lg);
+  border-radius: 20px;
+  padding: 28px 24px calc(28px + env(safe-area-inset-bottom));
+  box-shadow: 0 26px 64px rgba(74, 58, 22, 0.18);
   position: relative;
 }
 .modal-close {
@@ -1019,26 +913,71 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   background: #FFFFFF;
   color: var(--ink);
   font-size: 20px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.modal-title { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.4; margin: 12px 0 14px; padding-right: 48px; word-break: keep-all; color: var(--ink); }
-.modal-body p { font-size: 15px; line-height: 1.8; color: var(--ink-2); margin-bottom: 14px; word-break: keep-all; }
-.modal-callout { background: var(--gold-tint); border: 1px solid #EAD8A6; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.65; color: var(--ink); margin-top: 16px; }
+.modal-title { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.42; margin: 12px 0 16px; padding-right: 48px; word-break: keep-all; color: var(--ink); }
+.modal-body p { font-size: 15px; line-height: 1.82; color: var(--ink-2); margin-bottom: 14px; word-break: keep-all; }
+.modal-callout { margin-top: 18px; padding: 14px 16px; border-left: 2px solid var(--gold); background: var(--gold-tint); font-size: 14px; line-height: 1.7; color: var(--ink); }
 
-/* ---------- Inquiry / CTA ---------- */
-.inquiry-section { background: linear-gradient(180deg, var(--bg-warm) 0%, #F5EEDC 100%); }
-.cta-grid { display: grid; gap: 28px; }
-@media (min-width: 900px) { .cta-grid { grid-template-columns: 0.92fr 1.08fr; align-items: start; gap: 48px; } }
-.cta-title { font-family: var(--serif); font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; line-height: 1.34; color: var(--ink); margin-bottom: 14px; word-break: keep-all; letter-spacing: -0.02em; }
-.cta-desc { font-size: 15.5px; line-height: 1.78; color: var(--ink-2); margin-bottom: 20px; word-break: keep-all; }
-.cta-info-list { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+/* ---------- 08 FAQ ---------- */
+.faq-layout { display: grid; gap: clamp(28px, 4vw, 56px); }
+@media (min-width: 960px) {
+  .faq-layout { grid-template-columns: 0.72fr 1.28fr; align-items: start; }
+  .faq-layout .section-head { position: sticky; top: 100px; margin-bottom: 0; }
+}
+.faq-list { border-top: 1px solid var(--ink); min-width: 0; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(20px, 2.6vw, 28px) 0;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-q {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.faq-q .faq-mark { margin-right: 10px; font-weight: 700; color: var(--gold-deep); }
+.faq-icon { position: relative; flex-shrink: 0; width: 22px; height: 22px; margin-top: 5px; }
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: var(--gold-deep); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+.faq-icon::before { left: 0; right: 0; top: 10px; height: 1.5px; }
+.faq-icon::after { top: 0; bottom: 0; left: 10px; width: 1.5px; }
+.faq-item[open] .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+.faq-a { padding: 0 44px clamp(22px, 2.6vw, 28px) 0; max-width: 720px; }
+.faq-a p { font-size: 15px; line-height: 1.86; color: var(--ink-2); word-break: keep-all; }
+@media (max-width: 600px) { .faq-a { padding-right: 0; } }
+
+/* ---------- 09 Inquiry / Contact ---------- */
+.inquiry-section { background: linear-gradient(180deg, var(--bg-warm) 0%, #F4EDDB 100%); }
+.cta-grid { display: grid; gap: 32px; }
+@media (min-width: 900px) { .cta-grid { grid-template-columns: 0.92fr 1.08fr; align-items: start; gap: 56px; } }
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.8vw, 40px);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+.cta-desc { max-width: 460px; font-size: 16px; line-height: 1.82; color: var(--ink-2); margin-bottom: 24px; word-break: keep-all; }
+.cta-info-list { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; line-height: 1.68; color: var(--ink-2); }
 .cta-info-list li { position: relative; padding-left: 14px; word-break: keep-all; }
 .cta-info-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 .cta-email-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.email-link { color: var(--gold-deep); text-decoration: underline; text-decoration-color: rgba(138, 100, 22, 0.45); text-underline-offset: 3px; user-select: text; -webkit-user-select: text; font-weight: 600; }
+.email-link { color: var(--gold-deep); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(138, 100, 22, 0.45); text-underline-offset: 3px; user-select: text; -webkit-user-select: text; }
 .email-link:hover { text-decoration-color: var(--gold-deep); }
 .copy-btn {
   display: inline-flex;
@@ -1052,22 +991,29 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   color: var(--gold-deep);
   font-size: 12.5px;
   font-weight: 700;
-  cursor: pointer;
   transition: background 0.16s ease, transform 0.16s ease;
   vertical-align: middle;
 }
 .copy-btn:hover { background: var(--gold-tint); }
 .copy-btn:active { transform: scale(0.96); }
 .copy-status { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--gold-deep); min-height: 1.4em; }
-.cta-help { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.cta-help { margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
 
-.form-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(22px, 2.8vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
 .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
 .field input, .field select, .field textarea {
   width: 100%;
   min-height: 46px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--line-strong);
   background: var(--bg);
   color: var(--ink);
@@ -1082,7 +1028,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .form-success {
   display: none;
   padding: 14px 16px;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--gold-tint);
   border: 1px solid #E6D3A0;
   color: var(--ink);
@@ -1095,15 +1041,15 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .inquiry-actions .copy-status { flex-basis: 100%; margin-top: 0; }
 
 /* ---------- Footer ---------- */
-.footer { background: #F1EADA; border-top: 1px solid var(--line); padding: 40px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer { background: #F0E9D7; border-top: 1px solid var(--line); padding: 40px 0 calc(26px + env(safe-area-inset-bottom)); }
 .footer-top { display: grid; gap: 24px; }
-@media (min-width: 820px) { .footer-top { grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; align-items: start; } }
+@media (min-width: 820px) { .footer-top { grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; align-items: start; } }
 .footer-logo { width: 100px; height: auto; margin-bottom: 12px; }
 .footer-tag { font-family: var(--serif); font-size: 15.5px; font-weight: 600; line-height: 1.6; color: var(--ink); word-break: keep-all; }
-.footer-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-deep); margin-bottom: 10px; }
-.footer-links { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
+.footer-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-deep); margin-bottom: 10px; }
+.footer-links { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
 .footer-links a:hover { color: var(--gold-deep); }
-.footer-contact { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.footer-contact { font-size: 13.5px; line-height: 1.72; color: var(--ink-2); word-break: keep-all; }
 .footer-bottom {
   margin-top: 28px;
   padding-top: 18px;
@@ -1128,14 +1074,13 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
     <a href="#top" class="brand" aria-label="금채에듀 홈으로">
-      <img class="brand-logo" src="assets/logo.png" srcset="assets/logo.png 1x, assets/logo@2x.png 2x" alt="금채에듀" width="106" height="35">
+      <img class="brand-logo" src="assets/logo.png" srcset="assets/logo.png 1x, assets/logo@2x.png 2x" alt="금채에듀" width="108" height="36">
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#story">이야기</a>
-      <a href="#philosophy">교육 철학</a>
-      <a href="#solutions">맞춤 교육</a>
-      <a href="#method">참여형 설계</a>
+      <a href="#story">스토리</a>
+      <a href="#solutions">프로그램</a>
       <a href="#insights">인사이트</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="topbar-actions">
       <a href="#inquiry" class="nav-cta">출강 문의</a>
@@ -1146,13 +1091,10 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="모바일 메뉴">
-      <a href="#story">이야기 <small>금채라는 이름</small></a>
-      <a href="#philosophy">교육 철학 <small>목적과 네 가지 원칙</small></a>
-      <a href="#moments">명장면 <small>현장에서 일어난 일</small></a>
-      <a href="#solutions">맞춤 교육 <small>병원 · 기업 · 안전</small></a>
-      <a href="#method">참여형 설계 <small>선순환의 교육</small></a>
-      <a href="#proof">기록 <small>수상 · 출강 · 저서</small></a>
+      <a href="#story">스토리 <small>금채라는 이름과 세 번의 자리</small></a>
+      <a href="#solutions">프로그램 <small>병원 · 기업 · 산업안전</small></a>
       <a href="#insights">인사이트 <small>현장 해부 블로그</small></a>
+      <a href="#faq">FAQ <small>문의 전 궁금한 점</small></a>
       <a href="#inquiry">출강 문의 <small>kacy.son@gmail.com</small></a>
     </nav>
   </div>
@@ -1162,57 +1104,99 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero-sun" viewBox="0 0 600 600" aria-hidden="true">
-      <circle cx="300" cy="300" r="290" fill="none" stroke="#D8B03C" stroke-opacity="0.22" stroke-width="1.5"/>
-      <circle cx="300" cy="300" r="226" fill="none" stroke="#D8B03C" stroke-opacity="0.16" stroke-width="1.5"/>
-      <circle cx="300" cy="300" r="160" fill="none" stroke="#D8B03C" stroke-opacity="0.12" stroke-width="1.5"/>
-      <circle cx="300" cy="300" r="110" fill="#F5E2A4" fill-opacity="0.38"/>
-      <circle cx="300" cy="300" r="52" fill="#EFD58C" fill-opacity="0.32"/>
-    </svg>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="hero-award">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            <span>2027 명강사 <span class="nowrap">(조직 활성화/역량 강화 부문)</span> · 2026 대한민국 교육혁신대상 <span class="nowrap">(병원 교육 부문)</span></span>
+            <span>2027 명강사 <span class="nowrap">(조직 활성화/역량 강화 부문)</span></span>
+            <span class="hero-award-sep" aria-hidden="true">·</span>
+            <span>2026 대한민국 교육혁신대상 <span class="nowrap">(병원 교육 부문)</span></span>
           </p>
           <h1 class="hero-title" id="hero-title">병원에서 사람을 살리던 손이,<br>이제 <span class="mark">조직의 공기</span>를 살립니다.</h1>
-          <p class="hero-sub">사람과 조직을 살리는 것이 목적이고, 교육은 수단입니다. 간호사로 병원에서, 보건관리자로 글로벌 기업에서 사람을 살려온 손예주 대표가 <strong>90% 이상 참여하는 ‘살아 숨 쉬는 강의’</strong>로 조직의 공기를 바꿉니다.</p>
+          <p class="hero-sub">
+            <span class="hero-philosophy">사람과 조직을 살리는 것이 목적이고, 교육은 수단입니다.</span><br>
+            병원과 글로벌 기업에서 사람을 지켜온 손예주 대표가 <strong>90% 이상 참여하는 ‘살아 숨 쉬는 강의’</strong>로 조직의 공기를 바꿉니다.
+          </p>
           <div class="hero-actions">
-            <a href="#solutions" class="btn-primary">맞춤 프로그램 보기
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            <a href="#inquiry" class="btn-primary">출강 문의하기</a>
+            <a href="#solutions" class="text-link">프로그램 보기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
-            <a href="#story" class="btn-ghost">금채의 이야기</a>
           </div>
         </div>
-
-        <aside class="hero-card" aria-label="금채에듀의 교육 철학">
-          <img class="hero-card-logo" src="assets/logo.png" srcset="assets/logo.png 1x, assets/logo@2x.png 2x" alt="금채에듀 로고" width="84" height="28">
-          <div class="quote-mark" aria-hidden="true">“</div>
-          <p class="hero-quote">사람과 조직을 살리는 것이 목적이고,<br>교육은 수단입니다.</p>
-          <div class="hero-by"><strong>손예주</strong> · 금채에듀 대표</div>
-          <div class="hero-name"><span>금채(金琗)</span>개인의 삶과 조직의 미래를 금빛으로 가득 채워 주는 교육 &amp; 컨설팅</div>
-        </aside>
+        <!-- [사진 슬롯 1 · Hero 인물 사진] 금채님이 프로필 사진을 주시면 .hero-grid에 .has-photo 클래스를 붙이고(2단 구성으로 전환)
+             <figure class="photo-frame portrait hero-photo"><img src="assets/portrait.jpg" alt="금채에듀 대표 손예주" width="800" height="1000"></figure>
+             를 .hero-copy 뒤에 넣습니다. 권장: 세로 4:5, 밝은 배경의 상반신 프로필. -->
       </div>
 
-      <div class="metrics" aria-label="주요 지표">
-        <div class="metric">
-          <div class="metric-val">2001~</div>
-          <div class="metric-lbl">강단에 선 해 · 의료·안전보건·교육 현장</div>
+      <div class="hero-metrics" aria-label="주요 지표">
+        <div class="hm">
+          <div class="hm-val">2001<span class="sym">~</span></div>
+          <div class="hm-lbl">강단에 선 해 · 의료·안전보건·교육 현장</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">90%+</div>
-          <div class="metric-lbl">상호작용형 참여 콘텐츠 비중</div>
+        <div class="hm">
+          <div class="hm-val">90<span class="sym">%+</span></div>
+          <div class="hm-lbl">상호작용형 참여 콘텐츠 비중</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">4권</div>
-          <div class="metric-lbl">공저 도서 출간</div>
+        <div class="hm">
+          <div class="hm-val">4<span class="sym">권</span></div>
+          <div class="hm-lbl">공저 도서 출간</div>
         </div>
-        <div class="metric">
-          <div class="metric-val">3.92</div>
-          <div class="metric-lbl">인천시병원간호사회 신규간호사 특강 만족도 (4.0 만점)</div>
+        <div class="hm">
+          <div class="hm-val">3.92</div>
+          <div class="hm-lbl">인천시병원간호사회 신규간호사 특강 만족도 (4.0 만점)</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAIN POINTS (고객의 고민) ===================== -->
+  <section id="pain" class="section pain-section" aria-labelledby="pain-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">BEFORE WE BEGIN</div>
+        <h2 class="section-title" id="pain-title">이런 고민으로<br>찾으십니다</h2>
+        <p class="section-desc">교육 담당자의 현장에서 가장 자주 듣는 말입니다. 하나라도 익숙하다면, 그 지점에서 교육이 시작되어야 합니다. 고민을 누르면 맞는 프로그램으로 안내합니다.</p>
+      </div>
+
+      <ol class="pain-list">
+        <li>
+          <button type="button" class="pain-item" data-tab-target="hospital" data-card-index="0">
+            <span class="pain-num">01</span>
+            <span class="pain-quote">“친절 교육을 해도, 다음 날이면 다시 예전으로 돌아갑니다.”</span>
+            <span class="pain-target">환자경험을 디자인하는 전략적 CS
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="pain-item" data-tab-target="safety" data-card-index="1">
+            <span class="pain-num">02</span>
+            <span class="pain-quote">“법정의무교육 시간이면, 다들 조용히 고개를 숙입니다.”</span>
+            <span class="pain-target">건강한 일터를 만드는 산업안전보건교육
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="pain-item" data-tab-target="hospital" data-card-index="2">
+            <span class="pain-num">03</span>
+            <span class="pain-quote">“번아웃된 직원들에게 ‘힘내라’는 말이 더 이상 닿지 않습니다.”</span>
+            <span class="pain-target">전문직 성장 프로젝트 &amp; 직무 스트레스
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="pain-item" data-tab-target="corporate" data-card-index="0">
+            <span class="pain-num">04</span>
+            <span class="pain-quote">“조직이 지쳤는데, 어디서부터 대화를 열어야 할지 막막합니다.”</span>
+            <span class="pain-target">통(通)하는 팀 커뮤니케이션 &amp; 갈등관리
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1220,19 +1204,18 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   <section id="story" class="section" aria-labelledby="story-title">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">01 — BRAND STORY</div>
+        <div class="eyebrow">01 — STORY</div>
         <h2 class="section-title" id="story-title">‘금채(金琗)’라는 이름에서<br>시작된 이야기</h2>
-        <p class="section-desc">회사 이름은 대표의 호(號)에서 왔습니다. ‘금채’는 개인의 삶과 조직의 미래를 금빛으로 가득 채워 주는 교육과 컨설팅이라는 바람을 담은 이름입니다.</p>
       </div>
 
-      <div class="name-block">
+      <div class="name-grid">
         <div>
-          <span class="name-hanja">金琗</span>
+          <span class="name-glyph" aria-hidden="true">金琗</span>
           <span class="name-ko">금채 · 손예주의 호(號)</span>
         </div>
         <div>
           <p class="name-quote">개인의 삶과 조직의 미래를<br><strong>금빛으로 가득 채워 주는</strong> 교육 &amp; 컨설팅</p>
-          <p class="name-note">로고의 ‘채’ 자에는 머리와 두 다리를 가진 사람의 형상을 담았습니다. 교육의 중심에는 언제나 사람이 있다는 뜻을 함께 새겼습니다.</p>
+          <p class="name-note">‘금채’는 대표의 호에서 왔습니다. 로고의 ‘채’ 자에는 머리와 두 다리를 가진 사람의 형상을 담았습니다. 교육의 중심에는 언제나 사람이 있다는 뜻을 함께 새겼습니다.</p>
         </div>
       </div>
 
@@ -1243,47 +1226,25 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 
       <ol class="journey">
         <li class="journey-item">
-          <div class="journey-dot">01</div>
-          <article class="journey-card">
-            <p class="journey-period">간호사 · 의료 현장</p>
-            <h3>병원에서, 직접 사람을 살리다</h3>
-            <p class="journey-desc">신촌세브란스병원과 한화그룹, 차병원그룹 차움에서 환자 곁을 지켰습니다. 가장 긴박하고 감정 소모가 큰 현장에서, 사람의 마음이 어떻게 지치는지 배웠습니다.</p>
-            <div class="journey-reach"><span>닿았던 사람</span><strong>직접 · 환자 몇 명</strong></div>
-            <div class="tags">
-              <span class="tag">신촌세브란스병원</span>
-              <span class="tag">한화그룹</span>
-              <span class="tag">차움 파트장</span>
-            </div>
-          </article>
+          <p class="journey-meta"><span class="journey-num">01</span><span class="journey-period">간호사 · 의료 현장</span></p>
+          <h3>병원에서, 직접 사람을 살리다</h3>
+          <p class="journey-desc">신촌세브란스병원과 한화그룹, 차병원그룹 차움에서 환자 곁을 지켰습니다. 가장 긴박하고 감정 소모가 큰 현장에서, 사람의 마음이 어떻게 지치는지 배웠습니다.</p>
+          <p class="journey-places">신촌세브란스병원 · 한화그룹 · 차움 파트장</p>
+          <p class="journey-reach"><span>닿았던 사람</span><strong>직접 · 환자 몇 명</strong></p>
         </li>
-
         <li class="journey-item">
-          <div class="journey-dot">02</div>
-          <article class="journey-card">
-            <p class="journey-period">보건관리자 · 글로벌 기업</p>
-            <h3>사업장에서, 직·간접으로 사람을 살리다</h3>
-            <p class="journey-desc">BOSCH 보건관리자, Abbott EHS Specialist로 안전보건 예방 교육과 응급처치를 통해 근로자의 건강과 안전을 지켰습니다. 그때 만난 직원은 적게는 몇백 명, 많게는 몇천 명이었습니다.</p>
-            <div class="journey-reach"><span>닿았던 사람</span><strong>직·간접으로 몇백~몇천 명</strong></div>
-            <div class="tags">
-              <span class="tag">BOSCH Health Manager</span>
-              <span class="tag">Abbott EHS Specialist</span>
-            </div>
-          </article>
+          <p class="journey-meta"><span class="journey-num">02</span><span class="journey-period">보건관리자 · 글로벌 기업</span></p>
+          <h3>사업장에서, 직·간접으로 사람을 살리다</h3>
+          <p class="journey-desc">BOSCH 보건관리자, Abbott EHS Specialist로 안전보건 예방 교육과 응급처치를 통해 근로자의 건강과 안전을 지켰습니다. 그때 만난 직원은 적게는 몇백 명, 많게는 몇천 명이었습니다.</p>
+          <p class="journey-places">BOSCH Health Manager · Abbott EHS Specialist</p>
+          <p class="journey-reach"><span>닿았던 사람</span><strong>직·간접으로 몇백~몇천 명</strong></p>
         </li>
-
         <li class="journey-item">
-          <div class="journey-dot">03</div>
-          <article class="journey-card">
-            <p class="journey-period">강사 · 금채에듀 대표</p>
-            <h3>교육으로, 더 많은 사람을 살리다</h3>
-            <p class="journey-desc">2001년부터 외부 특강과 사내 교육을 이어왔고, 2022년부터 강사로 전업했습니다. “내가 가진 지식과 경험으로 대중 교육을 하면 더 많은 사람을 살릴 수 있지 않을까?” 배운 사람을 통해 예방과 변화가 N명에게 번집니다.</p>
-            <div class="journey-reach"><span>닿는 사람</span><strong>기하급수적으로 N명</strong></div>
-            <div class="tags">
-              <span class="tag">금채에듀 대표</span>
-              <span class="tag">행정안전부 안전교육 전문인력</span>
-              <span class="tag">한국강사교육진흥원 대표 강사</span>
-            </div>
-          </article>
+          <p class="journey-meta"><span class="journey-num">03</span><span class="journey-period">강사 · 금채에듀 대표</span></p>
+          <h3>교육으로, 더 많은 사람을 살리다</h3>
+          <p class="journey-desc">2001년부터 외부 특강과 사내 교육을 이어왔고, 2022년부터 강사로 전업했습니다. “내가 가진 지식과 경험으로 대중 교육을 하면 더 많은 사람을 살릴 수 있지 않을까?” 배운 사람을 통해 예방과 변화가 N명에게 번집니다.</p>
+          <p class="journey-places">금채에듀 대표 · 행정안전부 안전교육 전문인력 · 한국강사교육진흥원 대표 강사</p>
+          <p class="journey-reach"><span>닿는 사람</span><strong>기하급수적으로 N명</strong></p>
         </li>
       </ol>
 
@@ -1291,6 +1252,9 @@ section[id], footer[id] { scroll-margin-top: 76px; }
         <p>“더 많은 사람을 살리겠다는 저의 집념이 불씨가 되어, 강사가 되었습니다.”</p>
         <cite>손예주 대표 — 손예주 대표 인터뷰(질문지 ver2) · 한국프라임저널 수상자 인터뷰</cite>
       </blockquote>
+      <!-- [사진 슬롯 2 · Story] 강의 현장 또는 대표 프로필 사진을 name-grid 아래, story-sub 위에:
+           <figure class="photo-frame landscape story-photo"><img src="assets/story.jpg" alt="..." width="1200" height="800"><figcaption>...</figcaption></figure>
+           권장: 가로 3:2, 실제 강의 현장의 자연스러운 순간. -->
     </div>
   </section>
 
@@ -1300,62 +1264,49 @@ section[id], footer[id] { scroll-margin-top: 76px; }
       <div class="section-head center">
         <div class="eyebrow">02 — PHILOSOPHY</div>
         <h2 class="section-title" id="philosophy-title">교육을 하는 이유는,<br>사람과 조직을 살리는 것입니다</h2>
-        <p class="section-desc">“사람과 조직을 살리는 것이 목적이고, 교육은 수단입니다.” 이 한 문장을 지키기 위해 금채에듀는 네 가지 원칙을 놓지 않습니다.</p>
       </div>
 
-      <div class="philo">
-        <div class="philo-core">
-          <svg class="philo-ring" viewBox="0 0 260 260" aria-hidden="true">
-            <circle cx="130" cy="130" r="128" fill="#FFFDF7" stroke="#D8B03C" stroke-width="2"/>
-            <circle cx="130" cy="130" r="118" fill="none" stroke="#E4CE8E" stroke-width="1"/>
-            <circle cx="130" cy="130" r="112" fill="#FBF3DD"/>
-            <circle cx="130" cy="16" r="4" fill="#D8B03C"/>
-            <circle cx="244" cy="130" r="4" fill="#D8B03C"/>
-            <circle cx="130" cy="244" r="4" fill="#D8B03C"/>
-            <circle cx="16" cy="130" r="4" fill="#D8B03C"/>
-          </svg>
-          <div class="philo-core-text">
-            <span class="core-kicker">OUR PURPOSE</span>
-            <p class="core-main">사람과 조직을<br>살리는 것</p>
-            <div class="core-divider" aria-hidden="true"></div>
-            <p class="core-means">이것이 목적, <strong>교육은 수단</strong></p>
-          </div>
-        </div>
+      <div class="philo-statement">
+        <p class="kicker">OUR PURPOSE</p>
+        <p class="big">사람과 조직을 살리는 것이 <strong>목적</strong>이고,<br>교육은 <strong>수단</strong>입니다.</p>
+        <p class="sub">이 한 문장을 지키기 위해 금채에듀는 네 가지 원칙을 놓지 않습니다.</p>
+      </div>
 
-        <article class="philo-card p1">
-          <div class="philo-head">
-            <span class="philo-num">01</span>
+      <div class="principles">
+        <article class="principle">
+          <div class="principle-top">
+            <span class="principle-num">01</span>
             <h3>살아야 살린다</h3>
           </div>
-          <p class="philo-quote">“내가 먼저 살아야 환자도, 동료도, 조직도 살릴 수 있습니다.”</p>
-          <p class="philo-body">응급 상황에서 가장 먼저 내 구명조끼를 착용하듯, 모든 교육에서 가장 먼저 다루는 것은 ‘자기돌봄과 마인드 리셋’입니다. 지친 마음으로는 진정한 돌봄도 오래 이어갈 수 없기 때문입니다.</p>
+          <p class="principle-quote">“내가 먼저 살아야 환자도, 동료도, 조직도 살릴 수 있습니다.”</p>
+          <p class="principle-body">응급 상황에서 가장 먼저 내 구명조끼를 착용하듯, 모든 교육에서 가장 먼저 다루는 것은 ‘자기돌봄과 마인드 리셋’입니다. 지친 마음으로는 진정한 돌봄도 오래 이어갈 수 없기 때문입니다.</p>
         </article>
 
-        <article class="philo-card p2">
-          <div class="philo-head">
-            <span class="philo-num">02</span>
+        <article class="principle">
+          <div class="principle-top">
+            <span class="principle-num">02</span>
             <h3>현장이 교과서</h3>
           </div>
-          <p class="philo-quote">“교육은 머리로 끝나는 것이 아니라, 현장에서 살아 움직여야 한다.”</p>
-          <p class="philo-body">교육 전후에 현장을 순회하고 인터뷰합니다. ‘왜 이 조직은 지쳐 있는가’라는 질문에서 출발해, 정답을 주입하는 매뉴얼이 아닌 현장의 언어로 커리큘럼을 짭니다.</p>
+          <p class="principle-quote">“교육은 머리로 끝나는 것이 아니라, 현장에서 살아 움직여야 한다.”</p>
+          <p class="principle-body">교육 전후에 현장을 순회하고 인터뷰합니다. ‘왜 이 조직은 지쳐 있는가’라는 질문에서 출발해, 정답을 주입하는 매뉴얼이 아닌 현장의 언어로 커리큘럼을 짭니다.</p>
         </article>
 
-        <article class="philo-card p3">
-          <div class="philo-head">
-            <span class="philo-num">03</span>
+        <article class="principle">
+          <div class="principle-top">
+            <span class="principle-num">03</span>
             <h3>손으로 생각하기</h3>
           </div>
-          <p class="philo-quote">LSP의 핵심은 ‘손으로 생각하기’입니다.</p>
-          <p class="philo-body">말로 꺼내기 힘들었던 조직의 문제와 개인의 감정이 브릭 위에 자연스럽게 드러나며 진짜 대화가 시작됩니다. OX 퀴즈, 퍼즐, 보드게임, 토론, 역할극까지 — 콘텐츠의 90% 이상이 참여형입니다.</p>
+          <p class="principle-quote">LSP의 핵심은 ‘손으로 생각하기’입니다.</p>
+          <p class="principle-body">말로 꺼내기 힘들었던 조직의 문제와 개인의 감정이 브릭 위에 자연스럽게 드러나며 진짜 대화가 시작됩니다. OX 퀴즈, 퍼즐, 보드게임, 토론, 역할극까지 — 콘텐츠의 90% 이상이 참여형입니다.</p>
         </article>
 
-        <article class="philo-card p4">
-          <div class="philo-head">
-            <span class="philo-num">04</span>
+        <article class="principle">
+          <div class="principle-top">
+            <span class="principle-num">04</span>
             <h3>END가 아닌 AND</h3>
           </div>
-          <p class="philo-quote">“END가 아닌 AND, LAST가 아닌 NEXT.”</p>
-          <p class="philo-body">한 번의 교육으로 끝내지 않습니다. 교육장에서 남긴 실천 다짐이 현장에서 이어지고, 다음 변화의 씨앗이 되도록 설계합니다.</p>
+          <p class="principle-quote">“END가 아닌 AND, LAST가 아닌 NEXT.”</p>
+          <p class="principle-body">한 번의 교육으로 끝내지 않습니다. 교육장에서 남긴 실천 다짐이 현장에서 이어지고, 다음 변화의 씨앗이 되도록 설계합니다.</p>
         </article>
       </div>
 
@@ -1363,95 +1314,18 @@ section[id], footer[id] { scroll-margin-top: 76px; }
     </div>
   </section>
 
-  <!-- ===================== 03 MOMENTS ===================== -->
-  <section id="moments" class="section" aria-labelledby="moments-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">03 — MOMENTS</div>
-        <h2 class="section-title" id="moments-title">트로피보다 먼저 떠오르는<br>것은 얼굴들이었습니다</h2>
-        <p class="section-desc">수상 소감을 묻는 질문에 손예주 대표가 가장 먼저 떠올린 것은 상이 아니라 교육장에 앉아 있던 사람들이었습니다. 강의실에서 실제로 일어난 네 장면을 전합니다.</p>
-      </div>
-
-      <div class="moments-grid">
-        <figure class="moment-card">
-          <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">강사님, 제가 번아웃으로 퇴사를 결심했는데 오늘 교육을 듣고 조금 더 버틸 수 있다는 힘이 생겼습니다. 감사합니다.</blockquote>
-          <figcaption>
-            <span class="moment-tag">스트레스 관리 · 마음챙김</span>
-            <p class="moment-who">교육이 끝난 뒤 조용히 다가와 감사 인사를 건넨 간호사님의 말</p>
-          </figcaption>
-        </figure>
-
-        <figure class="moment-card">
-          <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">제가 길을 잃은 환자에게 방향이 아니라 안심을 주는 사람이라는 것을 오늘 처음 알았어요.</blockquote>
-          <figcaption>
-            <span class="moment-tag">환자경험 · 병원 CS</span>
-            <p class="moment-who">병원 CS 교육에서 안내 담당 직원이 남긴 말</p>
-          </figcaption>
-        </figure>
-
-        <figure class="moment-card">
-          <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">어머니가 혼자 식사하시다가 정말 기도 폐쇄가 왔는데, 그 방법을 사용해서 위기를 잘 넘기셨다고 감사 인사를 전해 왔었습니다.</blockquote>
-          <figcaption>
-            <span class="moment-tag">응급처치 · 나비효과</span>
-            <p class="moment-who">지자체 응급처치 교육에서 배운 ‘혼자 있을 때 사용하는 기도 폐쇄 처치법’을 시민이 홀로 계신 어머니께 전해, 실제로 위기를 넘긴 이야기</p>
-          </figcaption>
-        </figure>
-
-        <figure class="moment-card">
-          <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">강사님 덕분에 저를 보호하면서 할 말은 제대로 하는 법을 배웠어요. 정말 감사해요!</blockquote>
-          <figcaption>
-            <span class="moment-tag">자기보호 · 커뮤니케이션</span>
-            <p class="moment-who">교대 근무를 마치고도 교육장에 앉아 있던, 수줍게 비타민 음료를 내밀던 행정팀 직원분의 말</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="moment-closing">
-        <p>“이 상은 그분들의 변화가 쌓여 만들어진 결정체라고 생각합니다.”</p>
-        <cite>손예주 대표 — 한국프라임저널 수상 소감 중</cite>
-      </div>
-
-      <p class="source-note">출처: 한국프라임저널 ‘스승의 날 기념, 대한민국 교육대상 &amp; 교육 혁신 대상 수상자 인터뷰’(김순복 기자)</p>
-    </div>
-  </section>
-
-  <!-- ===================== 04 SOLUTIONS ===================== -->
-  <section id="solutions" class="section section-warm" aria-labelledby="solutions-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">04 — PROGRAMS</div>
-        <h2 class="section-title" id="solutions-title">대상별 맞춤 직강 · 컨설팅</h2>
-        <p class="section-desc">기관의 성격과 구성원 세대, 당면 과제에 맞춰 손예주 대표가 직접 설계하고 직강합니다.</p>
-      </div>
-
-      <div class="tab-bar" role="tablist" aria-label="교육 대상 선택">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="hospital">병원 · 의료기관</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="corporate">기업 · 공공기관</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="safety">산업안전보건 · 예방</button>
-      </div>
-
-      <div id="solutions-panel" class="sol-panel" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ===================== 05 METHOD ===================== -->
+  <!-- ===================== 03 METHOD ===================== -->
   <section id="method" class="section" aria-labelledby="method-title">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">05 — METHOD</div>
+        <div class="eyebrow">03 — METHOD</div>
         <h2 class="section-title" id="method-title">정답을 주입하는 대신,<br>현장에서 살아 움직이는 교육</h2>
         <p class="section-desc">“졸리지 않고, 지루하지 않은 교육은 처음이다!” “재미있고, 실제로 일상에서나 일하면서 쉽게 이용할 수 있어 유익하다!” — 현장에서 가장 많이 듣는 말입니다.</p>
       </div>
 
-      <div class="cycle-box">
+      <div class="cycle-wrap">
         <div class="cycle-copy">
-          <div>
-            <h3 class="sub-title">현장에서 시작해,<br>현장으로 돌아오는 교육</h3>
-          </div>
+          <h3 class="sub-title">현장에서 시작해,<br>현장으로 돌아오는 교육</h3>
           <div class="cycle-text">
             <p>교육 전에 현장을 순회하고 인터뷰하며 ‘왜 이 조직은 지쳐 있는가’를 묻습니다. 교육장에서는 90%가 넘는 참여형 활동으로 몸에 익히고, 스스로 발견한 답을 현장에서 다시 해보게 합니다.</p>
             <p>그 변화를 다시 현장에서 확인하는 것까지가 금채에듀의 한 과정입니다. 이론이 아닌 성찰과 인사이트로 이어지는 선순환의 교육을 지향합니다.</p>
@@ -1460,50 +1334,43 @@ section[id], footer[id] { scroll-margin-top: 76px; }
         </div>
 
         <div class="cycle-diagram">
-          <svg class="cycle-svg" viewBox="0 0 920 620" role="img" aria-label="선순환의 교육 순환도: 01 현장 진단, 02 참여형 체험, 03 성찰·통찰, 04 행동 변화가 현장으로 다시 돌아오는 순환">
-            <!-- ring -->
-            <circle cx="460" cy="310" r="165" fill="none" stroke="#E5D3A3" stroke-width="2"/>
-            <circle cx="460" cy="310" r="151" fill="none" stroke="#EFE3C4" stroke-width="1.5" stroke-dasharray="2 7"/>
-            <!-- arrows (clockwise) -->
-            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(576.7 193.3) rotate(45)"/>
-            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(576.7 426.7) rotate(135)"/>
-            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(343.3 426.7) rotate(225)"/>
-            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(343.3 193.3) rotate(315)"/>
-            <!-- center -->
-            <circle cx="460" cy="310" r="106" fill="#FFFDF7" stroke="#D8B03C" stroke-width="1.5"/>
-            <circle cx="460" cy="310" r="98" fill="#FBF3DD"/>
-            <text x="460" y="279" text-anchor="middle" class="cn-center-kicker">CYCLE OF CHANGE</text>
-            <text x="460" y="308" text-anchor="middle" class="cn-center-title">선순환의 교육</text>
-            <text x="460" y="332" text-anchor="middle" class="cn-center-sub">현장에서 시작해</text>
-            <text x="460" y="351" text-anchor="middle" class="cn-center-sub">현장으로 돌아갑니다</text>
+          <svg class="cycle-svg" viewBox="0 0 920 560" role="img" aria-label="선순환의 교육 순환도: 01 현장 진단, 02 참여형 체험, 03 성찰·통찰, 04 행동 변화가 현장으로 다시 돌아오는 순환">
+            <circle cx="460" cy="300" r="140" fill="none" stroke="#E2D2A6" stroke-width="1.5"/>
+            <circle cx="460" cy="300" r="126" fill="none" stroke="#EDE2C4" stroke-width="1.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(559 201) rotate(45)"/>
+            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(559 399) rotate(135)"/>
+            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(361 399) rotate(225)"/>
+            <path d="M -10 -8 L 10 0 L -10 8 Z" fill="#D8B03C" transform="translate(361 201) rotate(315)"/>
+            <circle cx="460" cy="300" r="100" fill="#FFFDF8" stroke="#D8B03C" stroke-width="1.5"/>
+            <circle cx="460" cy="300" r="92" fill="#FBF3DD"/>
+            <circle cx="460" cy="160" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
+            <circle cx="600" cy="300" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
+            <circle cx="460" cy="440" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
+            <circle cx="320" cy="300" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
+            <text x="460" y="272" text-anchor="middle" class="cn-center-kicker">CYCLE OF CHANGE</text>
+            <text x="460" y="303" text-anchor="middle" class="cn-center-title">선순환의 교육</text>
+            <text x="460" y="329" text-anchor="middle" class="cn-center-sub">현장에서 시작해</text>
+            <text x="460" y="348" text-anchor="middle" class="cn-center-sub">현장으로 돌아갑니다</text>
 
-            <!-- 01 top -->
             <g>
-              <rect x="336" y="40" width="248" height="90" rx="18" fill="#FFFFFF" stroke="#E2D6BC" stroke-width="1.5"/>
-              <text x="460" y="66" text-anchor="middle" class="cn-num">01</text>
-              <text x="460" y="91" text-anchor="middle" class="cn-title">현장 진단</text>
-              <text x="460" y="114" text-anchor="middle" class="cn-sub">교육 전·후 현장 순회와 인터뷰</text>
+              <text x="460" y="44" text-anchor="middle" class="cn-num">01</text>
+              <text x="460" y="74" text-anchor="middle" class="cn-title">현장 진단</text>
+              <text x="460" y="100" text-anchor="middle" class="cn-sub">교육 전·후 현장 순회와 인터뷰</text>
             </g>
-            <!-- 02 right -->
             <g>
-              <rect x="640" y="265" width="248" height="90" rx="18" fill="#FFFFFF" stroke="#E2D6BC" stroke-width="1.5"/>
-              <text x="764" y="291" text-anchor="middle" class="cn-num">02</text>
-              <text x="764" y="316" text-anchor="middle" class="cn-title">참여형 체험</text>
-              <text x="764" y="339" text-anchor="middle" class="cn-sub">OX·퍼즐·보드게임·LSP·역할극</text>
+              <text x="622" y="283" text-anchor="start" class="cn-num">02</text>
+              <text x="622" y="313" text-anchor="start" class="cn-title">참여형 체험</text>
+              <text x="622" y="339" text-anchor="start" class="cn-sub">OX·퍼즐·보드게임·LSP·역할극</text>
             </g>
-            <!-- 03 bottom -->
             <g>
-              <rect x="336" y="490" width="248" height="90" rx="18" fill="#FFFFFF" stroke="#E2D6BC" stroke-width="1.5"/>
-              <text x="460" y="516" text-anchor="middle" class="cn-num">03</text>
-              <text x="460" y="541" text-anchor="middle" class="cn-title">성찰 · 통찰</text>
-              <text x="460" y="564" text-anchor="middle" class="cn-sub">스스로 답을 발견하는 순간</text>
+              <text x="460" y="466" text-anchor="middle" class="cn-num">03</text>
+              <text x="460" y="496" text-anchor="middle" class="cn-title">성찰 · 통찰</text>
+              <text x="460" y="522" text-anchor="middle" class="cn-sub">스스로 답을 발견하는 순간</text>
             </g>
-            <!-- 04 left -->
             <g>
-              <rect x="32" y="265" width="248" height="90" rx="18" fill="#FFFFFF" stroke="#E2D6BC" stroke-width="1.5"/>
-              <text x="156" y="291" text-anchor="middle" class="cn-num">04</text>
-              <text x="156" y="316" text-anchor="middle" class="cn-title">행동 변화</text>
-              <text x="156" y="339" text-anchor="middle" class="cn-sub">교육장 밖, 현장에서의 변화</text>
+              <text x="298" y="283" text-anchor="end" class="cn-num">04</text>
+              <text x="298" y="313" text-anchor="end" class="cn-title">행동 변화</text>
+              <text x="298" y="339" text-anchor="end" class="cn-sub">교육장 밖, 현장에서의 변화</text>
             </g>
           </svg>
 
@@ -1529,33 +1396,111 @@ section[id], footer[id] { scroll-margin-top: 76px; }
         </div>
       </div>
 
-      <div class="sub-head">
+      <div class="craft-head">
         <h3 class="sub-title">현장에서 쓰는 참여형 장치</h3>
         <p>콘텐츠의 90% 이상이 상호작용형입니다.</p>
       </div>
 
-      <div class="method-grid">
-        <article class="method-card">
-          <div class="method-num">01</div>
+      <div class="craft-grid">
+        <article class="craft">
+          <div class="craft-num">01</div>
           <h3>실시간 QR · 웹화이트보드</h3>
           <p>익명으로 실제 민원·현장 고민을 띄우고, 실시간으로 집단지성 해결책을 완성합니다.</p>
         </article>
-        <article class="method-card">
-          <div class="method-num">02</div>
+        <article class="craft">
+          <div class="craft-num">02</div>
           <h3>환자여정지도(PJM) 워크숍</h3>
           <p>방문부터 퇴원까지 접점별 감정 곡선을 직접 그리며 불편을 와우포인트로 전환합니다.</p>
         </article>
-        <article class="method-card">
-          <div class="method-num">03</div>
+        <article class="craft">
+          <div class="craft-num">03</div>
           <h3>LSP 레고 · 보드게임 실습</h3>
           <p>머리로만 듣는 이론 대신 손으로 만들고 역할극으로 체화해 행동 변화를 이끕니다.</p>
         </article>
-        <article class="method-card">
-          <div class="method-num">04</div>
+        <article class="craft">
+          <div class="craft-num">04</div>
           <h3>감정 리셋 · 지문트리 다짐</h3>
           <p>아로마 호흡법으로 지친 마음을 돌보고, 교육 이후에도 이어지는 실천 다짐을 남깁니다.</p>
         </article>
       </div>
+      <!-- [사진 슬롯 3 · 참여형 워크숍 현장] craft-grid 아래에:
+           <figure class="photo-frame wide method-photo"><img src="assets/workshop.jpg" alt="..." width="1600" height="900"><figcaption>...</figcaption></figure>
+           권장: 가로 16:9, 워크숍에서 참가자들이 활동하는 밝고 생동감 있는 장면. -->
+    </div>
+  </section>
+
+  <!-- ===================== 04 MOMENTS ===================== -->
+  <section id="moments" class="section section-warm" aria-labelledby="moments-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">04 — MOMENTS</div>
+        <h2 class="section-title" id="moments-title">트로피보다 먼저 떠오르는<br>것은 얼굴들이었습니다</h2>
+        <p class="section-desc">수상 소감을 묻는 질문에 손예주 대표가 가장 먼저 떠올린 것은 상이 아니라 교육장에 앉아 있던 사람들이었습니다. 강의실에서 실제로 일어난 네 장면을 전합니다.</p>
+      </div>
+
+      <div class="moments-grid">
+        <figure class="moment">
+          <div class="moment-mark" aria-hidden="true">“</div>
+          <blockquote class="moment-quote">강사님, 제가 번아웃으로 퇴사를 결심했는데 오늘 교육을 듣고 조금 더 버틸 수 있다는 힘이 생겼습니다. 감사합니다.</blockquote>
+          <figcaption>
+            <span class="moment-tag">스트레스 관리 · 마음챙김</span>
+            <p class="moment-who">교육이 끝난 뒤 조용히 다가와 감사 인사를 건넨 간호사님의 말</p>
+          </figcaption>
+        </figure>
+
+        <figure class="moment">
+          <div class="moment-mark" aria-hidden="true">“</div>
+          <blockquote class="moment-quote">제가 길을 잃은 환자에게 방향이 아니라 안심을 주는 사람이라는 것을 오늘 처음 알았어요.</blockquote>
+          <figcaption>
+            <span class="moment-tag">환자경험 · 병원 CS</span>
+            <p class="moment-who">병원 CS 교육에서 안내 담당 직원이 남긴 말</p>
+          </figcaption>
+        </figure>
+
+        <figure class="moment">
+          <div class="moment-mark" aria-hidden="true">“</div>
+          <blockquote class="moment-quote">어머니가 혼자 식사하시다가 정말 기도 폐쇄가 왔는데, 그 방법을 사용해서 위기를 잘 넘기셨다고 감사 인사를 전해 왔었습니다.</blockquote>
+          <figcaption>
+            <span class="moment-tag">응급처치 · 나비효과</span>
+            <p class="moment-who">지자체 응급처치 교육에서 배운 ‘혼자 있을 때 사용하는 기도 폐쇄 처치법’을 시민이 홀로 계신 어머니께 전해, 실제로 위기를 넘긴 이야기</p>
+          </figcaption>
+        </figure>
+
+        <figure class="moment">
+          <div class="moment-mark" aria-hidden="true">“</div>
+          <blockquote class="moment-quote">강사님 덕분에 저를 보호하면서 할 말은 제대로 하는 법을 배웠어요. 정말 감사해요!</blockquote>
+          <figcaption>
+            <span class="moment-tag">자기보호 · 커뮤니케이션</span>
+            <p class="moment-who">교대 근무를 마치고도 교육장에 앉아 있던, 수줍게 비타민 음료를 내밀던 행정팀 직원분의 말</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="moment-closing">
+        <p>“이 상은 그분들의 변화가 쌓여 만들어진 결정체라고 생각합니다.”</p>
+        <cite>손예주 대표 — 한국프라임저널 수상 소감 중</cite>
+      </div>
+
+      <p class="source-note">출처: 한국프라임저널 ‘스승의 날 기념, 대한민국 교육대상 &amp; 교육 혁신 대상 수상자 인터뷰’(김순복 기자)</p>
+    </div>
+  </section>
+
+  <!-- ===================== 05 PROGRAMS ===================== -->
+  <section id="solutions" class="section" aria-labelledby="solutions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">05 — PROGRAMS</div>
+        <h2 class="section-title" id="solutions-title">대상별 맞춤 직강 · 컨설팅</h2>
+        <p class="section-desc">기관의 성격과 구성원 세대, 당면 과제에 맞춰 손예주 대표가 직접 설계하고 직강합니다.</p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="교육 대상 선택">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="hospital">병원 · 의료기관</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="corporate">기업 · 공공기관</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="safety">산업안전보건 · 예방</button>
+      </div>
+
+      <div id="solutions-panel" class="sol-panel" role="tabpanel" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1568,9 +1513,9 @@ section[id], footer[id] { scroll-margin-top: 76px; }
         <p class="section-desc">전국 상급종합병원, 대기업, 공공기관 담당자들이 다시 찾는 이유를 수상과 출강 기록, 저서로 확인하세요.</p>
       </div>
 
-      <div class="proof-top">
-        <div class="award-box">
-          <h3 class="box-title">수상 · 선정</h3>
+      <div class="proof-row">
+        <div>
+          <h3 class="block-title">수상 · 선정</h3>
           <ul class="award-list">
             <li>
               <span class="award-date">2026.12</span>
@@ -1603,8 +1548,8 @@ section[id], footer[id] { scroll-margin-top: 76px; }
           </ul>
         </div>
 
-        <div class="cred-box">
-          <h3 class="box-title">약력 · 연재</h3>
+        <div>
+          <h3 class="block-title">약력 · 연재</h3>
           <dl class="cred-list">
             <div class="cred-row">
               <dt>현직</dt>
@@ -1620,118 +1565,68 @@ section[id], footer[id] { scroll-margin-top: 76px; }
             </div>
             <div class="cred-row">
               <dt>연재</dt>
-              <dd>한국강사신문 『손예주의 환자경험중심 병원 CS』 · 한국프라임저널 『손예주의 조직 처방전』</dd>
+              <dd>한국강사신문 『손예주의 환자경험중심 병원 CS』 연재 · 한국프라임저널 『손예주의 조직 처방전』 연재</dd>
             </div>
           </dl>
         </div>
       </div>
 
-      <div class="proof-layout">
-        <div class="client-box">
-          <h3 class="box-title">출강 기관</h3>
+      <div class="client-block">
+        <h3 class="block-title">출강 기관</h3>
 
-          <div class="client-group">
-            <div class="client-label"><span>01</span> 공공기관</div>
-            <div class="pill-cloud">
-              <span class="client-pill">국방부</span>
-              <span class="client-pill">국가유산청</span>
-              <span class="client-pill">병무청</span>
-              <span class="client-pill">경기북부경찰청</span>
-              <span class="client-pill">한국산업인력공단</span>
-              <span class="client-pill">국가철도공단</span>
-              <span class="client-pill">예금보험공사</span>
-              <span class="client-pill">한국해양진흥공사</span>
-              <span class="client-pill">한국동서발전</span>
-              <span class="client-pill">한국국제협력단</span>
-            </div>
-          </div>
-
-          <div class="client-group">
-            <div class="client-label"><span>02</span> 지자체 · 의회 · 교육청</div>
-            <div class="pill-cloud">
-              <span class="client-pill">서울시청</span>
-              <span class="client-pill">부천시청</span>
-              <span class="client-pill">용인시청</span>
-              <span class="client-pill">김천시의회</span>
-              <span class="client-pill">문경시의회</span>
-              <span class="client-pill">강원도교육청</span>
-              <span class="client-pill">김포교육지원청</span>
-              <span class="client-pill">부천교육지원청</span>
-              <span class="client-pill">전북교육청</span>
-            </div>
-          </div>
-
-          <div class="client-group">
-            <div class="client-label"><span>03</span> 기업 · 단체</div>
-            <div class="pill-cloud">
-              <span class="client-pill">삼성전기</span>
-              <span class="client-pill">삼성E&amp;A</span>
-              <span class="client-pill">HD현대인프라코어</span>
-              <span class="client-pill">대상</span>
-              <span class="client-pill">한화토탈에너지스</span>
-              <span class="client-pill">한국GM</span>
-              <span class="client-pill">샤넬코리아</span>
-              <span class="client-pill">대한상공회의소</span>
-            </div>
-          </div>
-
-          <div class="client-group">
-            <div class="client-label"><span>04</span> 병원 · 의료</div>
-            <div class="pill-cloud">
-              <span class="client-pill">한양대학교병원</span>
-              <span class="client-pill">세종충남대학교병원</span>
-              <span class="client-pill">칠곡경북대학교병원</span>
-              <span class="client-pill">한국원자력의학원</span>
-              <span class="client-pill">강원특별자치도재활병원</span>
-              <span class="client-pill">천안의료원</span>
-              <span class="client-pill">순천의료원</span>
-              <span class="client-pill">서귀포의료원</span>
-              <span class="client-pill">강진의료원</span>
-              <span class="client-pill">고양정신병원</span>
-              <span class="client-pill">조선대치과병원</span>
-              <span class="client-pill">제주한라병원</span>
-              <span class="client-pill">나누리병원 (전 지점)</span>
-              <span class="client-pill">인천시병원간호사회</span>
-            </div>
-          </div>
-
-          <div class="client-group">
-            <div class="client-label"><span>05</span> 대학 · 인재원</div>
-            <div class="pill-cloud">
-              <span class="client-pill">차의과대</span>
-              <span class="client-pill">충남대</span>
-              <span class="client-pill">가톨릭관동대</span>
-              <span class="client-pill">한국폴리텍대 인재원</span>
-            </div>
-          </div>
-
-          <p class="client-more">그 외 다수의 공공기관 · 기업 · 병원 · 대학에서 출강하고 있습니다.</p>
+        <div class="client-group">
+          <div class="client-label"><span>01</span> 공공기관</div>
+          <p class="client-line"><span>국방부</span><span>국가유산청</span><span>병무청</span><span>경기북부경찰청</span><span>한국산업인력공단</span><span>국가철도공단</span><span>예금보험공사</span><span>한국해양진흥공사</span><span>한국동서발전</span><span>한국국제협력단</span></p>
         </div>
 
-        <div class="books-box">
-          <h3 class="box-title">저서 · 공저 4권</h3>
-          <div class="book-row">
+        <div class="client-group">
+          <div class="client-label"><span>02</span> 지자체 · 의회 · 교육청</div>
+          <p class="client-line"><span>서울시청</span><span>부천시청</span><span>용인시청</span><span>김천시의회</span><span>문경시의회</span><span>강원도교육청</span><span>김포교육지원청</span><span>부천교육지원청</span><span>전북교육청</span></p>
+        </div>
+
+        <div class="client-group">
+          <div class="client-label"><span>03</span> 기업 · 단체</div>
+          <p class="client-line"><span>삼성전기</span><span>삼성E&amp;A</span><span>HD현대인프라코어</span><span>대상</span><span>한화토탈에너지스</span><span>한국GM</span><span>샤넬코리아</span><span>대한상공회의소</span></p>
+        </div>
+
+        <div class="client-group">
+          <div class="client-label"><span>04</span> 병원 · 의료</div>
+          <p class="client-line"><span>한양대학교병원</span><span>세종충남대학교병원</span><span>칠곡경북대학교병원</span><span>한국원자력의학원</span><span>강원특별자치도재활병원</span><span>천안의료원</span><span>순천의료원</span><span>서귀포의료원</span><span>강진의료원</span><span>고양정신병원</span><span>조선대치과병원</span><span>제주한라병원</span><span>나누리병원 (전 지점)</span><span>인천시병원간호사회</span></p>
+        </div>
+
+        <div class="client-group">
+          <div class="client-label"><span>05</span> 대학 · 인재원</div>
+          <p class="client-line"><span>차의과대</span><span>충남대</span><span>가톨릭관동대</span><span>한국폴리텍대 인재원</span></p>
+        </div>
+
+        <p class="client-more">그 외 다수의 공공기관 · 기업 · 병원 · 대학에서 출강하고 있습니다.</p>
+      </div>
+
+      <div class="books-block">
+        <h3 class="block-title">저서 · 공저 4권</h3>
+        <div class="book-grid">
+          <div class="book">
             <div>
               <h4>강사 섭외 1순위: 그들은 무엇이 다른가</h4>
               <p>공저 · ‘경험 중심 CS’ 파트 집필</p>
             </div>
             <span class="book-yr">2026</span>
           </div>
-          <div class="book-row">
+          <div class="book">
             <div>
               <h4>강사 DNA</h4>
               <p>공저 · 마음의 온도를 1도 올리는 병원 CS</p>
             </div>
             <span class="book-yr">2025</span>
           </div>
-          <div class="book-row">
+          <div class="book">
             <div>
               <h4>집중력 혁명</h4>
               <p>공저 · 골든타임을 장악하는 몰입소생술</p>
             </div>
             <span class="book-yr">2025</span>
           </div>
-          <div class="book-row">
+          <div class="book">
             <div>
               <h4>강사 바이블: 성공의 핵심 Key</h4>
               <p>공저 · 간호사에서 교육 설계자로</p>
@@ -1763,18 +1658,72 @@ section[id], footer[id] { scroll-margin-top: 76px; }
     </div>
   </section>
 
-  <!-- ===================== 08 INQUIRY ===================== -->
+  <!-- ===================== 08 FAQ ===================== -->
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="section-head">
+          <div class="eyebrow">08 — FAQ</div>
+          <h2 class="section-title" id="faq-title">문의 전에,<br>자주 묻는 질문</h2>
+          <p class="section-desc">교육 담당자가 가장 먼저 궁금해하는 다섯 가지를 정리했습니다. 더 궁금한 점은 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 편하게 문의해 주세요.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q"><span class="faq-mark">Q.</span>대상·인원·시간을 우리 기관에 맞출 수 있나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>네. 대상 직군과 인원, 강의 시간에 맞춰 커리큘럼을 다시 설계합니다. 병원·기업·공공기관·지자체·교육청은 물론 관리감독자, 신규 간호사, 보직자 등 참여자에 따라 내용과 난이도가 달라지며, 손예주 대표가 직접 설계하고 직강합니다.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q"><span class="faq-mark">Q.</span>참여형 수업은 실제로 어떻게 진행되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>콘텐츠의 90% 이상이 참여형입니다. OX 퀴즈, 퍼즐, 보드게임, LSP(레고 진지 놀이), 역할극, 실시간 QR·웹 화이트보드, 환자여정지도(PJM) 워크숍을 주제와 현장에 맞게 조합합니다. 듣기만 하는 교육이 아니라 직접 해보고 스스로 답을 발견하는 방식입니다.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q"><span class="faq-mark">Q.</span>사전 진단이나 현장 인터뷰도 포함되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>교육 전 현장을 순회하고 인터뷰하며 ‘왜 이 조직은 지쳐 있는가’를 먼저 묻습니다. 그 답을 바탕으로 현장의 언어로 커리큘럼을 짭니다. 교육 후에도 현장에서의 변화를 확인하는 것까지가 한 과정입니다. 진단의 범위와 방식은 일정·규모에 맞춰 사전 협의로 정합니다.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q"><span class="faq-mark">Q.</span>전국 출강과 비대면 교육도 가능한가요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>서울·수도권부터 제주까지 전국에서 출강해 왔습니다. 비대면·온라인 진행은 프로그램과 일정에 따라 달라질 수 있으니, 먼저 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 문의해 주세요.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q"><span class="faq-mark">Q.</span>견적·일정·세금계산서는 어떻게 문의하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>아래 문의 양식으로 기관명, 관심 분야, 희망 일정과 인원을 남겨 주시거나 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 보내 주세요. 일정 확인 후 견적과 진행 방식, 계약·세금계산서 등 행정 절차를 협의해 안내드립니다.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 INQUIRY ===================== -->
   <section id="inquiry" class="section inquiry-section" aria-labelledby="inquiry-title">
     <div class="wrap">
       <div class="cta-grid">
         <div>
-          <div class="eyebrow">08 — CONTACT</div>
+          <div class="eyebrow">09 — CONTACT</div>
           <h2 class="cta-title" id="inquiry-title">우리 조직의 공기를 바꾸는<br>맞춤 교육, 함께 설계해 볼까요?</h2>
           <p class="cta-desc">기관·대상·희망 시기만 간단히 남겨주시면, 현장에 꼭 맞는 커리큘럼과 진행 방식을 빠르게 제안드립니다.</p>
           <ul class="cta-info-list">
             <li>대표 직강 · 기업 / 공공기관 / 병원 / 지자체 / 교육청</li>
             <li>맞춤 설계 · 사전 질의 반영 · 참여형 워크숍 구성</li>
-            <li>연재 칼럼 · 한국강사신문 『손예주의 환자경험중심 병원 CS』 / 한국프라임저널 『손예주의 조직 처방전』</li>
             <li>문의 이메일 · <span class="cta-email-row"><a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a> <button type="button" id="copy-email" class="copy-btn">이메일 주소 복사</button></span></li>
           </ul>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
@@ -1789,7 +1738,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
             </div>
             <div class="field">
               <label for="name">담당자 성함 · 연락처</label>
-              <input id="name" type="text" placeholder="예: 홍길동 / 010-0000-0000">
+              <input id="name" type="text" placeholder="예: 홍길동 / 담당자 연락처">
             </div>
           </div>
           <div class="field">
@@ -1809,7 +1758,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
           <button type="submit" class="btn-primary">문의 메일 문구 만들기</button>
           <div id="form-success" class="form-success" role="status">
             <div style="margin-bottom: 8px;">아래 문구를 확인한 뒤 <a class="email-link" href="mailto:kacy.son@gmail.com"><strong>kacy.son@gmail.com</strong></a>으로 보내 주세요.</div>
-            <textarea id="inquiry-preview" readonly rows="7" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #E0CE9B; background:#FFFDF8; color:#26231E; font-size:13.5px; line-height:1.55; user-select:text; -webkit-user-select:text;"></textarea>
+            <textarea id="inquiry-preview" readonly rows="7" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #E0CE9B; background:#FFFDF8; color:#24211C; font-size:13.5px; line-height:1.55; user-select:text; -webkit-user-select:text;"></textarea>
             <div id="inquiry-actions" class="inquiry-actions"></div>
           </div>
         </form>
@@ -1840,11 +1789,12 @@ section[id], footer[id] { scroll-margin-top: 76px; }
         <nav class="footer-links" aria-label="푸터 메뉴">
           <a href="#story">금채라는 이름</a>
           <a href="#philosophy">교육 철학</a>
+          <a href="#method">참여형 설계</a>
           <a href="#moments">명장면</a>
           <a href="#solutions">맞춤 교육</a>
-          <a href="#method">참여형 설계</a>
           <a href="#proof">수상 · 출강 · 저서</a>
           <a href="#insights">인사이트</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </div>
       <div>
@@ -2035,15 +1985,32 @@ function closeArticle() {
   document.getElementById("article-modal").classList.remove("open");
 }
 
+function selectSolutionTab(key, focusIndex) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    const active = b.dataset.tab === key;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  try { sessionStorage.setItem("keumchae_sol_tab", key); } catch (err) { /* storage unavailable */ }
+  renderSolutions(key);
+  if (typeof focusIndex === "number" && focusIndex >= 0) {
+    const card = document.querySelectorAll("#solutions-panel .sol-card")[focusIndex];
+    if (card) {
+      card.classList.add("is-focus");
+      window.setTimeout(() => card.classList.remove("is-focus"), 2600);
+    }
+  }
+}
+
 document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => selectSolutionTab(btn.dataset.tab));
+});
+
+/* 고민 → 맞춤 프로그램 연결 */
+document.querySelectorAll(".pain-item").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-tab]").forEach(b => {
-      const active = b === btn;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    sessionStorage.setItem("keumchae_sol_tab", btn.dataset.tab);
-    renderSolutions(btn.dataset.tab);
+    selectSolutionTab(btn.dataset.tabTarget, Number(btn.dataset.cardIndex));
+    document.getElementById("solutions").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
@@ -2054,7 +2021,7 @@ document.querySelectorAll("[data-blog]").forEach(btn => {
       b.classList.toggle("active", active);
       b.setAttribute("aria-selected", active ? "true" : "false");
     });
-    sessionStorage.setItem("keumchae_blog_tab", btn.dataset.blog);
+    try { sessionStorage.setItem("keumchae_blog_tab", btn.dataset.blog); } catch (err) { /* storage unavailable */ }
     renderBlog(btn.dataset.blog);
   });
 });
@@ -2063,6 +2030,29 @@ document.getElementById("modal-close").addEventListener("click", closeArticle);
 document.getElementById("article-modal").addEventListener("click", (e) => {
   if (e.target.id === "article-modal") closeArticle();
 });
+
+/* ---------- Topbar state & mobile menu ---------- */
+const topbar = document.getElementById("topbar");
+function updateTopbar() {
+  topbar.classList.toggle("scrolled", window.scrollY > 6);
+}
+window.addEventListener("scroll", updateTopbar, { passive: true });
+updateTopbar();
+
+const menuBtn = document.getElementById("menu-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+function setMenu(open) {
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  menuBtn.classList.toggle("active", open);
+  mobileMenu.hidden = !open;
+  if (open) updateTopbar();
+}
+menuBtn.addEventListener("click", () => setMenu(mobileMenu.hidden));
+mobileMenu.querySelectorAll("a").forEach(a => {
+  a.addEventListener("click", () => setMenu(false));
+});
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeArticle();
@@ -2070,6 +2060,17 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+/* ---------- FAQ: 한 번에 하나만 열리는 아코디언 ---------- */
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    document.querySelectorAll(".faq-item").forEach(other => {
+      if (other !== item && other.open) other.open = false;
+    });
+  });
+});
+
+/* ---------- Inquiry form & copy ---------- */
 const inquiryForm = document.getElementById("inquiry-form");
 const formSuccess = document.getElementById("form-success");
 const inquiryPreview = document.getElementById("inquiry-preview");
@@ -2157,28 +2158,6 @@ inquiryForm.addEventListener("submit", (e) => {
   inquiryPreview.select();
 });
 
-/* ---------- Topbar state & mobile menu ---------- */
-const topbar = document.getElementById("topbar");
-function updateTopbar() {
-  topbar.classList.toggle("scrolled", window.scrollY > 6);
-}
-window.addEventListener("scroll", updateTopbar, { passive: true });
-updateTopbar();
-
-const menuBtn = document.getElementById("menu-btn");
-const mobileMenu = document.getElementById("mobile-menu");
-function setMenu(open) {
-  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-  menuBtn.classList.toggle("active", open);
-  mobileMenu.hidden = !open;
-  if (open) updateTopbar();
-}
-menuBtn.addEventListener("click", () => setMenu(mobileMenu.hidden));
-mobileMenu.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => setMenu(false));
-});
-
 // Initialize
 let savedSol = "hospital";
 let savedBlog = "all";
@@ -2186,6 +2165,7 @@ try {
   savedSol = sessionStorage.getItem("keumchae_sol_tab") || "hospital";
   savedBlog = sessionStorage.getItem("keumchae_blog_tab") || "all";
 } catch (err) { /* storage unavailable: keep defaults */ }
+if (!SOLUTIONS[savedSol]) savedSol = "hospital";
 document.querySelectorAll("[data-tab]").forEach(b => {
   const active = b.dataset.tab === savedSol;
   b.classList.toggle("active", active);
