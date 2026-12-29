@@ -1153,6 +1153,168 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   color: var(--muted);
 }
 
+/* ============================================================
+   v3.2 — text diet + editorial line infographics
+   ============================================================ */
+/* ---------- v3.2 rhythm: 조금 더 가볍게 ---------- */
+:root { --pad-y: clamp(64px, 8vw, 104px); }
+.section-head { margin-bottom: clamp(34px, 4.4vw, 54px); }
+.pain-section { padding-top: clamp(52px, 7vw, 92px); }
+.hero-sub { max-width: 780px; }
+
+.ico { display: block; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 더 읽기 details (shared) ---------- */
+.more-details { margin-top: clamp(22px, 2.8vw, 34px); border-top: 1px solid var(--line-strong); }
+.more-details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 16px 0; cursor: pointer; list-style: none;
+  font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--gold-deep);
+  transition: color 0.16s ease;
+}
+.more-details > summary::-webkit-details-marker { display: none; }
+.more-details > summary:hover { color: var(--ink); }
+.md-ico { position: relative; width: 18px; height: 18px; flex-shrink: 0; }
+.md-ico::before, .md-ico::after { content: ""; position: absolute; background: var(--gold-deep); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+.md-ico::before { left: 0; right: 0; top: 8px; height: 1.5px; }
+.md-ico::after { top: 0; bottom: 0; left: 8px; width: 1.5px; }
+.more-details[open] > summary .md-ico::after { transform: rotate(90deg); opacity: 0; }
+.more-body { padding: 4px 0 24px; display: grid; gap: 18px; }
+.more-body p { font-size: 14.5px; line-height: 1.82; color: var(--ink-2); word-break: keep-all; max-width: 780px; }
+.more-item h4 { margin-bottom: 4px; font-family: var(--serif); font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.more-meta { margin-top: 4px; font-size: 12.5px !important; line-height: 1.6 !important; color: var(--muted) !important; }
+.more-body blockquote { margin: 0; padding-left: 16px; border-left: 2px solid var(--gold); }
+.more-body > blockquote { grid-column: 1 / -1; }
+.more-body blockquote p { font-family: var(--serif); font-weight: 700; color: var(--ink); }
+.more-body blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; color: var(--muted); }
+@media (min-width: 760px) { .more-body.two-col { grid-template-columns: 1fr 1fr; gap: 22px 40px; align-content: start; } }
+
+/* ---------- Pain: 한 줄씩 뾰족하게 ---------- */
+.pain-quote { font-size: clamp(18px, 2.2vw, 26px); }
+@media (min-width: 900px) {
+  .pain-item { grid-template-columns: 56px 1fr minmax(180px, 240px); }
+}
+
+/* ---------- 01 Story: 커리어 여정 노드 인포그래픽 ---------- */
+.name-oneline { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.name-oneline::before { content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 10px; vertical-align: middle; background: var(--gold); }
+
+.journey-viz { margin-top: 4px; }
+.journey-svg { display: none; width: 100%; height: auto; }
+.journey-svg text { font-family: var(--sans); }
+.journey-svg .jv-num { font-family: var(--num); font-size: 17px; font-weight: 600; fill: var(--gold-deep); }
+.journey-svg .jv-role { font-size: 13.5px; font-weight: 700; fill: var(--teal); letter-spacing: 0.01em; }
+.journey-svg .jv-title { font-family: var(--serif); font-size: 25px; font-weight: 700; fill: var(--ink); }
+.journey-svg .jv-desc { font-size: 14px; fill: var(--muted); }
+.journey-svg .jv-reach-k { font-size: 11.5px; fill: var(--muted); letter-spacing: 0.04em; }
+.journey-svg .jv-reach-v { font-family: var(--serif); font-size: 18px; font-weight: 700; fill: var(--gold-deep); }
+
+.journey-mobile { display: flex; flex-direction: column; margin-top: 8px; }
+.journey-mobile li { position: relative; display: flex; gap: 16px; padding-bottom: 24px; }
+.journey-mobile li:last-child { padding-bottom: 0; }
+.journey-mobile li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 42px; bottom: 2px; width: 1px; background: var(--line-strong); }
+.jm-num {
+  position: relative; z-index: 1; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg); border: 1.5px solid var(--gold);
+  color: var(--gold-deep); font-family: var(--num); font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.jm-body { min-width: 0; padding-top: 1px; }
+.jm-role { font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--teal); }
+.jm-body h3 { margin: 2px 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.jm-line { font-size: 13.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.jm-reach { margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+.jm-reach strong { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--gold-deep); text-align: right; line-height: 1.45; }
+@media (min-width: 960px) {
+  .journey-svg { display: block; }
+  .journey-mobile { display: none; }
+}
+
+/* ---------- 02 Philosophy: 아이콘 + 1줄 인용 ---------- */
+.principle { padding: clamp(20px, 2.4vw, 28px) 0; }
+.principle-top { align-items: center; gap: 12px; margin-bottom: 10px; }
+.principle-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line-warm); background: #FFFDF8; color: var(--teal);
+}
+.principle-ico .ico { width: 25px; height: 25px; }
+.principle-quote { font-size: 15.5px; line-height: 1.65; margin-bottom: 0; }
+
+/* ---------- Why keumchae: 아이콘 + 참여형 비중 시각화 ---------- */
+.diff-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.diff-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--line-warm); background: #FFFDF8; color: var(--teal);
+}
+.diff-ico .ico { width: 27px; height: 27px; }
+.diff-body { margin-top: 8px; font-size: 14px; line-height: 1.7; }
+.diff-ratio {
+  display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px 22px;
+  margin-top: clamp(22px, 2.6vw, 32px); padding-top: clamp(18px, 2.2vw, 26px);
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 760px) {
+  .diff-ratio { grid-template-columns: 104px 1fr; gap: 14px 32px; max-width: 720px; }
+}
+.ratio-donut { display: block; width: 84px; height: 84px; }
+@media (min-width: 760px) { .ratio-donut { width: 104px; height: 104px; } }
+.ratio-donut text { font-family: var(--sans); }
+.ratio-donut .rd-val { font-family: var(--num); font-size: 22px; font-weight: 600; fill: var(--ink); }
+.ratio-donut .rd-lbl { font-size: 11.5px; font-weight: 700; fill: var(--teal); letter-spacing: 0.04em; }
+.ratio-head { font-family: var(--serif); font-size: clamp(16px, 1.7vw, 19px); font-weight: 700; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.ratio-head .r-teal { color: var(--teal); }
+.ratio-head .r-gold { color: var(--gold-deep); }
+.ratio-vs { font-family: var(--num); font-size: 12px; letter-spacing: 0.16em; color: var(--muted); margin: 0 4px; }
+.ratio-bar { display: flex; height: 9px; margin-top: 11px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.ratio-p { width: 90%; background: var(--teal); }
+.ratio-l { width: 10%; background: var(--gold-soft); }
+.ratio-note { margin-top: 9px; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+
+/* ---------- 03 Method: 인포그래픽 주인공 + 장치 아이콘 ---------- */
+.cycle-heading { text-align: center; margin-bottom: 12px; }
+.cycle-quote { max-width: 640px; margin: 0 auto clamp(18px, 2.4vw, 28px); text-align: center; font-family: var(--serif); font-size: clamp(15px, 1.5vw, 17px); font-weight: 600; line-height: 1.65; color: var(--gold-deep); word-break: keep-all; }
+.craft-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.craft-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: #FFFDF8; color: var(--teal);
+}
+.craft-ico .ico { width: 24px; height: 24px; }
+.craft h3 { margin: 12px 0 6px; font-size: 17.5px; }
+.craft p { font-size: 13.5px; line-height: 1.65; }
+
+/* ---------- 06 Proof: 출강 5분류 타일 ---------- */
+.client-tiles {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 14px; border-top: 1px solid var(--line-strong);
+}
+.client-tile { padding: 18px 14px 18px 0; border-bottom: 1px solid var(--line-warm); min-width: 0; }
+.client-tile:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line-warm); }
+@media (min-width: 900px) {
+  .client-tiles { grid-template-columns: repeat(5, 1fr); }
+  .client-tile { padding: 20px 14px 8px 18px; border-bottom: 0; border-left: 1px solid var(--line-warm); }
+  .client-tile:first-child { padding-left: 0; border-left: 0; }
+}
+.ct-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%; margin-bottom: 10px;
+  border: 1px solid var(--line-warm); background: #FFFDF8; color: var(--teal);
+}
+.ct-ico .ico { width: 22px; height: 22px; }
+.ct-name { display: flex; align-items: baseline; gap: 7px; font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.ct-num { font-family: var(--serif); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-deep); }
+.ct-keys { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.client-details { margin-top: 6px; }
+.cred-lead { margin-top: 14px; font-size: 14px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.cred-lines { margin-top: 10px; border-top: 1px solid var(--line-warm); }
+.cred-lines li { display: grid; grid-template-columns: 42px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-warm); font-size: 13.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.cred-k { padding-top: 1px; font-size: 12.5px; font-weight: 700; color: var(--gold-deep); }
+.cred-details { margin-top: 4px; }
+.cred-details .cred-list { margin-top: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
@@ -1204,8 +1366,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
           </p>
           <h1 class="hero-title" id="hero-title">병원에서 사람을 살리던 손이,<br>이제 <span class="mark">조직의 공기</span>를 살립니다.</h1>
           <p class="hero-sub">
-            <span class="hero-philosophy">사람과 조직을 살리는 것이 목적이고, 교육은 수단입니다.</span><br>
-            병원과 글로벌 기업에서 사람을 지켜온 손예주 대표가 <strong>90% 이상 참여하는 ‘살아 숨 쉬는 강의’</strong>로 조직의 공기를 바꿉니다.
+            병원과 글로벌 기업에서 사람을 지켜온 손예주 대표의 <strong>90% 이상 참여하는 ‘살아 숨 쉬는 강의’</strong>입니다.
           </p>
           <div class="hero-actions">
             <a href="#inquiry" class="btn-primary">출강 문의하기</a>
@@ -1222,22 +1383,22 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="hero-pillars" aria-label="금채에듀의 세 가지 축">
         <div class="pillar">
           <p class="pillar-head"><span class="pillar-en">PEOPLE</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">사람의 성장</span></p>
-          <p class="pillar-desc">지친 개인이 스스로의 힘을 되찾도록 돕습니다.</p>
+          <p class="pillar-desc">스스로 일어서는 힘</p>
         </div>
         <div class="pillar">
           <p class="pillar-head"><span class="pillar-en">CULTURE</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">조직의 변화</span></p>
-          <p class="pillar-desc">공감과 대화가 살아 숨 쉬는 일터를 설계합니다.</p>
+          <p class="pillar-desc">살아 숨 쉬는 일터</p>
         </div>
         <div class="pillar">
           <p class="pillar-head"><span class="pillar-en">IMPACT</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">지속되는 가치</span></p>
-          <p class="pillar-desc">교육장 밖 현장에서 이어지는 변화를 만듭니다.</p>
+          <p class="pillar-desc">현장에서 이어지는 변화</p>
         </div>
       </div>
 
       <div class="hero-metrics" aria-label="주요 지표">
         <div class="hm">
           <div class="hm-val">2001<span class="sym">~</span></div>
-          <div class="hm-lbl">강단에 선 해 · 의료·안전보건·교육 현장</div>
+          <div class="hm-lbl">의료·안전보건·교육 현장</div>
         </div>
         <div class="hm">
           <div class="hm-val">90<span class="sym">%+</span></div>
@@ -1248,8 +1409,8 @@ section[id], footer[id] { scroll-margin-top: 64px; }
           <div class="hm-lbl">공저 도서 출간</div>
         </div>
         <div class="hm">
-          <div class="hm-val">3.92</div>
-          <div class="hm-lbl">인천시병원간호사회 신규간호사 특강 만족도 (4.0 만점)</div>
+          <div class="hm-val">3.92<span class="sym">/4.0</span></div>
+          <div class="hm-lbl">인천시병원간호사회 특강 만족도</div>
         </div>
       </div>
     </div>
@@ -1261,14 +1422,14 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">BEFORE WE BEGIN</div>
         <h2 class="section-title" id="pain-title">이런 고민으로<br>찾으십니다</h2>
-        <p class="section-desc">교육 담당자의 현장에서 가장 자주 듣는 말입니다. 하나라도 익숙하다면, 그 지점에서 교육이 시작되어야 합니다. 고민을 누르면 맞는 프로그램으로 안내합니다.</p>
+        <p class="section-desc">눌러서 맞는 프로그램으로 안내받으세요.</p>
       </div>
 
       <ol class="pain-list">
         <li>
           <button type="button" class="pain-item" data-tab-target="hospital" data-card-index="0">
             <span class="pain-num">01</span>
-            <span class="pain-quote">“친절 교육을 해도, 다음 날이면 다시 예전으로 돌아갑니다.”</span>
+            <span class="pain-quote">“친절 교육해도, 다음 날이면 제자리입니다.”</span>
             <span class="pain-target">환자경험을 디자인하는 전략적 CS
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </span>
@@ -1277,7 +1438,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <li>
           <button type="button" class="pain-item" data-tab-target="safety" data-card-index="1">
             <span class="pain-num">02</span>
-            <span class="pain-quote">“법정의무교육 시간이면, 다들 조용히 고개를 숙입니다.”</span>
+            <span class="pain-quote">“법정의무교육, 다들 고개를 숙입니다.”</span>
             <span class="pain-target">건강한 일터를 만드는 산업안전보건교육
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </span>
@@ -1286,7 +1447,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <li>
           <button type="button" class="pain-item" data-tab-target="hospital" data-card-index="2">
             <span class="pain-num">03</span>
-            <span class="pain-quote">“번아웃된 직원들에게 ‘힘내라’는 말이 더 이상 닿지 않습니다.”</span>
+            <span class="pain-quote">“번아웃된 직원에게 ‘힘내라’가 닿지 않습니다.”</span>
             <span class="pain-target">전문직 성장 프로젝트 &amp; 직무 스트레스
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </span>
@@ -1295,7 +1456,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <li>
           <button type="button" class="pain-item" data-tab-target="corporate" data-card-index="0">
             <span class="pain-num">04</span>
-            <span class="pain-quote">“조직이 지쳤는데, 어디서부터 대화를 열어야 할지 막막합니다.”</span>
+            <span class="pain-quote">“조직이 지쳤는데, 대화를 어디서 열지 막막합니다.”</span>
             <span class="pain-target">통(通)하는 팀 커뮤니케이션 &amp; 갈등관리
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </span>
@@ -1320,7 +1481,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         </div>
         <div>
           <p class="name-quote">개인의 삶과 조직의 미래를<br><strong>금빛으로 가득 채워 주는</strong> 교육 &amp; 컨설팅</p>
-          <p class="name-note">‘금채’는 대표의 호에서 왔습니다. 로고의 ‘채’ 자에는 머리와 두 다리를 가진 사람의 형상을 담았습니다. 교육의 중심에는 언제나 사람이 있다는 뜻을 함께 새겼습니다.</p>
+          <p class="name-oneline">‘채’ 자에 사람의 형상, 교육의 중심은 사람.</p>
         </div>
       </div>
 
@@ -1329,34 +1490,99 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <h3 class="sub-title">더 많은 사람을 살리기 위해,<br>사람을 살리는 자리를 세 번 옮겼습니다</h3>
       </div>
 
-      <ol class="journey">
-        <li class="journey-item">
-          <p class="journey-meta"><span class="journey-num">01</span><span class="journey-period">간호사 · 의료 현장</span></p>
-          <h3>병원에서, 직접 사람을 살리다</h3>
-          <p class="journey-desc">신촌세브란스병원과 한화그룹, 차병원그룹 차움에서 환자 곁을 지켰습니다. 가장 긴박하고 감정 소모가 큰 현장에서, 사람의 마음이 어떻게 지치는지 배웠습니다.</p>
-          <p class="journey-places">신촌세브란스병원 · 한화그룹 · 차움 파트장</p>
-          <p class="journey-reach"><span>닿았던 사람</span><strong>직접 · 환자 몇 명</strong></p>
-        </li>
-        <li class="journey-item">
-          <p class="journey-meta"><span class="journey-num">02</span><span class="journey-period">보건관리자 · 글로벌 기업</span></p>
-          <h3>사업장에서, 직·간접으로 사람을 살리다</h3>
-          <p class="journey-desc">BOSCH 보건관리자, Abbott EHS Specialist로 안전보건 예방 교육과 응급처치를 통해 근로자의 건강과 안전을 지켰습니다. 그때 만난 직원은 적게는 몇백 명, 많게는 몇천 명이었습니다.</p>
-          <p class="journey-places">BOSCH Health Manager · Abbott EHS Specialist</p>
-          <p class="journey-reach"><span>닿았던 사람</span><strong>직·간접으로 몇백~몇천 명</strong></p>
-        </li>
-        <li class="journey-item">
-          <p class="journey-meta"><span class="journey-num">03</span><span class="journey-period">강사 · 금채에듀 대표</span></p>
-          <h3>교육으로, 더 많은 사람을 살리다</h3>
-          <p class="journey-desc">2001년부터 외부 특강과 사내 교육을 이어왔고, 2022년부터 강사로 전업했습니다. “내가 가진 지식과 경험으로 대중 교육을 하면 더 많은 사람을 살릴 수 있지 않을까?” 배운 사람을 통해 예방과 변화가 N명에게 번집니다.</p>
-          <p class="journey-places">금채에듀 대표 · 행정안전부 안전교육 전문인력 · 한국강사교육진흥원 대표 강사</p>
-          <p class="journey-reach"><span>닿는 사람</span><strong>기하급수적으로 N명</strong></p>
-        </li>
-      </ol>
+      <div class="journey-viz">
+        <svg class="journey-svg" viewBox="0 0 1040 262" role="img" aria-label="커리어 여정 3단계: 01 간호사, 직접 사람을 살리다 — 닿았던 사람은 환자 몇 명. 02 보건관리자, 지키고 예방하다 — 직·간접으로 몇백~몇천 명. 03 강사·금채에듀 대표, 조직을 살리다 — 기하급수적으로 N명">
+          <line x1="34" y1="64" x2="1002" y2="64" stroke="#D7C9AA" stroke-width="1.4"/>
+          <path d="M1000 57l10 7l-10 7" fill="none" stroke="#D8B03C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M344 57l8 7l-8 7" fill="none" stroke="#D8B03C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M684 57l8 7l-8 7" fill="none" stroke="#D8B03C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <g>
+            <circle cx="180" cy="64" r="29" fill="#FCFAF4" stroke="#D8B03C" stroke-width="1.5"/>
+            <text x="180" y="70" text-anchor="middle" class="jv-num">01</text>
+            <text x="180" y="128" text-anchor="middle" class="jv-role">간호사 · 의료 현장</text>
+            <text x="180" y="162" text-anchor="middle" class="jv-title">직접 사람을 살리다</text>
+            <line x1="110" y1="190" x2="250" y2="190" stroke="#E1D5BA" stroke-width="1"/>
+            <text x="180" y="214" text-anchor="middle" class="jv-reach-k">닿았던 사람</text>
+            <text x="180" y="240" text-anchor="middle" class="jv-reach-v">직접 · 환자 몇 명</text>
+          </g>
+          <g>
+            <circle cx="520" cy="64" r="29" fill="#FCFAF4" stroke="#D8B03C" stroke-width="1.5"/>
+            <text x="520" y="70" text-anchor="middle" class="jv-num">02</text>
+            <text x="520" y="128" text-anchor="middle" class="jv-role">보건관리자 · 글로벌 기업</text>
+            <text x="520" y="162" text-anchor="middle" class="jv-title">지키고 예방하다</text>
+            <line x1="450" y1="190" x2="590" y2="190" stroke="#E1D5BA" stroke-width="1"/>
+            <text x="520" y="214" text-anchor="middle" class="jv-reach-k">닿았던 사람</text>
+            <text x="520" y="240" text-anchor="middle" class="jv-reach-v">직·간접으로 몇백~몇천 명</text>
+          </g>
+          <g>
+            <circle cx="860" cy="64" r="29" fill="#FCFAF4" stroke="#D8B03C" stroke-width="1.5"/>
+            <text x="860" y="70" text-anchor="middle" class="jv-num">03</text>
+            <text x="860" y="128" text-anchor="middle" class="jv-role">강사 · 금채에듀 대표</text>
+            <text x="860" y="162" text-anchor="middle" class="jv-title">조직을 살리다</text>
+            <line x1="790" y1="190" x2="930" y2="190" stroke="#E1D5BA" stroke-width="1"/>
+            <text x="860" y="214" text-anchor="middle" class="jv-reach-k">닿는 사람</text>
+            <text x="860" y="240" text-anchor="middle" class="jv-reach-v">기하급수적으로 N명</text>
+          </g>
+        </svg>
+
+        <ol class="journey-mobile" aria-label="커리어 여정 3단계">
+          <li>
+            <span class="jm-num">01</span>
+            <div class="jm-body">
+              <p class="jm-role">간호사 · 의료 현장</p>
+              <h3>직접 사람을 살리다</h3>
+              <p class="jm-reach"><span>닿았던 사람</span><strong>직접 · 환자 몇 명</strong></p>
+            </div>
+          </li>
+          <li>
+            <span class="jm-num">02</span>
+            <div class="jm-body">
+              <p class="jm-role">보건관리자 · 글로벌 기업</p>
+              <h3>지키고 예방하다</h3>
+              <p class="jm-reach"><span>닿았던 사람</span><strong>직·간접으로 몇백~몇천 명</strong></p>
+            </div>
+          </li>
+          <li>
+            <span class="jm-num">03</span>
+            <div class="jm-body">
+              <p class="jm-role">강사 · 금채에듀 대표</p>
+              <h3>조직을 살리다</h3>
+              <p class="jm-reach"><span>닿는 사람</span><strong>기하급수적으로 N명</strong></p>
+            </div>
+          </li>
+        </ol>
+      </div>
 
       <blockquote class="pullquote">
         <p>“더 많은 사람을 살리겠다는 저의 집념이 불씨가 되어, 강사가 되었습니다.”</p>
-        <cite>손예주 대표 — 손예주 대표 인터뷰(질문지 ver2) · 한국프라임저널 수상자 인터뷰</cite>
+        <cite>손예주 대표 — 한국프라임저널 수상자 인터뷰</cite>
       </blockquote>
+
+      <details class="more-details story-details">
+        <summary>이야기 더 읽기<span class="md-ico" aria-hidden="true"></span></summary>
+        <div class="more-body">
+          <div class="more-item">
+            <h4>‘금채(金琗)’라는 이름</h4>
+            <p>‘금채’는 대표의 호에서 왔습니다. 로고의 ‘채’ 자에는 머리와 두 다리를 가진 사람의 형상을 담았습니다. 교육의 중심에는 언제나 사람이 있다는 뜻을 함께 새겼습니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>01 · 간호사 — 병원에서, 직접 사람을 살리다</h4>
+            <p>신촌세브란스병원과 한화그룹, 차병원그룹 차움에서 환자 곁을 지켰습니다. 가장 긴박하고 감정 소모가 큰 현장에서, 사람의 마음이 어떻게 지치는지 배웠습니다.</p>
+            <p class="more-meta">신촌세브란스병원 · 한화그룹 · 차움 파트장</p>
+          </div>
+          <div class="more-item">
+            <h4>02 · 보건관리자 — 사업장에서, 직·간접으로 사람을 살리다</h4>
+            <p>BOSCH 보건관리자, Abbott EHS Specialist로 안전보건 예방 교육과 응급처치를 통해 근로자의 건강과 안전을 지켰습니다. 그때 만난 직원은 적게는 몇백 명, 많게는 몇천 명이었습니다.</p>
+            <p class="more-meta">BOSCH Health Manager · Abbott EHS Specialist</p>
+          </div>
+          <div class="more-item">
+            <h4>03 · 강사 — 교육으로, 더 많은 사람을 살리다</h4>
+            <p>2001년부터 외부 특강과 사내 교육을 이어왔고, 2022년부터 강사로 전업했습니다. “내가 가진 지식과 경험으로 대중 교육을 하면 더 많은 사람을 살릴 수 있지 않을까?” 배운 사람을 통해 예방과 변화가 N명에게 번집니다.</p>
+            <p class="more-meta">금채에듀 대표 · 행정안전부 안전교육 전문인력 · 한국강사교육진흥원 대표 강사</p>
+          </div>
+        </div>
+      </details>
       <!-- [사진 슬롯 2 · Story] 강의 현장 또는 대표 프로필 사진을 name-grid 아래, story-sub 위에:
            <figure class="photo-frame landscape story-photo"><img src="assets/story.jpg" alt="..." width="1200" height="800"><figcaption>...</figcaption></figure>
            권장: 가로 3:2, 실제 강의 현장의 자연스러운 순간. -->
@@ -1374,48 +1600,68 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="philo-statement">
         <p class="kicker">OUR PURPOSE</p>
         <p class="big">사람과 조직을 살리는 것이 <strong>목적</strong>이고,<br>교육은 <strong>수단</strong>입니다.</p>
-        <p class="sub">이 한 문장을 지키기 위해 금채에듀는 네 가지 원칙을 놓지 않습니다.</p>
       </div>
 
       <div class="principles">
         <article class="principle">
           <div class="principle-top">
+            <span class="principle-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M9.2 9.2l4.2 4.2M18.6 18.6l4.2 4.2M22.8 9.2l-4.2 4.2M13.4 18.6l-4.2 4.2"/></svg></span>
             <span class="principle-num">01</span>
             <h3>살아야 살린다</h3>
           </div>
-          <p class="principle-quote">“내가 먼저 살아야 환자도, 동료도, 조직도 살릴 수 있습니다.”</p>
-          <p class="principle-body">응급 상황에서 가장 먼저 내 구명조끼를 착용하듯, 모든 교육에서 가장 먼저 다루는 것은 ‘자기돌봄과 마인드 리셋’입니다. 지친 마음으로는 진정한 돌봄도 오래 이어갈 수 없기 때문입니다.</p>
+          <p class="principle-quote">“내가 먼저 살아야 환자도, 동료도 살릴 수 있습니다.”</p>
         </article>
 
         <article class="principle">
           <div class="principle-top">
+            <span class="principle-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M16 9c-2.6-2-6-2.4-9-1.5v15c3-.9 6.4-.5 9 1.5 2.6-2 6-2.4 9-1.5v-15c-3-.9-6.4-.5-9 1.5z"/><path d="M16 9v15"/></svg></span>
             <span class="principle-num">02</span>
             <h3>현장이 교과서</h3>
           </div>
-          <p class="principle-quote">“교육은 머리로 끝나는 것이 아니라, 현장에서 살아 움직여야 한다.”</p>
-          <p class="principle-body">교육 전후에 현장을 순회하고 인터뷰합니다. ‘왜 이 조직은 지쳐 있는가’라는 질문에서 출발해, 정답을 주입하는 매뉴얼이 아닌 현장의 언어로 커리큘럼을 짭니다.</p>
+          <p class="principle-quote">“교육은 현장에서 살아 움직여야 합니다.”</p>
         </article>
 
         <article class="principle">
           <div class="principle-top">
+            <span class="principle-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="11" rx="1.5"/><path d="M9.5 14v-3h5v3M17.5 14v-3h5v3"/></svg></span>
             <span class="principle-num">03</span>
             <h3>손으로 생각하기</h3>
           </div>
           <p class="principle-quote">LSP의 핵심은 ‘손으로 생각하기’입니다.</p>
-          <p class="principle-body">말로 꺼내기 힘들었던 조직의 문제와 개인의 감정이 브릭 위에 자연스럽게 드러나며 진짜 대화가 시작됩니다. OX 퀴즈, 퍼즐, 보드게임, 토론, 역할극까지 — 콘텐츠의 90% 이상이 참여형입니다.</p>
         </article>
 
         <article class="principle">
           <div class="principle-top">
+            <span class="principle-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M16 16c-2.2-3.2-4.2-4.8-6.4-4.8a4.8 4.8 0 0 0 0 9.6c2.2 0 4.2-1.6 6.4-4.8zm0 0c2.2 3.2 4.2 4.8 6.4 4.8a4.8 4.8 0 0 0 0-9.6c-2.2 0-4.2 1.6-6.4 4.8z"/></svg></span>
             <span class="principle-num">04</span>
             <h3>END가 아닌 AND</h3>
           </div>
           <p class="principle-quote">“END가 아닌 AND, LAST가 아닌 NEXT.”</p>
-          <p class="principle-body">한 번의 교육으로 끝내지 않습니다. 교육장에서 남긴 실천 다짐이 현장에서 이어지고, 다음 변화의 씨앗이 되도록 설계합니다.</p>
         </article>
       </div>
 
-      <p class="source-note">출처: 한국프라임저널 ‘스승의 날 기념 대한민국 교육대상 &amp; 교육혁신 대상’ 수상자 인터뷰 · 손예주 대표 인터뷰 질문지 ver2</p>
+      <details class="more-details philo-details">
+        <summary>네 가지 원칙 자세히 보기<span class="md-ico" aria-hidden="true"></span></summary>
+        <div class="more-body two-col">
+          <div class="more-item">
+            <h4>01 · 살아야 살린다</h4>
+            <p>응급 상황에서 가장 먼저 내 구명조끼를 착용하듯, 모든 교육에서 가장 먼저 다루는 것은 ‘자기돌봄과 마인드 리셋’입니다. 지친 마음으로는 진정한 돌봄도 오래 이어갈 수 없기 때문입니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>02 · 현장이 교과서</h4>
+            <p>교육 전후에 현장을 순회하고 인터뷰합니다. ‘왜 이 조직은 지쳐 있는가’라는 질문에서 출발해, 정답을 주입하는 매뉴얼이 아닌 현장의 언어로 커리큘럼을 짭니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>03 · 손으로 생각하기</h4>
+            <p>말로 꺼내기 힘들었던 조직의 문제와 개인의 감정이 브릭 위에 자연스럽게 드러나며 진짜 대화가 시작됩니다. OX 퀴즈, 퍼즐, 보드게임, 토론, 역할극까지 — 콘텐츠의 90% 이상이 참여형입니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>04 · END가 아닌 AND</h4>
+            <p>한 번의 교육으로 끝내지 않습니다. 교육장에서 남긴 실천 다짐이 현장에서 이어지고, 다음 변화의 씨앗이 되도록 설계합니다.</p>
+          </div>
+          <p class="more-meta" style="grid-column: 1 / -1;">출처: 한국프라임저널 수상자 인터뷰 · 손예주 대표 인터뷰 질문지 ver2</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1426,24 +1672,46 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <h2 class="diff-title" id="diff-title">금채에듀가 다른 3가지</h2>
       <ol class="diff-grid">
         <li class="diff-item">
-          <div class="diff-num" aria-hidden="true">01</div>
+          <div class="diff-top">
+            <span class="diff-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20.2 20.2L27 27"/><path d="M10 14h1.8l1.3-3.2 1.9 6.2 1.3-3h2.2"/></svg></span>
+            <div class="diff-num" aria-hidden="true">01</div>
+          </div>
           <h3 class="diff-name">현장 분석</h3>
-          <p class="diff-tag">간호사·보건관리자 출신의 시선</p>
-          <p class="diff-body">교육 전 현장 순회와 인터뷰로 ‘왜 이 조직이 지쳐 있는가’의 진짜 원인을 먼저 읽습니다.</p>
+          <p class="diff-tag">간호사 출신의 시선</p>
+          <p class="diff-body">현장 순회·인터뷰로 지친 진짜 원인을 먼저 읽습니다.</p>
         </li>
         <li class="diff-item">
-          <div class="diff-num" aria-hidden="true">02</div>
+          <div class="diff-top">
+            <span class="diff-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><circle cx="9.5" cy="11" r="2.2"/><circle cx="22.5" cy="11" r="2.2"/><circle cx="16" cy="22" r="2.2"/><path d="M11.7 11h8.6M10.5 13l4.2 7M21.5 13l-4.2 7"/></svg></span>
+            <div class="diff-num" aria-hidden="true">02</div>
+          </div>
           <h3 class="diff-name">참여형 방법론</h3>
-          <p class="diff-tag">콘텐츠 90% 이상 상호작용형</p>
-          <p class="diff-body">일방적 강의 대신 OX·퍼즐·보드게임·LSP·역할극으로 몸에 익히고 스스로 답을 찾습니다.</p>
+          <p class="diff-tag">90% 이상 상호작용형</p>
+          <p class="diff-body">OX·퍼즐·LSP·역할극으로 몸에 익히고 답을 찾습니다.</p>
         </li>
         <li class="diff-item">
-          <div class="diff-num" aria-hidden="true">03</div>
+          <div class="diff-top">
+            <span class="diff-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M20.5 11.5l-2.6 7.4-7.4 2.6 2.6-7.4z"/></svg></span>
+            <div class="diff-num" aria-hidden="true">03</div>
+          </div>
           <h3 class="diff-name">실용 콘텐츠</h3>
           <p class="diff-tag">현장으로 돌아가는 변화</p>
-          <p class="diff-body">일회성 특강에 그치지 않고, 교육 이후에도 일상과 일터에서 바로 쓸 수 있는 처방과 도구를 남깁니다.</p>
+          <p class="diff-body">일상과 일터에서 바로 쓰는 처방과 도구를 남깁니다.</p>
         </li>
       </ol>
+
+      <div class="diff-ratio">
+        <svg class="ratio-donut" viewBox="0 0 120 120" role="img" aria-label="참여형 콘텐츠 90% 이상, 일반 강의 10% 도넛 차트">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#E1D5BA" stroke-width="9"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#2E6B62" stroke-width="9" stroke-linecap="round" stroke-dasharray="271.4 301.6" transform="rotate(-90 60 60)"/>
+          <text x="60" y="56" text-anchor="middle" class="rd-val">90%+</text>
+          <text x="60" y="78" text-anchor="middle" class="rd-lbl">참여형</text>
+        </svg>
+        <div class="ratio-copy">
+          <p class="ratio-head">참여형 <span class="r-teal">90%+</span><span class="ratio-vs">·</span>일반 강의 <span class="r-gold">10%</span></p>
+          <div class="ratio-bar" aria-hidden="true"><span class="ratio-p"></span><span class="ratio-l"></span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1453,20 +1721,12 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">03 — METHOD</div>
         <h2 class="section-title" id="method-title">정답을 주입하는 대신,<br>현장에서 살아 움직이는 교육</h2>
-        <p class="section-desc">“졸리지 않고, 지루하지 않은 교육은 처음이다!” “재미있고, 실제로 일상에서나 일하면서 쉽게 이용할 수 있어 유익하다!” — 현장에서 가장 많이 듣는 말입니다.</p>
+        <p class="section-desc">“졸리지 않고, 지루하지 않은 교육은 처음이다!” — 현장의 말.</p>
       </div>
 
       <div class="cycle-wrap">
-        <div class="cycle-copy">
-          <h3 class="sub-title">현장에서 시작해,<br>현장으로 돌아오는 교육</h3>
-          <div class="cycle-text">
-            <p>교육 전에 현장을 순회하고 인터뷰하며 ‘왜 이 조직은 지쳐 있는가’를 묻습니다. 교육장에서는 90%가 넘는 참여형 활동으로 몸에 익히고, 스스로 발견한 답을 현장에서 다시 해보게 합니다.</p>
-            <p>그 변화를 다시 현장에서 확인하는 것까지가 금채에듀의 한 과정입니다. 이론이 아닌 성찰과 인사이트로 이어지는 선순환의 교육을 지향합니다.</p>
-            <p class="cycle-lead">“교육은 머리로 끝나는 것이 아니라, 현장에서 살아 움직여야 한다.” — 손예주</p>
-          </div>
-        </div>
-
         <div class="cycle-diagram">
+          <h3 class="cycle-heading sub-title">현장에서 시작해,<br>현장으로 돌아오는 교육</h3>
           <svg class="cycle-svg" viewBox="0 0 920 560" role="img" aria-label="선순환의 교육 순환도: 01 현장 진단, 02 참여형 체험, 03 성찰·통찰, 04 행동 변화가 현장으로 다시 돌아오는 순환">
             <circle cx="460" cy="300" r="140" fill="none" stroke="#E2D2A6" stroke-width="1.5"/>
             <circle cx="460" cy="300" r="126" fill="none" stroke="#EDE2C4" stroke-width="1.5" stroke-dasharray="1 8" stroke-linecap="round"/>
@@ -1481,14 +1741,12 @@ section[id], footer[id] { scroll-margin-top: 64px; }
             <circle cx="460" cy="440" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
             <circle cx="320" cy="300" r="4.5" fill="#D8B03C" stroke="#FCFAF4" stroke-width="2"/>
             <text x="460" y="272" text-anchor="middle" class="cn-center-kicker">CYCLE OF CHANGE</text>
-            <text x="460" y="303" text-anchor="middle" class="cn-center-title">선순환의 교육</text>
-            <text x="460" y="329" text-anchor="middle" class="cn-center-sub">현장에서 시작해</text>
-            <text x="460" y="348" text-anchor="middle" class="cn-center-sub">현장으로 돌아갑니다</text>
+            <text x="460" y="306" text-anchor="middle" class="cn-center-title">선순환의 교육</text>
 
             <g>
               <text x="460" y="44" text-anchor="middle" class="cn-num">01</text>
               <text x="460" y="74" text-anchor="middle" class="cn-title">현장 진단</text>
-              <text x="460" y="100" text-anchor="middle" class="cn-sub">교육 전·후 현장 순회와 인터뷰</text>
+              <text x="460" y="100" text-anchor="middle" class="cn-sub">현장 순회·인터뷰</text>
             </g>
             <g>
               <text x="622" y="283" text-anchor="start" class="cn-num">02</text>
@@ -1498,19 +1756,19 @@ section[id], footer[id] { scroll-margin-top: 64px; }
             <g>
               <text x="460" y="466" text-anchor="middle" class="cn-num">03</text>
               <text x="460" y="496" text-anchor="middle" class="cn-title">성찰 · 통찰</text>
-              <text x="460" y="522" text-anchor="middle" class="cn-sub">스스로 답을 발견하는 순간</text>
+              <text x="460" y="522" text-anchor="middle" class="cn-sub">스스로 답을 발견</text>
             </g>
             <g>
               <text x="298" y="283" text-anchor="end" class="cn-num">04</text>
               <text x="298" y="313" text-anchor="end" class="cn-title">행동 변화</text>
-              <text x="298" y="339" text-anchor="end" class="cn-sub">교육장 밖, 현장에서의 변화</text>
+              <text x="298" y="339" text-anchor="end" class="cn-sub">현장에서의 변화</text>
             </g>
           </svg>
 
           <ol class="cycle-mobile" aria-label="선순환의 교육 4단계">
             <li>
               <span class="cm-num">01</span>
-              <div><h4>현장 진단</h4><p>교육 전·후 현장 순회와 인터뷰</p></div>
+              <div><h4>현장 진단</h4><p>현장 순회·인터뷰</p></div>
             </li>
             <li>
               <span class="cm-num">02</span>
@@ -1518,11 +1776,11 @@ section[id], footer[id] { scroll-margin-top: 64px; }
             </li>
             <li>
               <span class="cm-num">03</span>
-              <div><h4>성찰 · 통찰</h4><p>스스로 답을 발견하는 순간</p></div>
+              <div><h4>성찰 · 통찰</h4><p>스스로 답을 발견</p></div>
             </li>
             <li>
               <span class="cm-num">04</span>
-              <div><h4>행동 변화</h4><p>교육장 밖, 현장에서의 변화</p></div>
+              <div><h4>행동 변화</h4><p>현장에서의 변화</p></div>
             </li>
           </ol>
           <p class="cycle-loop">↻ 다시, 현장 진단으로 — 선순환의 교육</p>
@@ -1531,29 +1789,40 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 
       <div class="craft-head">
         <h3 class="sub-title">현장에서 쓰는 참여형 장치</h3>
-        <p>콘텐츠의 90% 이상이 상호작용형입니다.</p>
       </div>
 
       <div class="craft-grid">
         <article class="craft">
-          <div class="craft-num">01</div>
+          <div class="craft-top">
+            <span class="craft-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><rect x="5" y="5" width="8" height="8" rx="1"/><rect x="19" y="5" width="8" height="8" rx="1"/><rect x="5" y="19" width="8" height="8" rx="1"/><path d="M19 19h3.5v3.5H19zM25.5 19H27M24.5 25.5H27V23M19 25.5h2.5"/></svg></span>
+            <div class="craft-num">01</div>
+          </div>
           <h3>실시간 QR · 웹화이트보드</h3>
-          <p>익명으로 실제 민원·현장 고민을 띄우고, 실시간으로 집단지성 해결책을 완성합니다.</p>
+          <p>익명으로 올리고 집단지성으로.</p>
         </article>
         <article class="craft">
-          <div class="craft-num">02</div>
+          <div class="craft-top">
+            <span class="craft-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M5 24c4.5-1 5-9 10-9s5.5 6.5 10 4.5 3-9.5 3-9.5"/><circle cx="5" cy="24" r="1.8"/><circle cx="15" cy="15" r="1.8"/><circle cx="25" cy="19.5" r="1.8"/><circle cx="27.5" cy="10" r="1.8"/></svg></span>
+            <div class="craft-num">02</div>
+          </div>
           <h3>환자여정지도(PJM) 워크숍</h3>
-          <p>방문부터 퇴원까지 접점별 감정 곡선을 직접 그리며 불편을 와우포인트로 전환합니다.</p>
+          <p>감정 곡선을 와우포인트로.</p>
         </article>
         <article class="craft">
-          <div class="craft-num">03</div>
+          <div class="craft-top">
+            <span class="craft-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="20" cy="20" r="1" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <div class="craft-num">03</div>
+          </div>
           <h3>LSP 레고 · 보드게임 실습</h3>
-          <p>머리로만 듣는 이론 대신 손으로 만들고 역할극으로 체화해 행동 변화를 이끕니다.</p>
+          <p>손으로 만들고 역할극으로 체화.</p>
         </article>
         <article class="craft">
-          <div class="craft-num">04</div>
+          <div class="craft-top">
+            <span class="craft-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M6 21c3.5-8 10-12 20-12-1 10-5 17-14 17-2.2 0-4.2-1.5-6-5z"/><path d="M8 27c2.5-6.5 6.5-10.5 12.5-13.5"/></svg></span>
+            <div class="craft-num">04</div>
+          </div>
           <h3>감정 리셋 · 지문트리 다짐</h3>
-          <p>아로마 호흡법으로 지친 마음을 돌보고, 교육 이후에도 이어지는 실천 다짐을 남깁니다.</p>
+          <p>아로마 호흡으로 리셋, 실천 다짐까지.</p>
         </article>
       </div>
       <!-- [사진 슬롯 3 · 참여형 워크숍 현장] craft-grid 아래에:
@@ -1568,51 +1837,72 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">04 — MOMENTS</div>
         <h2 class="section-title" id="moments-title">트로피보다 먼저 떠오르는<br>것은 얼굴들이었습니다</h2>
-        <p class="section-desc">수상 소감을 묻는 질문에 손예주 대표가 가장 먼저 떠올린 것은 상이 아니라 교육장에 앉아 있던 사람들이었습니다. 강의실에서 실제로 일어난 네 장면을 전합니다.</p>
+        <p class="section-desc">수상 소감보다 먼저 떠오른 것은, 교육장에 앉아 있던 얼굴들이었습니다.</p>
       </div>
 
       <div class="moments-grid">
         <figure class="moment">
           <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">강사님, 제가 번아웃으로 퇴사를 결심했는데 오늘 교육을 듣고 조금 더 버틸 수 있다는 힘이 생겼습니다. 감사합니다.</blockquote>
+          <blockquote class="moment-quote">강사님, 퇴사를 결심했는데 오늘 교육 듣고 더 버틸 힘이 생겼습니다.</blockquote>
           <figcaption>
             <span class="moment-tag">스트레스 관리 · 마음챙김</span>
-            <p class="moment-who">교육이 끝난 뒤 조용히 다가와 감사 인사를 건넨 간호사님의 말</p>
+            <p class="moment-who">교육 후 감사 인사를 건넨 간호사님</p>
           </figcaption>
         </figure>
 
         <figure class="moment">
           <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">제가 길을 잃은 환자에게 방향이 아니라 안심을 주는 사람이라는 것을 오늘 처음 알았어요.</blockquote>
+          <blockquote class="moment-quote">길 잃은 환자에게 방향이 아니라 안심을 주는 사람이란 걸 처음 알았어요.</blockquote>
           <figcaption>
             <span class="moment-tag">환자경험 · 병원 CS</span>
-            <p class="moment-who">병원 CS 교육에서 안내 담당 직원이 남긴 말</p>
+            <p class="moment-who">병원 CS 안내 담당 직원</p>
           </figcaption>
         </figure>
 
         <figure class="moment">
           <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">어머니가 혼자 식사하시다가 정말 기도 폐쇄가 왔는데, 그 방법을 사용해서 위기를 잘 넘기셨다고 감사 인사를 전해 왔었습니다.</blockquote>
+          <blockquote class="moment-quote">어머니가 홀로 식사하시다 기도 폐쇄가 왔는데, 배운 방법으로 넘기셨습니다.</blockquote>
           <figcaption>
             <span class="moment-tag">응급처치 · 나비효과</span>
-            <p class="moment-who">지자체 응급처치 교육에서 배운 ‘혼자 있을 때 사용하는 기도 폐쇄 처치법’을 시민이 홀로 계신 어머니께 전해, 실제로 위기를 넘긴 이야기</p>
+            <p class="moment-who">지자체 응급처치 교육, 기도 폐쇄 처치법 사례</p>
           </figcaption>
         </figure>
 
         <figure class="moment">
           <div class="moment-mark" aria-hidden="true">“</div>
-          <blockquote class="moment-quote">강사님 덕분에 저를 보호하면서 할 말은 제대로 하는 법을 배웠어요. 정말 감사해요!</blockquote>
+          <blockquote class="moment-quote">강사님 덕분에 저를 보호하면서 할 말은 제대로 하는 법을 배웠어요.</blockquote>
           <figcaption>
             <span class="moment-tag">자기보호 · 커뮤니케이션</span>
-            <p class="moment-who">교대 근무를 마치고도 교육장에 앉아 있던, 수줍게 비타민 음료를 내밀던 행정팀 직원분의 말</p>
+            <p class="moment-who">교대 근무 후 남아 있던 행정팀 직원</p>
           </figcaption>
         </figure>
       </div>
 
-      <div class="moment-closing">
-        <p>“이 상은 그분들의 변화가 쌓여 만들어진 결정체라고 생각합니다.”</p>
-        <cite>손예주 대표 — 한국프라임저널 수상 소감 중</cite>
-      </div>
+      <details class="more-details moments-details">
+        <summary>장면 더 읽기 · 수상 소감<span class="md-ico" aria-hidden="true"></span></summary>
+        <div class="more-body two-col">
+          <blockquote class="more-quote">
+            <p>“이 상은 그분들의 변화가 쌓여 만들어진 결정체라고 생각합니다.”</p>
+            <cite>손예주 대표 — 한국프라임저널 수상 소감</cite>
+          </blockquote>
+          <div class="more-item">
+            <h4>스트레스 관리 · 마음챙김</h4>
+            <p>“강사님, 제가 번아웃으로 퇴사를 결심했는데 오늘 교육을 듣고 조금 더 버틸 수 있다는 힘이 생겼습니다. 감사합니다.” 교육이 끝난 뒤 조용히 다가와 감사 인사를 건넨 간호사님의 말입니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>환자경험 · 병원 CS</h4>
+            <p>“제가 길을 잃은 환자에게 방향이 아니라 안심을 주는 사람이라는 것을 오늘 처음 알았어요.” 병원 CS 교육에서 안내 담당 직원이 남긴 말입니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>응급처치 · 나비효과</h4>
+            <p>“어머니가 혼자 식사하시다가 정말 기도 폐쇄가 왔는데, 그 방법을 사용해서 위기를 잘 넘기셨다고 감사 인사를 전해 왔었습니다.” 지자체 응급처치 교육에서 배운 ‘혼자 있을 때 사용하는 기도 폐쇄 처치법’을 시민이 홀로 계신 어머니께 전해, 실제로 위기를 넘긴 이야기입니다.</p>
+          </div>
+          <div class="more-item">
+            <h4>자기보호 · 커뮤니케이션</h4>
+            <p>“강사님 덕분에 저를 보호하면서 할 말은 제대로 하는 법을 배웠어요. 정말 감사해요!” 교대 근무를 마치고도 교육장에 앉아 있던, 수줍게 비타민 음료를 내밀던 행정팀 직원분의 말입니다.</p>
+          </div>
+        </div>
+      </details>
 
       <p class="source-note">출처: 한국프라임저널 ‘스승의 날 기념, 대한민국 교육대상 &amp; 교육 혁신 대상 수상자 인터뷰’(김순복 기자)</p>
     </div>
@@ -1624,7 +1914,6 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">05 — PROGRAMS</div>
         <h2 class="section-title" id="solutions-title">대상별 맞춤 직강 · 컨설팅</h2>
-        <p class="section-desc">기관의 성격과 구성원 세대, 당면 과제에 맞춰 손예주 대표가 직접 설계하고 직강합니다.</p>
       </div>
 
       <div class="tab-bar" role="tablist" aria-label="교육 대상 선택">
@@ -1643,7 +1932,6 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">06 — TRACK RECORD</div>
         <h2 class="section-title" id="proof-title">기록으로 확인하는<br>금채에듀의 신뢰</h2>
-        <p class="section-desc">전국 상급종합병원, 대기업, 공공기관 담당자들이 다시 찾는 이유를 수상과 출강 기록, 저서로 확인하세요.</p>
       </div>
 
       <div class="proof-row">
@@ -1675,7 +1963,6 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="award-date">2026.09</span>
               <div>
                 <h4>오늘의 인물 — 한국강사신문 브랜딩연구소</h4>
-                <p>한국강사신문 브랜딩연구소 선정</p>
               </div>
             </li>
           </ul>
@@ -1683,90 +1970,142 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 
         <div>
           <h3 class="block-title">약력 · 연재</h3>
-          <dl class="cred-list">
-            <div class="cred-row">
-              <dt>현직</dt>
-              <dd>금채에듀 대표 / 칼럼니스트 &amp; 기자 · 행정안전부 안전교육 전문인력 · 브랜딩 연구소 &amp; 한국강사교육진흥원 대표 강사</dd>
+          <p class="cred-lead">연세대 간호대학 · 前 신촌세브란스·차움, BOSCH·Abbott</p>
+          <ul class="cred-lines">
+            <li><span class="cred-k">연재</span><span>한국강사신문 『손예주의 환자경험중심 병원 CS』 연재</span></li>
+            <li><span class="cred-k">연재</span><span>한국프라임저널 『손예주의 조직 처방전』 연재</span></li>
+          </ul>
+          <details class="more-details cred-details">
+            <summary>약력 자세히 보기<span class="md-ico" aria-hidden="true"></span></summary>
+            <div class="more-body">
+              <dl class="cred-list">
+                <div class="cred-row">
+                  <dt>현직</dt>
+                  <dd>금채에듀 대표 / 칼럼니스트 &amp; 기자 · 행정안전부 안전교육 전문인력 · 브랜딩 연구소 &amp; 한국강사교육진흥원 대표 강사</dd>
+                </div>
+                <div class="cred-row">
+                  <dt>학력</dt>
+                  <dd>연세대학교 간호대학 졸업</dd>
+                </div>
+                <div class="cred-row">
+                  <dt>전직</dt>
+                  <dd>Abbott EHS Specialist · BOSCH Health Manager · 차병원그룹 차움 파트장 · 한화그룹 &amp; 신촌세브란스병원 간호사</dd>
+                </div>
+                <div class="cred-row">
+                  <dt>연재</dt>
+                  <dd>한국강사신문 『손예주의 환자경험중심 병원 CS』 연재 · 한국프라임저널 『손예주의 조직 처방전』 연재</dd>
+                </div>
+              </dl>
             </div>
-            <div class="cred-row">
-              <dt>학력</dt>
-              <dd>연세대학교 간호대학 졸업</dd>
-            </div>
-            <div class="cred-row">
-              <dt>전직</dt>
-              <dd>Abbott EHS Specialist · BOSCH Health Manager · 차병원그룹 차움 파트장 · 한화그룹 &amp; 신촌세브란스병원 간호사</dd>
-            </div>
-            <div class="cred-row">
-              <dt>연재</dt>
-              <dd>한국강사신문 『손예주의 환자경험중심 병원 CS』 연재 · 한국프라임저널 『손예주의 조직 처방전』 연재</dd>
-            </div>
-          </dl>
+          </details>
         </div>
       </div>
 
       <div class="client-block">
-        <h3 class="block-title">출강 기관</h3>
+        <h3 class="block-title">출강 분야</h3>
+        <ul class="client-tiles" aria-label="출강 분야 다섯 갈래">
+          <li class="client-tile">
+            <span class="ct-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M16 5l11 5H5z"/><path d="M7 13v11M12 13v11M20 13v11M25 13v11M4 27h24"/></svg></span>
+            <p class="ct-name"><span class="ct-num">01</span>공공기관</p>
+            <p class="ct-keys">국방부 · 병무청 등</p>
+          </li>
+          <li class="client-tile">
+            <span class="ct-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M8 27V6"/><path d="M8 7h14l-3 4 3 4H8"/><path d="M4 27h12"/></svg></span>
+            <p class="ct-name"><span class="ct-num">02</span>지자체 · 의회 · 교육청</p>
+            <p class="ct-keys">서울시청 · 강원도교육청 등</p>
+          </li>
+          <li class="client-tile">
+            <span class="ct-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="16" rx="2"/><path d="M12 10V7.5h8V10M4 17h24"/></svg></span>
+            <p class="ct-name"><span class="ct-num">03</span>기업 · 단체</p>
+            <p class="ct-keys">삼성전기 · 샤넬코리아 등</p>
+          </li>
+          <li class="client-tile">
+            <span class="ct-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M7 27V10l9-4 9 4v17"/><path d="M16 13v7M12.5 16.5h7"/><path d="M4 27h24"/></svg></span>
+            <p class="ct-name"><span class="ct-num">04</span>병원 · 의료</p>
+            <p class="ct-keys">한양대학교병원 · 제주한라병원 등</p>
+          </li>
+          <li class="client-tile">
+            <span class="ct-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M4 13l12-6 12 6-12 6z"/><path d="M9.5 16.5V22c3.2 2.3 10 2.3 13 0v-5.5"/><path d="M28 13v6.5"/></svg></span>
+            <p class="ct-name"><span class="ct-num">05</span>대학 · 인재원</p>
+            <p class="ct-keys">차의과대 · 충남대 · 한국폴리텍대 인재원</p>
+          </li>
+        </ul>
 
-        <div class="client-group">
-          <div class="client-label"><span>01</span> 공공기관</div>
-          <p class="client-line"><span>국방부</span><span>국가유산청</span><span>병무청</span><span>경기북부경찰청</span><span>한국산업인력공단</span><span>국가철도공단</span><span>예금보험공사</span><span>한국해양진흥공사</span><span>한국동서발전</span><span>한국국제협력단</span></p>
-        </div>
+        <details class="more-details client-details">
+          <summary>전체 출강 기관 보기<span class="md-ico" aria-hidden="true"></span></summary>
+          <div class="more-body">
+            <div class="client-full">
+              <div class="client-group">
+                <div class="client-label"><span>01</span> 공공기관</div>
+                <p class="client-line"><span>국방부</span><span>국가유산청</span><span>병무청</span><span>경기북부경찰청</span><span>한국산업인력공단</span><span>국가철도공단</span><span>예금보험공사</span><span>한국해양진흥공사</span><span>한국동서발전</span><span>한국국제협력단</span></p>
+              </div>
 
-        <div class="client-group">
-          <div class="client-label"><span>02</span> 지자체 · 의회 · 교육청</div>
-          <p class="client-line"><span>서울시청</span><span>부천시청</span><span>용인시청</span><span>김천시의회</span><span>문경시의회</span><span>강원도교육청</span><span>김포교육지원청</span><span>부천교육지원청</span><span>전북교육청</span></p>
-        </div>
+              <div class="client-group">
+                <div class="client-label"><span>02</span> 지자체 · 의회 · 교육청</div>
+                <p class="client-line"><span>서울시청</span><span>부천시청</span><span>용인시청</span><span>김천시의회</span><span>문경시의회</span><span>강원도교육청</span><span>김포교육지원청</span><span>부천교육지원청</span><span>전북교육청</span></p>
+              </div>
 
-        <div class="client-group">
-          <div class="client-label"><span>03</span> 기업 · 단체</div>
-          <p class="client-line"><span>삼성전기</span><span>삼성E&amp;A</span><span>HD현대인프라코어</span><span>대상</span><span>한화토탈에너지스</span><span>한국GM</span><span>샤넬코리아</span><span>대한상공회의소</span></p>
-        </div>
+              <div class="client-group">
+                <div class="client-label"><span>03</span> 기업 · 단체</div>
+                <p class="client-line"><span>삼성전기</span><span>삼성E&amp;A</span><span>HD현대인프라코어</span><span>대상</span><span>한화토탈에너지스</span><span>한국GM</span><span>샤넬코리아</span><span>대한상공회의소</span></p>
+              </div>
 
-        <div class="client-group">
-          <div class="client-label"><span>04</span> 병원 · 의료</div>
-          <p class="client-line"><span>한양대학교병원</span><span>세종충남대학교병원</span><span>칠곡경북대학교병원</span><span>한국원자력의학원</span><span>강원특별자치도재활병원</span><span>천안의료원</span><span>순천의료원</span><span>서귀포의료원</span><span>강진의료원</span><span>고양정신병원</span><span>조선대치과병원</span><span>제주한라병원</span><span>나누리병원 (전 지점)</span><span>인천시병원간호사회</span></p>
-        </div>
+              <div class="client-group">
+                <div class="client-label"><span>04</span> 병원 · 의료</div>
+                <p class="client-line"><span>한양대학교병원</span><span>세종충남대학교병원</span><span>칠곡경북대학교병원</span><span>한국원자력의학원</span><span>강원특별자치도재활병원</span><span>천안의료원</span><span>순천의료원</span><span>서귀포의료원</span><span>강진의료원</span><span>고양정신병원</span><span>조선대치과병원</span><span>제주한라병원</span><span>나누리병원 (전 지점)</span><span>인천시병원간호사회</span></p>
+              </div>
 
-        <div class="client-group">
-          <div class="client-label"><span>05</span> 대학 · 인재원</div>
-          <p class="client-line"><span>차의과대</span><span>충남대</span><span>가톨릭관동대</span><span>한국폴리텍대 인재원</span></p>
-        </div>
-
-        <p class="client-more">그 외 다수의 공공기관 · 기업 · 병원 · 대학에서 출강하고 있습니다.</p>
+              <div class="client-group">
+                <div class="client-label"><span>05</span> 대학 · 인재원</div>
+                <p class="client-line"><span>차의과대</span><span>충남대</span><span>가톨릭관동대</span><span>한국폴리텍대 인재원</span></p>
+              </div>
+            </div>
+            <p class="client-more">그 외 다수의 공공기관 · 기업 · 병원 · 대학에서 출강하고 있습니다.</p>
+          </div>
+        </details>
       </div>
 
       <div class="books-block">
         <h3 class="block-title">저서 · 공저 4권</h3>
         <div class="book-grid">
           <div class="book">
-            <div>
-              <h4>강사 섭외 1순위: 그들은 무엇이 다른가</h4>
-              <p>공저 · ‘경험 중심 CS’ 파트 집필</p>
-            </div>
+            <h4>강사 섭외 1순위: 그들은 무엇이 다른가</h4>
             <span class="book-yr">2026</span>
           </div>
           <div class="book">
-            <div>
-              <h4>강사 DNA</h4>
-              <p>공저 · 마음의 온도를 1도 올리는 병원 CS</p>
-            </div>
+            <h4>강사 DNA</h4>
             <span class="book-yr">2025</span>
           </div>
           <div class="book">
-            <div>
-              <h4>집중력 혁명</h4>
-              <p>공저 · 골든타임을 장악하는 몰입소생술</p>
-            </div>
+            <h4>집중력 혁명</h4>
             <span class="book-yr">2025</span>
           </div>
           <div class="book">
-            <div>
-              <h4>강사 바이블: 성공의 핵심 Key</h4>
-              <p>공저 · 간호사에서 교육 설계자로</p>
-            </div>
+            <h4>강사 바이블: 성공의 핵심 Key</h4>
             <span class="book-yr">2025</span>
           </div>
         </div>
+        <details class="more-details books-details">
+          <summary>집필 파트 보기<span class="md-ico" aria-hidden="true"></span></summary>
+          <div class="more-body two-col">
+            <div class="more-item">
+              <h4>강사 섭외 1순위: 그들은 무엇이 다른가</h4>
+              <p>공저 · ‘경험 중심 CS’ 파트 집필</p>
+            </div>
+            <div class="more-item">
+              <h4>강사 DNA</h4>
+              <p>공저 · 마음의 온도를 1도 올리는 병원 CS</p>
+            </div>
+            <div class="more-item">
+              <h4>집중력 혁명</h4>
+              <p>공저 · 골든타임을 장악하는 몰입소생술</p>
+            </div>
+            <div class="more-item">
+              <h4>강사 바이블: 성공의 핵심 Key</h4>
+              <p>공저 · 간호사에서 교육 설계자로</p>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1777,7 +2116,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       <div class="section-head">
         <div class="eyebrow">07 — INSIGHTS</div>
         <h2 class="section-title" id="insights-title">금채에듀 인사이트 블로그</h2>
-        <p class="section-desc">강의 현장의 문제의식과 환자경험중심 CS 칼럼을 글로 정리합니다. HR·교육 담당자가 저장해 두고 참고하는 현장 해부 매거진입니다.</p>
+        <p class="section-desc">현장의 문제의식과 환자경험중심 CS 칼럼.</p>
       </div>
 
       <div class="tab-bar" role="tablist" aria-label="블로그 카테고리">
@@ -1798,7 +2137,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <div class="section-head">
           <div class="eyebrow">08 — FAQ</div>
           <h2 class="section-title" id="faq-title">문의 전에,<br>자주 묻는 질문</h2>
-          <p class="section-desc">교육 담당자가 가장 먼저 궁금해하는 다섯 가지를 정리했습니다. 더 궁금한 점은 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 편하게 문의해 주세요.</p>
+          <p class="section-desc">더 궁금한 점은 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 문의해 주세요.</p>
         </div>
 
         <div class="faq-list">
@@ -1807,7 +2146,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="faq-q"><span class="faq-mark">Q.</span>대상·인원·시간을 우리 기관에 맞출 수 있나요?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <div class="faq-a"><p>네. 대상 직군과 인원, 강의 시간에 맞춰 커리큘럼을 다시 설계합니다. 병원·기업·공공기관·지자체·교육청은 물론 관리감독자, 신규 간호사, 보직자 등 참여자에 따라 내용과 난이도가 달라지며, 손예주 대표가 직접 설계하고 직강합니다.</p></div>
+            <div class="faq-a"><p>네. 대상 직군·인원·시간에 맞춰 커리큘럼을 다시 설계하고, 손예주 대표가 직접 직강합니다.</p></div>
           </details>
 
           <details class="faq-item">
@@ -1815,7 +2154,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="faq-q"><span class="faq-mark">Q.</span>참여형 수업은 실제로 어떻게 진행되나요?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <div class="faq-a"><p>콘텐츠의 90% 이상이 참여형입니다. OX 퀴즈, 퍼즐, 보드게임, LSP(레고 진지 놀이), 역할극, 실시간 QR·웹 화이트보드, 환자여정지도(PJM) 워크숍을 주제와 현장에 맞게 조합합니다. 듣기만 하는 교육이 아니라 직접 해보고 스스로 답을 발견하는 방식입니다.</p></div>
+            <div class="faq-a"><p>90% 이상이 참여형입니다. OX·퍼즐·보드게임·LSP·역할극·실시간 QR·환자여정지도(PJM)를 현장에 맞게 조합합니다.</p></div>
           </details>
 
           <details class="faq-item">
@@ -1823,7 +2162,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="faq-q"><span class="faq-mark">Q.</span>사전 진단이나 현장 인터뷰도 포함되나요?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <div class="faq-a"><p>교육 전 현장을 순회하고 인터뷰하며 ‘왜 이 조직은 지쳐 있는가’를 먼저 묻습니다. 그 답을 바탕으로 현장의 언어로 커리큘럼을 짭니다. 교육 후에도 현장에서의 변화를 확인하는 것까지가 한 과정입니다. 진단의 범위와 방식은 일정·규모에 맞춰 사전 협의로 정합니다.</p></div>
+            <div class="faq-a"><p>교육 전 현장 순회·인터뷰로 ‘왜 지쳐 있는가’를 먼저 묻고, 교육 후 변화 확인까지가 한 과정입니다. 범위는 사전 협의로 정합니다.</p></div>
           </details>
 
           <details class="faq-item">
@@ -1831,7 +2170,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="faq-q"><span class="faq-mark">Q.</span>전국 출강과 비대면 교육도 가능한가요?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <div class="faq-a"><p>서울·수도권부터 제주까지 전국에서 출강해 왔습니다. 비대면·온라인 진행은 프로그램과 일정에 따라 달라질 수 있으니, 먼저 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 문의해 주세요.</p></div>
+            <div class="faq-a"><p>서울·수도권부터 제주까지 전국 출강해 왔습니다. 비대면·온라인은 프로그램과 일정에 따라 협의해 주세요.</p></div>
           </details>
 
           <details class="faq-item">
@@ -1839,7 +2178,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
               <span class="faq-q"><span class="faq-mark">Q.</span>견적·일정·세금계산서는 어떻게 문의하나요?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <div class="faq-a"><p>아래 문의 양식으로 기관명, 관심 분야, 희망 일정과 인원을 남겨 주시거나 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 보내 주세요. 일정 확인 후 견적과 진행 방식, 계약·세금계산서 등 행정 절차를 협의해 안내드립니다.</p></div>
+            <div class="faq-a"><p>아래 문의 양식이나 <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a>으로 기관명·관심 분야·희망 일정·인원을 보내 주세요. 견적·세금계산서는 협의해 안내드립니다.</p></div>
           </details>
         </div>
       </div>
@@ -1853,14 +2192,13 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <div>
           <div class="eyebrow">09 — CONTACT</div>
           <h2 class="cta-title" id="inquiry-title">우리 조직의 공기를 바꾸는<br>맞춤 교육, 함께 설계해 볼까요?</h2>
-          <p class="cta-desc">기관·대상·희망 시기만 간단히 남겨주시면, 현장에 꼭 맞는 커리큘럼과 진행 방식을 빠르게 제안드립니다.</p>
+          <p class="cta-desc">기관·대상·희망 시기만 남겨주시면 빠르게 제안드립니다.</p>
           <ul class="cta-info-list">
             <li>대표 직강 · 기업 / 공공기관 / 병원 / 지자체 / 교육청</li>
             <li>맞춤 설계 · 사전 질의 반영 · 참여형 워크숍 구성</li>
             <li>문의 이메일 · <span class="cta-email-row"><a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a> <button type="button" id="copy-email" class="copy-btn">이메일 주소 복사</button></span></li>
           </ul>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-          <p class="cta-help">이메일 주소를 누르면 메일 앱이 열리고, ‘이메일 주소 복사’ 버튼으로 주소를 복사하실 수 있어요. 아래 양식을 작성하면 문의 메일 문구를 바로 만들 수 있습니다.</p>
         </div>
 
         <form id="inquiry-form" class="form-card" novalidate>
@@ -1935,13 +2273,12 @@ section[id], footer[id] { scroll-margin-top: 64px; }
         <p class="footer-contact">
           <a class="email-link" href="mailto:kacy.son@gmail.com">kacy.son@gmail.com</a><br>
           금채에듀 대표 손예주<br>
-          금채(金琗) — 개인의 삶과 조직의 미래를 금빛으로 가득 채우는 교육 &amp; 컨설팅
+          금채(金琗) — 사람과 조직을 살리는 교육 &amp; 컨설팅
         </p>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 금채에듀(Keumchae Edu) · 손예주 대표. All rights reserved.</span>
-      <span>Keumchae Edu — Educational &amp; Organizational Consulting</span>
     </div>
   </div>
 </footer>
@@ -1952,19 +2289,19 @@ const SOLUTIONS = {
     {
       badge: "PX · 전략적 CS",
       title: "환자경험을 디자인하는 전략적 CS",
-      desc: "단순 친절·미소 교육을 넘어 방문부터 퇴원까지 전 접점을 환자 시선으로 재설계하는 참여형 워크숍입니다.",
+      desc: "방문부터 퇴원까지, 전 접점을 환자 시선으로 재설계.",
       foot: "추천: 전 직원 / 사내 CS 강사 양성과정"
     },
     {
       badge: "소통 · 리더십",
       title: "함께 일하고 싶은 병원 커뮤니케이션",
-      desc: "세대 간 오해와 직장 내 괴롭힘을 예방하고 심리적으로 안전한 병원 문화를 만드는 보직자 리더십 과정입니다.",
+      desc: "세대 간 오해와 직장 내 괴롭힘을 예방하는 보직자 과정.",
       foot: "추천: 보직자 · 수간호사 · 부서장"
     },
     {
       badge: "신규 · 감정회복",
       title: "전문직 성장 프로젝트 & 직무 스트레스",
-      desc: "Z세대 신규 간호사를 위한 게임 기반 몰입 교육으로 자신감과 임상 적응력, 장기근속 동기를 채웁니다.",
+      desc: "신규 간호사의 자신감·적응·장기근속을 채우는 게임형 교육.",
       foot: "추천: 신규 간호사 · 감정노동 부서"
     }
   ],
@@ -1972,19 +2309,19 @@ const SOLUTIONS = {
     {
       badge: "조직 활성화",
       title: "통(通)하는 팀 커뮤니케이션 & 갈등관리",
-      desc: "갈등의 원인을 구조적으로 이해하고 관계와 성과를 동시에 회복시키는 실전 소통·협업 프로그램입니다.",
+      desc: "갈등을 구조로 이해하고 관계와 성과를 함께 회복합니다.",
       foot: "추천: 기업 · 공공기관 전 계층"
     },
     {
       badge: "민원 · CS",
       title: "나를 지키는 지속 가능한 민원 응대력",
-      desc: "공감 미러링과 비폭력 대화, 감정 리셋 실습으로 악성 민원으로부터 구성원의 마음을 지킵니다.",
+      desc: "비폭력 대화와 감정 리셋으로 악성 민원에서 마음을 지킵니다.",
       foot: "추천: 공공기관 · 대민 부서 · 지자체"
     },
     {
       badge: "LSP · 리더십",
       title: "치유와 성장의 LSP 리더십 워크숍",
-      desc: "레고 브릭을 매개로 구성원의 속마음과 팀 핵심 가치를 시각화하고 민주적 합의와 실천 다짐을 도출합니다.",
+      desc: "레고 브릭으로 팀의 가치를 시각화해 합의로 이끕니다.",
       foot: "추천: 중간관리자 · 팀빌딩 · 복지시설"
     }
   ],
@@ -1992,19 +2329,19 @@ const SOLUTIONS = {
     {
       badge: "관리감독자",
       title: "현장 맞춤형 관리감독자 안전 리더십",
-      desc: "익숙해서 보이지 않던 위험요인을 직접 찾고 위험예지훈련·위험성평가·TBM까지 몸으로 익힙니다.",
+      desc: "안 보이던 위험요인을 찾아 위험예지훈련·평가·TBM을 익힙니다.",
       foot: "추천: 병원 · 대학 · 공공기관 관리감독자"
     },
     {
       badge: "법정 · 예방",
       title: "건강한 일터를 만드는 산업안전보건교육",
-      desc: "OX 퀴즈와 보드게임으로 딱딱한 법적 내용을 쉽게 풀고, 근골격계·심뇌혈관질환 예방 실천법을 다룹니다.",
+      desc: "OX 퀴즈와 보드게임으로 법조문을 쉽게, 근골격계·심뇌혈관 예방까지.",
       foot: "추천: 현장 운영직 · 제조 · 시설팀"
     },
     {
       badge: "생명 · 안전",
       title: "응급처치 · 심폐소생술 & 자살예방",
-      desc: "간호사·행정안전부 안전교육 전문인력의 현장 사례로 위기 대응력과 생명존중 감수성을 함께 높입니다.",
+      desc: "현장 사례로 위기 대응력과 생명존중을 함께 높입니다.",
       foot: "추천: 전 직원 · 지도관 · 민방위 교육"
     }
   ]
@@ -2017,7 +2354,7 @@ const ARTICLES = [
     catLabel: "현장 해부",
     date: "2026.09",
     title: "점심 직후 식곤증을 이긴 나누리병원 워크숍 3단계 설계법",
-    excerpt: "강남·인천·주안 나누리병원 전 직원이 QR과 웹화이트보드로 직접 ‘환자여정지도’를 완성한 비결을 공개합니다.",
+    excerpt: "QR로 완성한 나누리병원 환자여정지도 3단계.",
     body: [
       "점심 식사 직후 진행되는 병원 CS 교육은 강사에게 가장 어려운 시간대입니다. 일방적으로 ‘친절하게 응대하세요’라고 말하는 순간, 교육장은 조용히 가라앉기 쉽습니다.",
       "나누리병원 전 직원 특강에서는 강의 시간을 과감히 줄이고, QR코드와 실시간 웹화이트보드로 방문–접수–진료–검사–치료–입원–퇴원 전 여정을 직접 시각화했습니다.",
@@ -2031,7 +2368,7 @@ const ARTICLES = [
     catLabel: "EX→PX 칼럼",
     date: "2025.12",
     title: "병원 CS의 핵심은 직원의 ‘마인드셋’과 ‘감정관리’다",
-    excerpt: "억지 미소는 환자가 먼저 알아봅니다. 직원이 먼저 숨을 쉴 수 있어야 병원 전체의 공기와 환자경험이 달라집니다.",
+    excerpt: "직원이 먼저 숨 쉬어야 환자경험이 달라집니다.",
     body: [
       "밤새 중환자를 지킨 간호사와 민원 응대로 지친 원무팀 직원에게 ‘더 친절하게’만 요구하는 것은 CS가 아니라 감정의 소모입니다.",
       "지난 현장에서 수많은 의료진이 공통으로 꺼낸 문장은 “처음 이 일을 시작했을 때의 마음을 잃어버렸어요”였습니다. 직원의 감정이 소진된 상태에서 진심 어린 케어를 기대하기는 어렵습니다.",
@@ -2045,7 +2382,7 @@ const ARTICLES = [
     catLabel: "안전 · 마음",
     date: "2026.09",
     title: "법조문보다 현장의 눈을 깨우는 관리감독자 안전교육",
-    excerpt: "한국폴리텍대 전국 캠퍼스 시설팀장 35명과 함께한 100% 참여형 산업안전보건 & 근골격계 예방 교육 기록.",
+    excerpt: "한국폴리텍대 시설팀장 35명과 함께한 참여형 교육.",
     body: [
       "안전교육이 지루하게 느껴지는 이유는 법 조문과 이론이 실제 내 업무와 연결되지 않기 때문입니다. 현장에서는 위험요인을 못 보는 것이 아니라, 익숙해져 보이지 않는 경우가 많습니다.",
       "시설팀장 교육에서는 미니 토크쇼와 OX 퀴즈로 법적 핵심을 빠르게 정리한 뒤, 실제 캠퍼스 직무별 위험요인을 찾아 개선안까지 설계하는 실습으로 전환했습니다.",
@@ -2059,7 +2396,7 @@ const ARTICLES = [
     catLabel: "현장 해부",
     date: "2026.10",
     title: "직원의 안전이 곧 환자의 안전이다: 서귀포의료원 관리감독자 특강",
-    excerpt: "퀴즈·보드게임부터 위험예지훈련, 위험성평가, TBM까지 의료현장에 딱 맞춘 8시간 실천형 교육.",
+    excerpt: "위험성평가·TBM까지, 서귀포의료원 8시간 실천형.",
     body: [
       "병원은 일반 사업장과 다른 복합적 위험요인을 가진 공간입니다. 그래서 제조업 사례를 그대로 가져온 안전교육은 현장 공감을 얻기 어렵습니다.",
       "서귀포의료원 특강에서는 실제 병원에서 일어날 수 있는 산업재해 사례를 중심으로 ‘어디가 위험한가? 왜 위험한가? 어떻게 바꿀 것인가?’를 직접 분석했습니다.",
@@ -2093,7 +2430,7 @@ function renderBlog(filter) {
       </div>
       <h3>${a.title}</h3>
       <p>${a.excerpt}</p>
-      <span class="blog-read">미리보기 읽기 →</span>
+      <span class="blog-read">읽기 →</span>
     </button>
   `).join("");
 
