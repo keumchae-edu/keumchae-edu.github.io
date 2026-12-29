@@ -295,7 +295,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(52px, 8vw, 112px) 0 clamp(44px, 6vw, 76px);
+  padding: clamp(44px, 5.6vw, 80px) 0 clamp(40px, 5vw, 60px);
   background: linear-gradient(180deg, #FFFEFA 0%, var(--bg) 72%);
 }
 .hero-grid { display: grid; gap: clamp(32px, 4vw, 56px); }
@@ -310,7 +310,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 10px;
-  margin-bottom: clamp(18px, 2.4vw, 28px);
+  margin-bottom: clamp(14px, 2vw, 24px);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -335,7 +335,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   line-height: 1.36;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: clamp(18px, 2.4vw, 26px);
+  margin-bottom: clamp(16px, 2vw, 22px);
   word-break: keep-all;
 }
 @media (min-width: 960px) {
@@ -348,7 +348,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   font-size: clamp(15.5px, 1.8vw, 18px);
   line-height: 1.82;
   color: var(--ink-2);
-  margin-bottom: clamp(26px, 3.4vw, 38px);
+  margin-bottom: clamp(22px, 2.8vw, 32px);
   word-break: keep-all;
 }
 .hero-sub strong { font-weight: 700; color: var(--ink); }
@@ -359,14 +359,38 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 28px;
-  margin-bottom: clamp(48px, 7vw, 92px);
+  margin-bottom: clamp(30px, 3.6vw, 48px);
 }
+
+/* ---------- Hero pillars: PEOPLE · CULTURE · IMPACT ---------- */
+.hero-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-bottom: clamp(26px, 3.2vw, 40px);
+}
+.pillar {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.pillar:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 820px) {
+  .hero-pillars { grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3vw, 40px); }
+  .pillar { padding: 2px 0 0 20px; border-top: 0; border-left: 1px solid var(--line); }
+  .pillar:first-child { padding-left: 0; border-left: 0; }
+  .pillar:last-child { border-bottom: 0; }
+}
+.pillar-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-bottom: 3px; }
+.pillar-en { font-family: var(--num); font-size: 12.5px; font-weight: 600; letter-spacing: 0.22em; line-height: 1.5; color: var(--gold-deep); }
+.pillar-sep { font-size: 12px; line-height: 1; color: var(--gold); }
+.pillar-ko { font-family: var(--serif); font-size: clamp(15.5px, 1.3vw, 17px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.5; color: var(--ink); }
+.pillar-desc { font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 26px 20px;
-  padding-top: clamp(22px, 3vw, 30px);
+  padding-top: clamp(20px, 2.6vw, 28px);
   border-top: 1px solid var(--line-strong);
 }
 @media (min-width: 860px) {
@@ -434,6 +458,72 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 }
 .source-note { margin-top: clamp(28px, 4vw, 44px); font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
 .source-note::before { content: "※ "; }
+
+/* ---------- Differentiators: 금채에듀가 다른 3가지 ---------- */
+.diff-band {
+  padding: clamp(48px, 6vw, 84px) 0 clamp(44px, 5.5vw, 68px);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line-warm);
+}
+.diff-band + .section { padding-top: clamp(56px, 7vw, 88px); }
+.diff-title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: clamp(24px, 3vw, 44px);
+  margin-top: clamp(26px, 3.2vw, 40px);
+}
+@media (min-width: 860px) {
+  .diff-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.diff-item {
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--ink);
+  min-width: 0;
+}
+@media (min-width: 860px) {
+  .diff-item { padding: 22px 0 0; }
+}
+.diff-num {
+  font-family: var(--num);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--gold-deep);
+}
+.diff-name {
+  margin: 14px 0 4px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.diff-tag {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--gold-deep);
+  word-break: keep-all;
+}
+.diff-body {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
 
 /* [사진 슬롯 공통 프레임] 사진이 오면 .photo-frame + 비율 클래스(portrait 4:5 / landscape 3:2 / wide 16:9)로 감싸 쓰세요. */
 .photo-frame { margin: 0; overflow: hidden; border-radius: 18px; background: var(--bg-warm); border: 1px solid var(--line); }
@@ -1129,6 +1219,21 @@ section[id], footer[id] { scroll-margin-top: 64px; }
              를 .hero-copy 뒤에 넣습니다. 권장: 세로 4:5, 밝은 배경의 상반신 프로필. -->
       </div>
 
+      <div class="hero-pillars" aria-label="금채에듀의 세 가지 축">
+        <div class="pillar">
+          <p class="pillar-head"><span class="pillar-en">PEOPLE</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">사람의 성장</span></p>
+          <p class="pillar-desc">지친 개인이 스스로의 힘을 되찾도록 돕습니다.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-head"><span class="pillar-en">CULTURE</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">조직의 변화</span></p>
+          <p class="pillar-desc">공감과 대화가 살아 숨 쉬는 일터를 설계합니다.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-head"><span class="pillar-en">IMPACT</span><span class="pillar-sep" aria-hidden="true">·</span><span class="pillar-ko">지속되는 가치</span></p>
+          <p class="pillar-desc">교육장 밖 현장에서 이어지는 변화를 만듭니다.</p>
+        </div>
+      </div>
+
       <div class="hero-metrics" aria-label="주요 지표">
         <div class="hm">
           <div class="hm-val">2001<span class="sym">~</span></div>
@@ -1311,6 +1416,34 @@ section[id], footer[id] { scroll-margin-top: 64px; }
       </div>
 
       <p class="source-note">출처: 한국프라임저널 ‘스승의 날 기념 대한민국 교육대상 &amp; 교육혁신 대상’ 수상자 인터뷰 · 손예주 대표 인터뷰 질문지 ver2</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHY KEUMCHAE — 금채에듀가 다른 3가지 ===================== -->
+  <section id="difference" class="diff-band" aria-labelledby="diff-title">
+    <div class="wrap">
+      <div class="eyebrow">WHY KEUMCHAE EDU</div>
+      <h2 class="diff-title" id="diff-title">금채에듀가 다른 3가지</h2>
+      <ol class="diff-grid">
+        <li class="diff-item">
+          <div class="diff-num" aria-hidden="true">01</div>
+          <h3 class="diff-name">현장 분석</h3>
+          <p class="diff-tag">간호사·보건관리자 출신의 시선</p>
+          <p class="diff-body">교육 전 현장 순회와 인터뷰로 ‘왜 이 조직이 지쳐 있는가’의 진짜 원인을 먼저 읽습니다.</p>
+        </li>
+        <li class="diff-item">
+          <div class="diff-num" aria-hidden="true">02</div>
+          <h3 class="diff-name">참여형 방법론</h3>
+          <p class="diff-tag">콘텐츠 90% 이상 상호작용형</p>
+          <p class="diff-body">일방적 강의 대신 OX·퍼즐·보드게임·LSP·역할극으로 몸에 익히고 스스로 답을 찾습니다.</p>
+        </li>
+        <li class="diff-item">
+          <div class="diff-num" aria-hidden="true">03</div>
+          <h3 class="diff-name">실용 콘텐츠</h3>
+          <p class="diff-tag">현장으로 돌아가는 변화</p>
+          <p class="diff-body">일회성 특강에 그치지 않고, 교육 이후에도 일상과 일터에서 바로 쓸 수 있는 처방과 도구를 남깁니다.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
