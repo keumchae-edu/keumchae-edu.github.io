@@ -73,6 +73,7 @@
       "description": "대한민국·미국 간호사(Registered Nurse, ROK & USA) · EHS Specialist. 연세대학교 간호대학 졸업, 신촌세브란스·차움 간호사와 BOSCH·Abbott 보건관리자를 거쳐 금채에듀 대표·강사로 활동하고 있습니다.",
       "worksFor": { "@id": "https://keumchae-edu.com/#organization" },
       "url": "https://keumchae-edu.com/",
+      "image": "https://keumchae-edu.com/assets/profile-son-yeju.jpg",
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "연세대학교 간호대학" },
       "hasCredential": [
         { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "대한민국 간호사 (Registered Nurse, ROK)" },
@@ -313,9 +314,9 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   background: linear-gradient(180deg, #FFFEFA 0%, var(--bg) 72%);
 }
 .hero-grid { display: grid; gap: clamp(32px, 4vw, 56px); }
-/* [사진 슬롯 1 · Hero 인물 사진] 사진이 오면 .hero-grid에 .has-photo를 붙이고 아래 figure를 추가:
-   <figure class="photo-frame portrait hero-photo"><img src="assets/portrait.jpg" alt="금채에듀 대표 손예주" width="800" height="1000"></figure> */
-.hero-grid.has-photo { grid-template-columns: 1.12fr 0.88fr; align-items: center; }
+/* [사진 슬롯 1 · Hero 인물 사진] 손예주 대표 프로필 사진 반영 (assets/profile-son-yeju.webp / .jpg, 720×900, 4:5) */
+.hero-grid.has-photo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; margin-bottom: clamp(28px, 3.6vw, 44px); }
+@media (min-width: 960px) { .hero-grid.has-photo .hero-title { font-size: clamp(36px, 3.35vw, 50px); } }
 @media (max-width: 959px) { .hero-grid.has-photo { grid-template-columns: 1fr; } }
 .hero-copy { min-width: 0; }
 
@@ -546,6 +547,23 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 .photo-frame.landscape { aspect-ratio: 3 / 2; }
 .photo-frame.wide { aspect-ratio: 16 / 9; }
 .photo-frame figcaption { padding: 10px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+/* ---------- Hero 대표 프로필 사진 ---------- */
+.photo-frame.hero-photo {
+  justify-self: center;
+  width: 100%;
+  max-width: 396px;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  border: 1px solid rgba(216, 176, 60, 0.58);
+  outline: 1px solid rgba(216, 176, 60, 0.3);
+  outline-offset: 8px;
+  background: #EFE3CB;
+  box-shadow: 0 30px 60px -34px rgba(89, 68, 22, 0.4);
+}
+.photo-frame.hero-photo img { object-position: center 20%; }
+@media (max-width: 959px) { .photo-frame.hero-photo { max-width: 320px; } }
 
 /* ---------- Pain points (이런 고민으로 찾으십니다) ---------- */
 .pain-section { padding-top: clamp(56px, 8vw, 104px); }
@@ -1445,7 +1463,7 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   <!-- ===================== HERO ===================== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <div class="hero-grid">
+      <div class="hero-grid has-photo">
         <div class="hero-copy">
           <p class="hero-award">
             <span>2027 명강사 <span class="nowrap">(조직 활성화/역량 강화 부문)</span></span>
@@ -1468,9 +1486,12 @@ section[id], footer[id] { scroll-margin-top: 64px; }
             </a>
           </div>
         </div>
-        <!-- [사진 슬롯 1 · Hero 인물 사진] 금채님이 프로필 사진을 주시면 .hero-grid에 .has-photo 클래스를 붙이고(2단 구성으로 전환)
-             <figure class="photo-frame portrait hero-photo"><img src="assets/portrait.jpg" alt="금채에듀 대표 손예주" width="800" height="1000"></figure>
-             를 .hero-copy 뒤에 넣습니다. 권장: 세로 4:5, 밝은 배경의 상반신 프로필. -->
+        <figure class="photo-frame portrait hero-photo">
+          <picture>
+            <source srcset="assets/profile-son-yeju.webp" type="image/webp">
+            <img src="assets/profile-son-yeju.jpg" alt="금채에듀 대표 손예주 강사 프로필 사진" width="720" height="900" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
       </div>
 
       <div class="hero-pillars" aria-label="금채에듀의 세 가지 축">
