@@ -374,29 +374,21 @@ section[id],div[id]{scroll-margin-top:78px}
 
 /* ---------- voices ---------- */
 .voices{background:var(--ivory)}
-.score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:clamp(30px,3.4vw,46px)}
-.score{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:22px 20px 18px;background:var(--paper);border:1px solid var(--line-soft);border-radius:4px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(30px,3.4vw,46px)}
+.score{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:26px 22px 22px;background:var(--paper);border:1px solid var(--line-soft);border-radius:4px}
 .score::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(184,147,82,0))}
-.score-num{font-family:var(--num);font-weight:600;font-size:clamp(30px,3vw,42px);line-height:1;letter-spacing:-.01em;color:var(--ink)}
-.score-num small{font-size:.44em;font-weight:500;color:var(--muted-2);margin-left:2px;letter-spacing:.01em}
-.score-label{margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
-.score-badge{margin-top:auto;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--gold-tint);border:1px solid var(--line-gold);font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-deep);line-height:1.4}
-.score.is-hero{background:var(--ink);border-color:var(--ink)}
-.score.is-hero .score-num{color:var(--gold-pale)}
-.score.is-hero .score-num small{color:rgba(250,248,244,.5)}
-.score.is-hero .score-label{color:rgba(250,248,244,.82)}
-.score.is-hero .score-badge{background:rgba(184,147,82,.16);border-color:rgba(184,147,82,.5);color:var(--gold-bright)}
+.score-num{font-family:var(--num);font-weight:600;font-size:clamp(36px,3.6vw,52px);line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.score-num small{font-size:.4em;font-weight:500;color:var(--muted-2);margin-left:4px;letter-spacing:.01em}
+.score-label{margin-top:6px;min-height:3em;font-size:14px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-soft);word-break:keep-all}
 
 .v-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(30px,3vw,40px)}
-.vtab{padding:9px 19px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .25s var(--ease);line-height:1.2}
+.vtab{padding:9px 19px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .25s var(--ease);line-height:1.2;white-space:nowrap}
 .vtab:hover{border-color:var(--gold);color:var(--ink)}
 .vtab.is-active{background:var(--gold);border-color:var(--gold);color:#12181A;font-weight:600}
 .quote-grid{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quote{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 26px 20px;background:var(--paper);border:1px solid var(--line-soft);border-radius:4px}
-.quote::before{content:"\201C";position:absolute;right:18px;top:2px;font-family:var(--serif);font-size:64px;line-height:1;color:rgba(184,147,82,.24);pointer-events:none}
-.quote p{font-family:var(--serif);font-weight:500;font-size:clamp(15.5px,1.4vw,18.5px);line-height:1.68;letter-spacing:-.015em;color:var(--ink)}
-.quote footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
-.quote footer b{flex:none;padding:3px 9px;border-radius:999px;background:var(--gold-tint);border:1px solid var(--line-gold);font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-deep);line-height:1.5}
+.quote{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 28px 26px;background:var(--paper);border:1px solid var(--line-soft);border-radius:4px}
+.quote::before{content:"\201C";position:absolute;right:18px;top:2px;z-index:0;font-family:var(--serif);font-size:64px;line-height:1;color:rgba(184,147,82,.24);pointer-events:none}
+.quote p{position:relative;z-index:1;font-family:var(--serif);font-weight:500;font-size:clamp(15.5px,1.4vw,18.5px);line-height:1.68;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
 
 /* ---------- books & press ---------- */
 .books{background:var(--ivory-2)}
@@ -520,7 +512,6 @@ a.cr-value:hover{color:var(--gold-bright)}
 @media (max-width:1080px){
   .nav{gap:22px}
   .s4-grid{grid-template-columns:1fr 1fr}
-  .score-grid{grid-template-columns:repeat(3,1fr)}
   .book-grid{grid-template-columns:repeat(3,1fr)}
   .ci-grid{grid-template-columns:repeat(4,1fr)}
 }
@@ -559,7 +550,6 @@ a.cr-value:hover{color:var(--gold-bright)}
   .num-item + .num-item::before{display:none}
   .num-item:last-child{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(250,248,244,.12)}
   .score-grid{grid-template-columns:1fr 1fr}
-  .score.is-hero{grid-column:1/-1}
   .ci-grid{grid-template-columns:1fr 1fr;gap:10px}
   .ci-tile{padding:14px 16px;border-radius:10px}
   .ci-tile img{height:80px}
@@ -581,9 +571,10 @@ a.cr-value:hover{color:var(--gold-bright)}
   .s4{padding:20px 16px 22px;min-height:150px}
   .s4-desc{font-size:13.2px}
   .s4-em{font-size:1.16em}
-  .score{padding:20px 13px 16px}
-  .score-badge{font-size:9.8px;letter-spacing:.01em;padding:4px 8px}
-  .quote{padding:20px 18px 16px}
+  .score{padding:20px 15px 18px}
+  .score-label{font-size:13px}
+  .vtab{padding:8px 14px;font-size:12.5px}
+  .quote{padding:20px 18px 20px}
   .contact-row{gap:8px 12px}
   .cr-label{width:100%}
   .press-list a{flex-wrap:wrap;gap:4px 12px}
@@ -1043,89 +1034,82 @@ a.cr-value:hover{color:var(--gold-bright)}
     </div>
 
     <div class="score-grid reveal">
-      <div class="score is-hero">
-        <p class="score-num">6.96<small>/ 7.0</small></p>
-        <p class="score-label">응급처치·CPR<br>국제개발협력 봉사단</p>
-        <span class="score-badge">공공기관 · 역량 강화</span>
+      <div class="score">
+        <p class="score-num">4.97<small>/ 5.0</small></p>
+        <p class="score-label">조직 활성화 및 <br>역량 강화 교육</p>
       </div>
       <div class="score">
-        <p class="score-num">3.92<small>/ 4.0</small></p>
-        <p class="score-label">신규간호사 세미나<br>51명 전원 응답</p>
-        <span class="score-badge">병원 · 조직 활성화·역량 강화</span>
+        <p class="score-num">4.86<small>/ 5.0</small></p>
+        <p class="score-label">병원 교육</p>
       </div>
       <div class="score">
-        <p class="score-num">96<small>%</small></p>
-        <p class="score-label">환자경험 CS 심화<br>PJM 워크숍</p>
-        <span class="score-badge">병원 · 병원교육</span>
+        <p class="score-num">4.98<small>/ 5.0</small></p>
+        <p class="score-label">산업안전보건교육</p>
       </div>
       <div class="score">
-        <p class="score-num">97<small>%</small></p>
-        <p class="score-label">전직원 환자경험 CS<br>강의 내용</p>
-        <span class="score-badge">병원 · 병원교육</span>
-      </div>
-      <div class="score">
-        <p class="score-num">91<small>%</small></p>
-        <p class="score-label">야근 후 오전 8시<br>끝까지 집중</p>
-        <span class="score-badge">기업 · 산업안전보건</span>
+        <p class="score-num">4.96<small>/ 5.0</small></p>
+        <p class="score-label">웰니스 교육</p>
       </div>
     </div>
 
     <div class="v-tabs reveal" role="group" aria-label="후기 분류 선택">
-      <button class="vtab is-active" type="button" data-group="public" aria-pressed="true">공공기관</button>
-      <button class="vtab" type="button" data-group="hospital" aria-pressed="false">병원</button>
-      <button class="vtab" type="button" data-group="company" aria-pressed="false">기업</button>
+      <button class="vtab is-active" type="button" data-group="org" aria-pressed="true">조직 활성화 및 역량 강화 교육</button>
+      <button class="vtab" type="button" data-group="hospital" aria-pressed="false">병원 교육</button>
+      <button class="vtab" type="button" data-group="safety" aria-pressed="false">산업안전보건교육</button>
+      <button class="vtab" type="button" data-group="wellness" aria-pressed="false">웰니스 교육</button>
     </div>
 
     <div class="quote-grid reveal">
-      <article class="quote" data-group="public">
-        <p>“일상에서 수강했던 ‘응급처치 및 심폐소생술’ 강의 중 가장 유용하고 깊이 있는 강의였다.”</p>
-        <footer><b>공공기관</b><span>응급처치·CPR</span></footer>
+      <article class="quote" data-group="org">
+        <p>“일상에서 수강했던 응급처치 및 심폐소생술 강의 중 가장 유용하고 깊이 있는 강의였다.”</p>
       </article>
-      <article class="quote" data-group="public" hidden>
-        <p>“인생에서 심폐소생술이랑 인공호흡 교육 47,197,492번 받았는데, 이번에 제대로 배운 거 같아서 넘넘 좋았어요!!”</p>
-        <footer><b>공공기관</b><span>수강생 블로그</span></footer>
+      <article class="quote" data-group="org" hidden>
+        <p>“내가 먼저 정신적으로 건강하게 서야 위기에 처한 사람이 보내는 신호를 알아차리고, 살릴 수 있다는 말이 크게 와 닿았다. 자살을 거꾸로 하면 살자가 된다는 강사님 말씀처럼 함께 살기 위해 더 공감과 경청을 실천하겠다.”</p>
       </article>
-      <article class="quote" data-group="public" hidden>
-        <p>“참여형 수업에 강사님이 정말 완벽한 수업을 해주셔서, 이곳에서 받은 특화교육 중 No.2로 만족스러웠어요.”</p>
-        <footer><b>공공기관</b><span>수강생 블로그</span></footer>
+      <article class="quote" data-group="org" hidden>
+        <p>“4시간이라는 시간이 너무 짧게 느껴져 아쉬웠다. 이런 과정은 2박 3일로 이뤄졌으면 좋겠다”</p>
       </article>
-
-      <article class="quote" data-group="hospital" hidden>
-        <p>“그야말로 ‘역대급’으로 유익하고 따뜻한 시간이었습니다.”</p>
-        <footer><b>병원</b><span>사내 CS 강사 양성과정</span></footer>
-      </article>
-      <article class="quote" data-group="hospital" hidden>
-        <p>“재미있는 진행방식이 즐겁고, 게임을 통해 어색하지 않았으며 밝은 분위기라 즐거웠다.”</p>
-        <footer><b>병원</b><span>신규간호사 세미나 · 3.92/4.0</span></footer>
-      </article>
-      <article class="quote" data-group="hospital" hidden>
-        <p>“직원이 먼저 존중받고 좋은 기억을 쌓아갈 수 있는 조직문화를 만드는 것이 진정한 환자 경험(PX)의 시작임을 다시 한번 확신하게 되었습니다.”</p>
-        <footer><b>병원</b><span>CS 리더 과정</span></footer>
-      </article>
-      <article class="quote" data-group="hospital" hidden>
-        <p>“점심식사 이후라 식곤증에 지루할 수도 있었는데 흥미롭게 교육해주셨습니다.”</p>
-        <footer><b>병원</b><span>환자경험 CS 심화과정</span></footer>
-      </article>
-      <article class="quote" data-group="hospital" hidden>
-        <p>“근로자가 편해야 서비스도 올라간다 생각합니다.”</p>
-        <footer><b>병원</b><span>전직원 CS 교육</span></footer>
+      <article class="quote" data-group="org" hidden>
+        <p>“레고를 쌓다 보니 어느새 동료에 대한 이해도 쌓이고, 이야기를 나누다 보니 서로의 마음도 한층 가까워졌다. 웃고 즐기며 놀았을 뿐인데 그 안에서 소통의 매너와 존중의 대화법을 배우고, 실천까지 다짐하게 되는 과정이 참 신기하고 인상 깊었다.”</p>
       </article>
 
-      <article class="quote" data-group="company" hidden>
-        <p>“작년 올해도 귀에 쏙쏙 들어오는 수업, 학습자료도 다른 강사님들과 다르게 준비해 주시는 모습 너무 좋았습니다.”</p>
-        <footer><b>기업</b><span>식품위생·집단급식소 교육</span></footer>
+      <article class="quote" data-group="hospital" hidden>
+        <p>“효율적으로 CS를 개선시킬 수 있는 방안을 집단지성을 활용해 도출하는 강의 방식이 색달랐고, 고리타분한 기존 CS 내용보다 현장 반영이 잘 돼 공감도 많이 갔다.”</p>
       </article>
-      <article class="quote" data-group="company" hidden>
-        <p>“지루하지 않고 재미까지 귀에 쏙쏙 들어오는 강의였습니다. 내년에도 꼭 듣고 싶습니다.”</p>
-        <footer><b>기업</b><span>식품위생·집단급식소 교육</span></footer>
+      <article class="quote" data-group="hospital" hidden>
+        <p>“병원 현장의 맥락을 누구보다 잘 이해하고 있는 강사님을 모셨기에 가능한, 그야말로 역대급으로 유익하고 따뜻한 시간이었다.”</p>
       </article>
-      <article class="quote" data-group="company" hidden>
-        <p>“현장실무에 바로 적용 가능한 좋은 교육이었습니다. 열정에 박수를 보냅니다.”</p>
-        <footer><b>기업</b><span>식품위생·집단급식소 교육</span></footer>
+      <article class="quote" data-group="hospital" hidden>
+        <p>“직접 참여하고 즐기다 보니 지루할 틈이 없었다. 교육을 듣는 내내 ‘이건 현장에서 바로 써먹을 수 있겠다’는 생각이 들어 더욱 유익했다.”</p>
       </article>
-      <article class="quote" data-group="company" hidden>
-        <p>“야근하고 들었음에도 처음부터 끝까지 집중할 수 있었다.”</p>
-        <footer><b>기업</b><span>산업안전보건교육 · 91% 응답</span></footer>
+      <article class="quote" data-group="hospital" hidden>
+        <p>“늘 어색하고 무거웠던 강의장 분위기가 재미있는 게임 덕분에 한층 밝아졌다. 웃고 즐기다 보니 어느새 실무에 꼭 필요한 팁과 전략까지 자연스럽게 익히고 있었다. 재미는 물론, 현장에 돌아가 바로 써먹을 수 있는 알찬 교육이었다.”</p>
+      </article>
+
+      <article class="quote" data-group="safety" hidden>
+        <p>“졸리지 않은 산업안전보건교육은 처음이었고, 현장에서 적용할 수 있는 내용이 많아 정말 유익했다.”</p>
+      </article>
+      <article class="quote" data-group="safety" hidden>
+        <p>“산업안전교육도 이렇게 재미있고, 지루하지 않을 수 있다는 것을 처음 알았다. 점심 먹고 밀려올 줄 알았던 식곤증은커녕, 교육이 끝나는 게 아쉬울 만큼 시간 가는 줄 모르고 몰입했다.”</p>
+      </article>
+      <article class="quote" data-group="safety" hidden>
+        <p>“법적 내용보다 실제 업무 현장에서 위험요인을 어떻게 발견하고 개선할 수 있는지, 관리감독자로서 바로 적용할 수 있는 내용이 많아 유익했다.”</p>
+      </article>
+      <article class="quote" data-group="safety" hidden>
+        <p>“안전을 리더의 책임과 조직문화의 문제로 다시 바라보게 된 의미 있는 시간이었고, 영상과 사진을 활용한 사례 기반 위험예지훈련이 인상 깊었다.”</p>
+      </article>
+
+      <article class="quote" data-group="wellness" hidden>
+        <p>“교육을 받으러 왔다가 몸과 마음에 쉼표 하나를 선물 받고 가는 느낌이다. 이런 교육이라면 자주 받고 싶다.”</p>
+      </article>
+      <article class="quote" data-group="wellness" hidden>
+        <p>“이번 교육을 통해 내 몸과 마음을 스스로 돌보고 회복하는 방법을 배우면서 한결 여유가 생겼다. 이제는 억지로 짜내는 친절이 아니라, 내 안의 여유에서 자연스럽게 우러나는 친절을 건넬 수 있을 것 같다.”</p>
+      </article>
+      <article class="quote" data-group="wellness" hidden>
+        <p>“나 혼자 듣기에는 아까운 교육이었다. 다음에는 사랑하는 가족, 소중한 사람들과 꼭 함께 듣고 싶다.”</p>
+      </article>
+      <article class="quote" data-group="wellness" hidden>
+        <p>“건강교육이 이렇게 재미있을 일인가 싶었다. 건강에 좋은 이야기를 들으러 왔다가 실컷 웃고, 즐겁게 움직이고, 몸과 마음까지 충전할 수 있었다. 시간 가는 줄 모르고 즐겼는데 배운 것도, 얻어가는 것도 참 많아 다음 건강교육이 또 기다려진다.”</p>
       </article>
     </div>
   </div>
