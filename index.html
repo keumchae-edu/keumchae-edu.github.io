@@ -528,8 +528,9 @@ a.cr-kakao:hover .cr-ext{transform:translate(2px,-2px)}
 /* ---------- footer ---------- */
 .footer{background:#0E1416;color:rgba(250,248,244,.72);padding:clamp(36px,4vw,52px) 0 26px}
 .footer-in{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;flex-wrap:wrap}
-.footer-brand img{width:104px;height:auto;margin-bottom:12px}
-.footer-tag{font-family:var(--serif);font-size:13.5px;line-height:1.7;color:rgba(250,248,244,.72);max-width:34ch}
+.footer-brand{display:flex;align-items:center;gap:18px}
+.footer-brand img{flex:none;width:104px;height:auto}
+.footer-tagline{font-family:var(--serif);font-size:13.5px;line-height:1.5;letter-spacing:.01em;color:rgba(239,226,200,.76);padding-left:18px;border-left:1px solid rgba(250,248,244,.18);white-space:nowrap}
 .footer-meta{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.75;text-align:right}
 .footer-meta a:hover{color:var(--gold-bright)}
 .footer-bottom{margin-top:24px;padding-top:16px;border-top:1px solid rgba(250,248,244,.1);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:rgba(250,248,244,.45)}
@@ -555,6 +556,11 @@ a.cr-kakao:hover .cr-ext{transform:translate(2px,-2px)}
   .archive-cols{grid-template-columns:1fr}
   .press-list{grid-template-columns:1fr}
 }
+@media (max-width:880px){
+  .footer-brand{flex-direction:column;align-items:flex-start;gap:10px}
+  .footer-tagline{font-size:12.5px;line-height:1.65;letter-spacing:0;padding-left:0;border-left:0;white-space:normal;text-wrap:balance}
+  .footer-meta{text-align:left}
+}
 @media (max-width:820px){
   .hero{min-height:auto;padding-top:108px}
   .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -570,7 +576,6 @@ a.cr-kakao:hover .cr-ext{transform:translate(2px,-2px)}
   .s4-grid{grid-template-columns:1fr 1fr}
   .book-grid{grid-template-columns:repeat(2,1fr)}
   .book{min-height:200px}
-  .footer-meta{text-align:left}
 }
 @media (max-width:700px){
   .numbers-grid{grid-template-columns:1fr 1fr;row-gap:26px}
@@ -1359,6 +1364,7 @@ a.cr-kakao:hover .cr-ext{transform:translate(2px,-2px)}
   <div class="wrap footer-in">
     <div class="footer-brand">
       <img src="assets/logo-light.png" srcset="assets/logo-light.png 1x, assets/logo-light@2x.png 2x" alt="금채에듀" width="427" height="141" loading="lazy">
+      <p class="footer-tagline">"개인의 삶과 조직의 미래를 금빛으로 가득 채워주는 교육 &amp; 컨설팅"</p>
     </div>
     <div class="footer-meta">
       <p>대표 손예주</p>
